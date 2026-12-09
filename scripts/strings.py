@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""화면 문구의 영어 번역표. 실행하면 Mabangjin/Localizable.xcstrings와 InfoPlist.xcstrings를 다시 쓴다.
+
+    python3 scripts/strings.py          # 다시 쓰기
+    python3 scripts/strings.py --check  # 코드에 있는데 표에 없는 문구 찾기
+"""
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+APP = ROOT / "Mabangjin"
+
+STRINGS = {
+    # 홈
+    "마방진": "Magic Square",
+    "가로·세로·대각선, 모든 줄의 합을 같게": "Every row, column and diagonal — one sum",
+    "오늘의 퍼즐": "Daily Puzzle",
+    "오늘 완료 · 연속 %lld일": "Done today · %lld-day streak",
+    "6×6 보통 · 연속 %lld일": "6×6 Normal · %lld-day streak",
+    "6×6 보통 · 매일 새 퍼즐": "6×6 Normal · new every day",
+    "퍼즐 풀기": "Puzzles",
+    "답이 하나뿐인 퍼즐": "One answer each",
+    "쉬움": "Easy",
+    "보통": "Normal",
+    "어려움": "Hard",
+    "%lld개 풀이": "%lld solved",
+    "%lld개 풀이 · 최고 %@": "%lld solved · best %@",
+    "자유 작성": "Free Build",
+    "1만 놓인 %lld×%lld 빈 판": "Empty %lld×%lld board, only the 1 placed",
+    "최종 시험": "The Trial",
+    "7×7 · 1시간 · 고대 문자": "7×7 · 1 hour · ancient script",
+    "7×7 · 1시간 · 통과 %lld번": "7×7 · 1 hour · passed %lld×",
+    "규칙과 작성법": "Rules & Methods",
+    "놓는 법, 합계 읽는 법": "Placing tiles, reading sums",
+    "고대 문자로 보기": "Show ancient script",
+    "숫자 대신 기호 일곱 개로 적힌 타일": "Tiles written with seven symbols instead of digits",
+    # 게임 화면
+    "나가기": "Leave",
+    "규칙": "Rules",
+    "한 줄의 합 %lld": "Each line sums to %lld",
+    "퍼즐을 만드는 중…": "Making a puzzle…",
+    "놓을 칸을 누르세요": "Tap a cell to place it",
+    "놓을 타일을 누르세요": "Tap a tile to place here",
+    "옮길 칸을 누르세요. 한 번 더 누르면 타일이 빠집니다": "Tap a cell to move it. Tap again to take the tile back",
+    "모든 줄의 합이 같아지도록 타일을 놓으세요": "Place the tiles so every line has the same sum",
+    "타일을 고르고 칸을 누르세요. 가장자리 숫자는 그 줄에 남은 합입니다":
+        "Pick a tile, then tap a cell. Edge numbers show what each line still needs",
+    "틀린 자리에 있던 타일 %lld개를 돌려놓았습니다": "Returned %lld misplaced tiles",
+    "한 칸을 채웠습니다": "Filled one cell",
+    "다 채웠지만 합이 맞지 않는 줄이 있습니다": "The board is full, but some lines don't add up",
+    "되돌리기": "Undo",
+    "다시 하기": "Redo",
+    "힌트": "Hint",
+    "모두 치우기": "Clear all",
+    "놓은 타일을 모두 치울까요?": "Take back every tile you placed?",
+    "취소": "Cancel",
+    "마방진 완성": "Magic square complete",
+    "시험 통과": "Trial passed",
+    "시간 초과": "Time's up",
+    "걸린 시간 %@": "Time %@",
+    "한 시간이 모두 흘렀습니다. 판은 사라집니다": "The hour has run out. The board is gone",
+    "힌트 %lld번": "%lld hints",
+    "다음 퍼즐": "Next puzzle",
+    "새 판": "New board",
+    "다시 도전": "Try again",
+    "홈으로": "Home",
+    # 규칙
+    "닫기": "Close",
+    "1부터 칸 수만큼의 수를 한 번씩 써서 가로줄, 세로줄, 두 대각선의 합을 모두 같게 만듭니다.":
+        "Use each number from 1 up to the number of cells once, so that every row, every column and both diagonals add up to the same sum.",
+    "타일 놓기": "Placing tiles",
+    "타일을 누르고 칸을 누르면 놓입니다. 칸을 먼저 눌러도 됩니다. 놓인 타일은 눌러서 다른 칸으로 옮기고, 한 번 더 누르면 빠집니다.":
+        "Tap a tile, then a cell. Cell first works too. Tap a placed tile to move it to another cell; tap it again to take it back.",
+    "합계 읽기": "Reading the sums",
+    "판 오른쪽과 아래의 숫자는 그 줄이 목표까지 얼마나 남았는지입니다. 오른쪽 위와 아래 모서리는 두 대각선입니다. 줄이 맞으면 표시가 초록으로 바뀝니다.":
+        "The numbers right of and below the board show how much each line still needs. The two right-hand corners are the diagonals. A finished line turns green.",
+    "답이 하나뿐인 퍼즐입니다. 쉬움은 한 칸 남은 줄을 빼기만 해도 풀리고, 어려워질수록 남은 수를 따져 봐야 합니다.":
+        "Each puzzle has exactly one answer. Easy ones fall to subtracting along lines with one gap; harder ones make you reason about which numbers are left.",
+    "1만 놓인 빈 판입니다. 합만 맞으면 어떤 배치든 정답입니다.":
+        "An empty board with only the 1 placed. Any arrangement whose sums work is correct.",
+    "7×7 자유 작성을 고대 문자 타일로, 한 시간 안에 끝내야 합니다. 들어가는 순간 시간이 흐르고, 나가도 멈추지 않습니다. 합계는 맞았는지만 알려 줍니다.":
+        "A 7×7 free build with ancient-script tiles, to finish within one hour. The clock starts the moment you enter and doesn't stop if you leave. Lines only tell you right or wrong.",
+    "한 줄의 합": "Line sums",
+    "작성법": "Methods",
+    "홀수 판 (3×3, 5×5, 7×7)": "Odd boards (3×3, 5×5, 7×7)",
+    "1을 맨 윗줄 가운데에 놓고, 오른쪽 위 칸으로 올라가며 다음 수를 놓습니다. 판을 벗어나면 반대편으로 넘어가고, 갈 칸에 이미 수가 있으면 바로 아래 칸에 놓습니다.":
+        "Put 1 in the middle of the top row, then keep stepping up and to the right for the next number. Wrap around when you leave the board; if the cell is taken, go one cell down instead.",
+    "1이 다른 칸에 있을 때 (5×5, 7×7)": "When the 1 is elsewhere (5×5, 7×7)",
+    "1에서 시작해 오른쪽으로 두 칸, 아래로 한 칸씩 건너뛰며 다음 수를 놓습니다. 판을 벗어나면 반대편으로 넘어가고, 갈 칸에 이미 수가 있으면 왼쪽으로 한 칸 옮깁니다. 1이 어디에 있든 통합니다.":
+        "From the 1, jump two cells right and one down for each next number. Wrap around when you leave the board; if the cell is taken, move one cell left instead. It works wherever the 1 is.",
+    "고대 문자": "Ancient script",
+    "기호는 일곱 개뿐이고, 1부터 49까지를 기호 하나나 둘로 적습니다. 규칙을 스스로 찾아내는 것도 시험의 일부입니다.":
+        "There are only seven symbols, and 1 to 49 are written with one or two of them. Working out the rule is part of the trial.",
+    "해독표 보기": "Show the key",
+    "기호의 획 수가 곧 값입니다(1~7). 기호가 둘이면 앞의 기호는 7이 몇 번 들었는지입니다. 앞 기호 × 7 + 뒤 기호.":
+        "A symbol's stroke count is its value (1–7). With two symbols, the first counts sevens: first × 7 + second.",
+}
+
+
+# 문구에 끼워 넣는 변수 중 문자열인 것
+STRING_VARIABLES = {"clock(model.elapsed)", "clock(best)"}
+
+
+def catalog(entries):
+    strings = {}
+    for ko in sorted(entries):
+        strings[ko] = {"localizations": {
+            "en": {"stringUnit": {"state": "translated", "value": entries[ko]}},
+            "ko": {"stringUnit": {"state": "translated", "value": ko if ko != "CFBundleDisplayName" else "마방진"}},
+        }}
+    return json.dumps({"sourceLanguage": "ko", "strings": strings, "version": "1.0"},
+                      ensure_ascii=False, indent=2) + "\n"
+
+
+def used_keys():
+    keys = set()
+    for path in (APP / "Views").glob("*.swift"):
+        for line in path.read_text().splitlines():
+            code = line.split("//")[0]
+            for literal in re.findall(r'"((?:[^"\\]|\\.)*)"', code):
+                if not re.search(r"[가-힣]", literal):
+                    continue
+                key, depth, out, i = literal, 0, "", 0
+                # \( ... ) → %lld
+                while i < len(key):
+                    if key.startswith("\\(", i):
+                        depth, i, start = 1, i + 2, i + 2
+                        while depth:
+                            depth += {"(": 1, ")": -1}.get(key[i], 0)
+                            i += 1
+                        # 문자열 변수는 %@, 나머지(숫자)는 %lld
+                        out += "%@" if key[start:i - 1] in STRING_VARIABLES else "%lld"
+                    else:
+                        out += key[i]
+                        i += 1
+                keys.add(out)
+    return keys
+
+
+if __name__ == "__main__":
+    if "--check" in sys.argv:
+        missing = sorted(used_keys() - set(STRINGS))
+        unused = sorted(set(STRINGS) - used_keys())
+        for key in missing:
+            print("표에 없음:", key)
+        for key in unused:
+            print("코드에 없음:", key)
+        sys.exit(1 if missing else 0)
+    (APP / "Localizable.xcstrings").write_text(catalog(STRINGS))
+    (APP / "InfoPlist.xcstrings").write_text(catalog({"CFBundleDisplayName": "Magic Square"}))
+    print(f"{len(STRINGS)}개 문구를 썼습니다")
