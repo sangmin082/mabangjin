@@ -1,0 +1,32 @@
+{
+  "bundle_id": "com.mabangjin.game",
+  "version": "1.0",
+  "app_info": {
+    "ko": {
+      "name": "마방진",
+      "subtitle": "모든 줄의 합을 같게, 숫자 타일 퍼즐"
+    },
+    "en-US": {
+      "name": "Mabangjin: Magic Squares",
+      "subtitle": "Make every line add up"
+    }
+  },
+  "version_localizations": {
+    "ko": {
+      "description": "1부터 차례로 적힌 숫자 타일을 놓아, 가로·세로·대각선 모든 줄의 합을 똑같이 만드는 퍼즐입니다. 3×3부터 7×7까지, 스도쿠처럼 혼자 조용히 푸는 마방진.\n\n■ 퍼즐 풀기\n답이 하나뿐인 퍼즐이 크기와 난이도마다 끝없이 나옵니다. 쉬움은 한 칸 남은 줄을 빼기만 해도 풀리고, 보통은 두 줄을 엮어 생각해야 하며, 어려움은 남은 수를 끝까지 따져야 합니다. 난이도는 빈칸 수가 아니라 필요한 추론으로 정했습니다.\n\n■ 오늘의 퍼즐\n매일 새로운 6×6 퍼즐 하나. 모두가 같은 판을 풉니다. 연속 기록을 이어 가세요.\n\n■ 자유 작성\n1 하나만 놓인 빈 판을 처음부터 채웁니다. 합만 맞으면 어떤 배치든 정답입니다.\n\n■ 최종 시험\n7×7 빈 판, 제한 시간 1시간. 들어가는 순간 시간이 흐르고 나가도 멈추지 않습니다. 줄이 맞았는지 틀렸는지만 알려 줍니다.\n\n■ 편하게 푸는 도구\n- 줄마다 목표까지 남은 합을 판 가장자리에 표시\n- 되돌리기, 다시 하기, 힌트\n- 하던 판은 자동 저장되어 언제든 이어서\n- 홀수 마방진 작성법과, 1이 어디에 있든 통하는 건너뛰기 방식 설명\n\n■ 이런 분께\n- 스도쿠, 네모로직 같은 숫자 퍼즐을 좋아하는 분\n- 암산과 논리로 머리를 풀고 싶은 분\n- 마방진을 직접 만들어 보고 싶은 분\n\n광고 없음 · 인앱 결제 없음 · 데이터 수집 없음 · 인터넷 없이 플레이",
+      "keywords": "마방진,매직스퀘어,스도쿠,숫자퍼즐,두뇌게임,논리,암산,수학,퍼즐,네모로직,넘버,두뇌훈련,혼자,오프라인,magic square",
+      "promotionalText": "숫자 타일을 놓아 가로·세로·대각선의 합을 모두 같게. 3×3부터 7×7까지, 답이 하나뿐인 퍼즐과 매일 새로운 오늘의 퍼즐, 그리고 1시간 제한의 최종 시험."
+    },
+    "en-US": {
+      "description": "Place number tiles so that every row, every column and both diagonals add up to the same sum. Magic squares from 3×3 to 7×7, played solo and at your own pace, like sudoku.\n\n■ Puzzles\nAn endless supply of puzzles with exactly one answer, for every size and difficulty. Easy ones fall to subtracting along lines with one gap, Normal makes you combine two lines, and Hard has you reason about every number that's left. Difficulty is set by the reasoning a puzzle needs, not by how many cells are empty.\n\n■ Daily Puzzle\nOne new 6×6 puzzle every day, the same for everyone. Keep your streak going.\n\n■ Free Build\nFill an empty board that starts with only the 1. Any arrangement whose sums work is correct.\n\n■ The Trial\nAn empty 7×7 board and one hour. The clock starts the moment you enter and doesn't stop if you leave. Lines only tell you right or wrong.\n\n■ Helpful tools\n- What each line still needs, shown along the edge of the board\n- Undo, redo and hints\n- Boards are saved automatically, so you can pick up where you left off\n- How to build odd magic squares, and a jump method that works wherever the 1 is\n\nNo ads · No in-app purchases · No data collected · Plays offline",
+      "keywords": "magic square,sudoku,number puzzle,logic,math,brain,kakuro,arithmetic,sum,offline,daily puzzle",
+      "promotionalText": "Place number tiles so every row, column and diagonal adds up. Puzzles with one answer from 3×3 to 7×7, a new daily puzzle, and a one-hour trial."
+    }
+  },
+  "review_notes": "1. Screen recording\nA screen recording on a physical iPhone running the latest iOS {VIDEO}\nIt starts from launching the app on the Home Screen and shows solving a puzzle with tile placement, undo and a hint, the completion screen, a free-build board, the timed trial and the rules page. The app has no account registration, login, user-generated content or in-app purchases, so none of those flows exist.\n\n2. Purpose and audience\nMagic Square (마방진) is a single-player number puzzle for all ages (rated 4+). The player places number tiles on a board from 3x3 to 7x7 so that every row, every column and both diagonals add up to the same sum. Like sudoku, it offers logic-and-arithmetic puzzles with exactly one answer at three difficulty levels, plus a free mode for constructing a magic square from scratch.\n\n3. How to use the main features\nNo login, setup or sample files are needed. On the home screen:\n- \"오늘의 퍼즐\" (Daily Puzzle): one 6x6 puzzle per day.\n- \"퍼즐 풀기\" (Puzzles): pick a size (3x3 to 7x7) and a level 쉬움/보통/어려움 (Easy/Normal/Hard) below it, then tap the row. Each puzzle has exactly one answer.\n- \"자유 작성\" (Free Build): an empty board with only the 1 placed; any valid magic square is accepted.\n- \"최종 시험\" (The Trial): a 7x7 free build with a one-hour countdown that keeps running if you leave.\n- \"규칙과 작성법\" (Rules & Methods): rules and two construction methods.\nIn a game, tap a tile in the tray and then a cell to place it (or the cell first, then the tile). Tap a placed tile and then another cell to move it; tap it twice to take it back. The numbers beside and below the board show how much each line still needs. \"되돌리기\" is Undo, \"다시 하기\" is Redo, \"힌트\" (Hint) removes misplaced tiles or fills one cell, and \"모두 치우기\" clears your tiles. To finish a puzzle quickly, tap \"힌트\" repeatedly until the completion screen appears.\nThe app is localized in Korean and English; set the device language to English to see the English UI.\n\n4. External services\nNone. The app makes no network connections and uses no third-party SDKs, analytics, ads, authentication, payment processors, data providers or AI services. Puzzles are generated on the device.\n\n5. Regional differences\nNone. The app functions identically in all regions; only the UI language follows the device setting (Korean or English).\n\n6. Regulated industry / third-party material\nNot applicable. The app is not in a regulated industry and contains no third-party protected material. Magic squares are a classical mathematical puzzle; all code, artwork and text are original.",
+  "categories": {
+    "primaryCategory": "GAMES",
+    "primarySubcategoryOne": "GAMES_PUZZLE",
+    "primarySubcategoryTwo": "GAMES_BOARD"
+  }
+}

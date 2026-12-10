@@ -36,6 +36,7 @@ jobs:
             -project Mabangjin.xcodeproj \
             -scheme Mabangjin \
             -destination "id=$SIM_UDID" \
+            -skip-testing:MabangjinUITests/StoreScreenshots \
             -resultBundlePath "$RUNNER_TEMP/ui.xcresult" \
             | grep -E "Test Case|error:|failed|passed|\*\*"
       - name: Export screenshots
