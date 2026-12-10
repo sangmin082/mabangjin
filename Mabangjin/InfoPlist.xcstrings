@@ -16,6 +16,22 @@
           }
         }
       }
+    },
+    "NSUserTrackingUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allowing this shows ads that are more relevant to you. The app works the same either way."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "허용하면 관심사에 더 맞는 광고가 표시됩니다. 허용하지 않아도 앱은 똑같이 쓸 수 있습니다."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

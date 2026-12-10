@@ -34,6 +34,16 @@ STRINGS = {
     "7×7 · 1시간 · 통과 %lld번": "7×7 · 1 hour · passed %lld×",
     "규칙과 작성법": "Rules & Methods",
     "놓는 법, 합계 읽는 법": "Placing tiles, reading sums",
+    # 광고 제거
+    "광고 제거": "Remove Ads",
+    "한 번 구매하면 배너·전면 광고가 사라지고 힌트를 광고 없이 씁니다":
+        "Buy once to remove banner and full-screen ads and use hints without watching ads",
+    "구매 복원": "Restore Purchase",
+    "개인정보 설정": "Privacy Settings",
+    "결제를 마치지 못했습니다": "The purchase didn't go through",
+    "잠시 뒤에 다시 시도해 주세요": "Please try again in a moment",
+    "복원할 구매가 없습니다": "No purchase to restore",
+    "확인": "OK",
     # 게임 화면
     "나가기": "Leave",
     "규칙": "Rules",
@@ -51,6 +61,10 @@ STRINGS = {
     "되돌리기": "Undo",
     "다시 하기": "Redo",
     "힌트": "Hint",
+    "힌트 %lld": "Hint %lld",
+    "힌트 +%lld": "Hint +%lld",
+    "광고를 보고 힌트 %lld개를 받을까요?": "Watch an ad to get %lld hints?",
+    "광고 보기": "Watch ad",
     "모두 치우기": "Clear all",
     "놓은 타일을 모두 치울까요?": "Take back every tile you placed?",
     "취소": "Cancel",
@@ -95,12 +109,23 @@ STRINGS = {
 STRING_VARIABLES = {"clock(model.elapsed)", "clock(best)"}
 
 
+# Info.plist 키의 한국어 값 (나머지 문구는 한국어가 곧 키)
+INFO_KO = {
+    "CFBundleDisplayName": "마방진",
+    "NSUserTrackingUsageDescription": "허용하면 관심사에 더 맞는 광고가 표시됩니다. 허용하지 않아도 앱은 똑같이 쓸 수 있습니다.",
+}
+INFO_EN = {
+    "CFBundleDisplayName": "Magic Square",
+    "NSUserTrackingUsageDescription": "Allowing this shows ads that are more relevant to you. The app works the same either way.",
+}
+
+
 def catalog(entries):
     strings = {}
     for ko in sorted(entries):
         strings[ko] = {"localizations": {
             "en": {"stringUnit": {"state": "translated", "value": entries[ko]}},
-            "ko": {"stringUnit": {"state": "translated", "value": ko if ko != "CFBundleDisplayName" else "마방진"}},
+            "ko": {"stringUnit": {"state": "translated", "value": INFO_KO.get(ko, ko)}},
         }}
     return json.dumps({"sourceLanguage": "ko", "strings": strings, "version": "1.0"},
                       ensure_ascii=False, indent=2) + "\n"
@@ -108,7 +133,7 @@ def catalog(entries):
 
 def used_keys():
     keys = set()
-    for path in (APP / "Views").glob("*.swift"):
+    for path in sorted(APP.glob("Views/*.swift")) + sorted(APP.glob("Store/*.swift")):
         for line in path.read_text().splitlines():
             code = line.split("//")[0]
             for literal in re.findall(r'"((?:[^"\\]|\\.)*)"', code):
@@ -141,5 +166,5 @@ if __name__ == "__main__":
             print("코드에 없음:", key)
         sys.exit(1 if missing else 0)
     (APP / "Localizable.xcstrings").write_text(catalog(STRINGS))
-    (APP / "InfoPlist.xcstrings").write_text(catalog({"CFBundleDisplayName": "Magic Square"}))
+    (APP / "InfoPlist.xcstrings").write_text(catalog(INFO_EN))
     print(f"{len(STRINGS)}개 문구를 썼습니다")

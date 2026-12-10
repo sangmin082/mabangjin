@@ -225,6 +225,22 @@
         }
       }
     },
+    "개인정보 설정": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy Settings"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "개인정보 설정"
+          }
+        }
+      }
+    },
     "걸린 시간 %@": {
       "localizations": {
         "en": {
@@ -237,6 +253,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "걸린 시간 %@"
+          }
+        }
+      }
+    },
+    "결제를 마치지 못했습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The purchase didn't go through"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "결제를 마치지 못했습니다"
+          }
+        }
+      }
+    },
+    "광고 보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch ad"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "광고 보기"
+          }
+        }
+      }
+    },
+    "광고 제거": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Ads"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "광고 제거"
+          }
+        }
+      }
+    },
+    "광고를 보고 힌트 %lld개를 받을까요?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch an ad to get %lld hints?"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "광고를 보고 힌트 %lld개를 받을까요?"
+          }
+        }
+      }
+    },
+    "구매 복원": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore Purchase"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "구매 복원"
           }
         }
       }
@@ -561,6 +657,22 @@
         }
       }
     },
+    "복원할 구매가 없습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No purchase to restore"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "복원할 구매가 없습니다"
+          }
+        }
+      }
+    },
     "새 판": {
       "localizations": {
         "en": {
@@ -721,6 +833,22 @@
         }
       }
     },
+    "잠시 뒤에 다시 시도해 주세요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please try again in a moment"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠시 뒤에 다시 시도해 주세요"
+          }
+        }
+      }
+    },
     "최종 시험": {
       "localizations": {
         "en": {
@@ -865,6 +993,22 @@
         }
       }
     },
+    "한 번 구매하면 배너·전면 광고가 사라지고 힌트를 광고 없이 씁니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buy once to remove banner and full-screen ads and use hints without watching ads"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한 번 구매하면 배너·전면 광고가 사라지고 힌트를 광고 없이 씁니다"
+          }
+        }
+      }
+    },
     "한 시간이 모두 흘렀습니다. 판은 사라집니다": {
       "localizations": {
         "en": {
@@ -977,6 +1121,22 @@
         }
       }
     },
+    "확인": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "확인"
+          }
+        }
+      }
+    },
     "힌트": {
       "localizations": {
         "en": {
@@ -993,6 +1153,22 @@
         }
       }
     },
+    "힌트 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hint %lld"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "힌트 %lld"
+          }
+        }
+      }
+    },
     "힌트 %lld번": {
       "localizations": {
         "en": {
@@ -1005,6 +1181,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "힌트 %lld번"
+          }
+        }
+      }
+    },
+    "힌트 +%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hint +%lld"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "힌트 +%lld"
           }
         }
       }

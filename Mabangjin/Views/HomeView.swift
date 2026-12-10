@@ -6,6 +6,8 @@ struct HomeView: View {
     @State private var showRules = false
     /// 게임에서 돌아오면 기록을 다시 읽는다
     @State private var statsTick = 0
+    @ObservedObject private var ads = Ads.shared
+    @ObservedObject private var store = Store.shared
 
     var body: some View {
         NavigationStack {
@@ -19,6 +21,9 @@ struct HomeView: View {
                             .padding(.bottom, 30)
 
                         menu
+                            .padding(.bottom, 18)
+
+                        shop
                             .padding(.bottom, 24)
                     }
                     .padding(.horizontal, 26)
@@ -27,6 +32,20 @@ struct HomeView: View {
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showRules) { RulesView() }
             .onAppear { statsTick += 1 }
+            .task {
+                store.start()
+                // 추적 허용 창은 앱이 완전히 뜬 뒤에야 나온다
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                ads.start()
+            }
+            .alert("결제를 마치지 못했습니다", isPresented: $store.purchaseFailed) {
+                Button("확인", role: .cancel) {}
+            } message: {
+                Text("잠시 뒤에 다시 시도해 주세요")
+            }
+            .alert("복원할 구매가 없습니다", isPresented: $store.nothingToRestore) {
+                Button("확인", role: .cancel) {}
+            }
         }
         .tint(Theme.gold)
     }
@@ -119,6 +138,50 @@ struct HomeView: View {
             .accessibilityIdentifier("menu-rules")
 
             Rectangle().fill(Theme.hairline).frame(height: 1)
+        }
+    }
+
+    // MARK: - 광고 제거
+
+    @ViewBuilder
+    private var shop: some View {
+        if ads.enabled {
+            VStack(alignment: .leading, spacing: 10) {
+                Button {
+                    Task { await store.buy() }
+                } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "sparkles")
+                        Text("광고 제거")
+                        if let product = store.product {
+                            Text(verbatim: product.displayPrice)
+                        }
+                        if store.busy {
+                            ProgressView().tint(Theme.gold)
+                        }
+                    }
+                }
+                .buttonStyle(GoldButtonStyle())
+                .disabled(store.busy)
+                .accessibilityIdentifier("remove-ads")
+
+                Text("한 번 구매하면 배너·전면 광고가 사라지고 힌트를 광고 없이 씁니다")
+                    .font(.caption)
+                    .foregroundStyle(Theme.textSoft)
+
+                HStack(spacing: 18) {
+                    Button("구매 복원") {
+                        Task { await store.restore() }
+                    }
+                    .disabled(store.busy)
+                    .accessibilityIdentifier("restore")
+                    if ads.privacyOptionsRequired {
+                        Button("개인정보 설정") { ads.showPrivacyOptions() }
+                    }
+                }
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(Theme.gold)
+            }
         }
     }
 

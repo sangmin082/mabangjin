@@ -6,6 +6,10 @@ struct GameScreen: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var showRules = false
     @State private var confirmReset = false
+    @State private var confirmHintAd = false
+    @State private var hintCredits = HintBank.credits
+    @ObservedObject private var ads = Ads.shared
+    @ObservedObject private var store = Store.shared
 
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
@@ -32,6 +36,10 @@ struct GameScreen: View {
                         .padding(.top, 12)
                     Spacer()
                 }
+                // 최종 시험은 한 시간 동안 판에만 집중하도록 배너를 두지 않는다
+                if !model.mode.isTrial {
+                    BannerSlot()
+                }
             }
             if let outcome = model.outcome {
                 resultCard(outcome)
@@ -46,6 +54,14 @@ struct GameScreen: View {
             if phase == .active { model.tick() } else { model.pause() }
         }
         .onDisappear { model.pause() }
+        .onChange(of: model.outcome) { _, outcome in
+            if outcome != nil { ads.gameFinished() }
+        }
+        .confirmationDialog("광고를 보고 힌트 \(HintBank.reward)개를 받을까요?", isPresented: $confirmHintAd,
+                            titleVisibility: .visible) {
+            Button("광고 보기") { watchAdForHints() }
+            Button("취소", role: .cancel) {}
+        }
         .confirmationDialog("놓은 타일을 모두 치울까요?", isPresented: $confirmReset, titleVisibility: .visible) {
             Button("모두 치우기", role: .destructive) { model.reset() }
             Button("취소", role: .cancel) {}
@@ -202,12 +218,50 @@ struct GameScreen: View {
             control("arrow.uturn.backward", "되돌리기", id: "undo", enabled: model.game?.canUndo ?? false) { model.undo() }
             control("arrow.uturn.forward", "다시 하기", id: "redo", enabled: model.game?.canRedo ?? false) { model.redo() }
             if model.game?.puzzle.unique ?? false {
-                control("lightbulb", "힌트", id: "hint", enabled: model.canHint) { model.hint() }
+                control(hintIcon, hintLabel, id: "hint", enabled: model.canHint) { hintTapped() }
             }
             control("trash", "모두 치우기", id: "reset", enabled: model.game?.canUndo ?? false) { confirmReset = true }
         }
         .padding(.horizontal, 12)
         .padding(.bottom, 4)
+    }
+
+    // MARK: - 힌트 (광고가 켜져 있으면 개수 제한)
+
+    private var hintIcon: String {
+        ads.enabled && hintCredits == 0 ? "play.rectangle" : "lightbulb"
+    }
+
+    private var hintLabel: LocalizedStringKey {
+        guard ads.enabled else { return "힌트" }
+        return hintCredits > 0 ? "힌트 \(hintCredits)" : "힌트 +\(HintBank.reward)"
+    }
+
+    private func hintTapped() {
+        guard ads.enabled else {
+            model.hint()
+            return
+        }
+        if hintCredits > 0 {
+            spendHint()
+        } else {
+            confirmHintAd = true
+        }
+    }
+
+    private func spendHint() {
+        HintBank.credits -= 1
+        hintCredits = HintBank.credits
+        model.hint()
+    }
+
+    private func watchAdForHints() {
+        ads.showRewarded { earned in
+            guard earned else { return }
+            HintBank.credits += HintBank.reward
+            hintCredits = HintBank.credits
+            if model.canHint { spendHint() }
+        }
     }
 
     private func control(_ icon: String, _ label: LocalizedStringKey, id: String, enabled: Bool,
@@ -255,11 +309,15 @@ struct GameScreen: View {
                     if case .daily = model.mode {
                         EmptyView()
                     } else if !(model.mode.isTrial && outcome == .solved) {
-                        Button(nextLabel(outcome)) { model.next() }
+                        Button(nextLabel(outcome)) {
+                            ads.interstitialIfDue { model.next() }
+                        }
                             .buttonStyle(GoldButtonStyle(filled: true))
                             .accessibilityIdentifier("next")
                     }
-                    Button("홈으로") { dismiss() }
+                    Button("홈으로") {
+                        ads.interstitialIfDue { dismiss() }
+                    }
                         .buttonStyle(GoldButtonStyle())
                         .accessibilityIdentifier("home")
                 }

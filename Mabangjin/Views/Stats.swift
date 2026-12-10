@@ -68,3 +68,18 @@ enum Stats {
         }
     }
 }
+
+/// 힌트 개수 — 광고가 켜져 있을 때만 센다. 다 쓰면 광고를 보고 채운다.
+enum HintBank {
+    /// 처음에, 그리고 광고 한 번에 받는 힌트 수
+    static let reward = 3
+    private static let key = "hints.credits"
+
+    static var credits: Int {
+        get {
+            let defaults = UserDefaults.standard
+            return defaults.object(forKey: key) == nil ? reward : defaults.integer(forKey: key)
+        }
+        set { UserDefaults.standard.set(max(0, newValue), forKey: key) }
+    }
+}
