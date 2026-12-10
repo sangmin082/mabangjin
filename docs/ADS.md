@@ -13,19 +13,19 @@
 - 광고 제거를 사면 배너·전면 광고가 사라지고 힌트 제한도 없어진다.
 - 처음 실행하면 (필요한 지역에서) 구글 동의 창과 iOS 추적 허용 창이 뜬 뒤 광고가 시작된다.
 
-## 출시 전에: 테스트 ID를 실제 ID로
+## 광고 ID
 
-지금 들어 있는 ID는 구글이 공개한 **테스트용**이다. 테스트 광고만 나오고 수익은 없다.
+| 무엇 | ID | 어디에 |
+|---|---|---|
+| 앱 ID | `ca-app-pub-1063542820867439~3046590768` | `Mabangjin/Info.plist`의 `GADApplicationIdentifier` |
+| 배너 | `ca-app-pub-1063542820867439/3182322134` | `AdUnit.banner` (`Mabangjin/Store/Ads.swift`) |
+| 전면 | `ca-app-pub-1063542820867439/9420427425` | `AdUnit.interstitial` |
+| 보상형 | `ca-app-pub-1063542820867439/3681015582` | `AdUnit.rewarded` |
 
-1. [AdMob](https://apps.admob.com)에서 iOS 앱 "마방진"을 추가한다 → **앱 ID** (`ca-app-pub-…~…`)
-2. 광고 단위를 셋 만든다: 배너, 전면, 보상형 → 각각의 **광고 단위 ID** (`ca-app-pub-…/…`)
-3. 바꿀 곳
-   - `Mabangjin/Info.plist`의 `GADApplicationIdentifier` ← 앱 ID
-   - `Mabangjin/Store/Ads.swift`의 `AdUnit.banner / interstitial / rewarded` ← 광고 단위 ID
-4. AdMob › 개인 정보 보호 및 메시지에서 유럽(GDPR) 동의 메시지를 만든다. 만들지 않으면 유럽에서는 광고가 제한된다.
-5. 앱이 스토어에 나오면 AdMob에서 앱을 스토어와 연결하고, 개발자 웹사이트에 `app-ads.txt`를 둔다.
-
-실제 ID를 넣은 뒤 개발 중인 자기 기기에서 광고를 누르면 계정이 정지될 수 있다. AdMob에 테스트 기기를 등록해 둔다.
+- Debug 빌드는 구글의 테스트용 광고 단위를 쓴다. TestFlight·스토어 빌드(Release)는 실제 광고가 나온다.
+- **실제 광고를 직접 누르지 않는다.** 계정이 정지될 수 있다. AdMob › 설정 › 테스트 기기에 자기 기기를 등록해 둔다.
+- AdMob › 개인 정보 보호 및 메시지에서 유럽(GDPR) 동의 메시지를 만든다. 만들지 않으면 유럽에서는 광고가 제한된다.
+- 앱이 스토어에 나오면 AdMob에서 앱을 스토어와 연결한다. 개발자 웹사이트의 `app-ads.txt`에는 이미 이 게시자 ID가 있다.
 
 ## App Store Connect
 

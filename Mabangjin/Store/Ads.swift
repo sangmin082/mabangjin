@@ -4,11 +4,17 @@ import SwiftUI
 import UserMessagingPlatform
 
 /// AdMob 광고 단위. 앱 ID는 Info.plist의 GADApplicationIdentifier.
-/// 지금은 구글이 공개한 테스트용 ID다 — 출시 전에 AdMob에서 만든 실제 ID로 바꿔야 한다 (docs/ADS.md).
+/// 개발(Debug) 빌드는 구글이 공개한 테스트용 ID를 쓴다 — 자기 광고를 누르면 계정이 정지될 수 있다.
 enum AdUnit {
+    #if DEBUG
     static let banner = "ca-app-pub-3940256099942544/2435281174"
     static let interstitial = "ca-app-pub-3940256099942544/4411468910"
     static let rewarded = "ca-app-pub-3940256099942544/1712485313"
+    #else
+    static let banner = "ca-app-pub-1063542820867439/3182322134"
+    static let interstitial = "ca-app-pub-1063542820867439/9420427425"
+    static let rewarded = "ca-app-pub-1063542820867439/3681015582"
+    #endif
 }
 
 /// 광고: 게임 화면 아래 배너, 판 사이 전면 광고, 힌트용 보상형 광고.

@@ -8,9 +8,9 @@
 	<string>ko</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
-	<!-- AdMob 앱 ID. 지금은 구글 테스트용 — 출시 전에 실제 ID로 바꾼다 (docs/ADS.md) -->
+	<!-- AdMob 앱 ID -->
 	<key>GADApplicationIdentifier</key>
-	<string>ca-app-pub-3940256099942544~1458002511</string>
+	<string>ca-app-pub-1063542820867439~3046590768</string>
 	<key>NSUserTrackingUsageDescription</key>
 	<string>허용하면 관심사에 더 맞는 광고가 표시됩니다. 허용하지 않아도 앱은 똑같이 쓸 수 있습니다.</string>
 	<key>SKAdNetworkItems</key>
