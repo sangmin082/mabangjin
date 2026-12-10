@@ -18,6 +18,7 @@ Actions → **App Store metadata** → Run workflow 하면 아래를 App Store C
 | 콘텐츠 권한 | 서드파티 콘텐츠를 포함하지 않음 |
 | 심사 메모 | `store/metadata.json`의 `review_notes` |
 | 빌드 | 처리가 끝난 최신 1.0 빌드 |
+| 가격 / 판매 국가 | 무료 / 전체 국가 (정해져 있지 않을 때만) |
 | 스크린샷 | `store/screenshots/<언어>/*.png` (iPhone 6.9") |
 
 스크린샷은 Actions → **Store screenshots**가 6.9" 시뮬레이터에서 찍어 아티팩트 `store-screenshots`로 올린다.
@@ -25,7 +26,6 @@ Actions → **App Store metadata** → Run workflow 하면 아래를 App Store C
 
 ## 웹에서 해야 하는 것
 
-- **가격 및 사용 가능 여부**: 가격과 판매 국가
 - **앱 개인정보 보호**: "데이터를 수집하지 않음" 선택 (API가 없다)
 - **앱 심사 정보 › 연락처**: 이름·전화번호·이메일 (심사팀만 본다)
 - **심사용 화면 녹화**: 실제 iPhone에서 녹화해 심사 정보의 첨부 파일로 올리거나, 링크를 metadata 워크플로의 `video_url`에 넣는다

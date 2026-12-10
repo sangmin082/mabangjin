@@ -212,6 +212,50 @@ def upload_screenshots(localization_id, files, display_type="APP_IPHONE_67"):
     return done
 
 
+def set_free_price(app_id, base_territory="KOR"):
+    """가격표가 없으면 무료로 정한다. 이미 정해져 있으면 건드리지 않는다."""
+    existing = call("GET", f"/v1/appPriceSchedules/{app_id}/manualPrices", {"limit": 1}, soft=True)
+    if existing and existing.get("data"):
+        return "이미 정해져 있음"
+    points = call("GET", f"/v1/apps/{app_id}/appPricePoints",
+                  {"filter[territory]": base_territory, "limit": 200}, soft=True)
+    if points is None:
+        return None
+    free = next((x for x in points["data"] if float(x["attributes"].get("customerPrice") or 1) == 0), None)
+    if free is None:
+        print("  (무료 가격 단계를 찾지 못함)")
+        return None
+    res = call("POST", "/v1/appPriceSchedules", soft=True, body={
+        "data": {"type": "appPriceSchedules", "relationships": {
+            "app": {"data": {"type": "apps", "id": app_id}},
+            "baseTerritory": {"data": {"type": "territories", "id": base_territory}},
+            "manualPrices": {"data": [{"type": "appPrices", "id": "${price}"}]},
+        }},
+        "included": [{"type": "appPrices", "id": "${price}", "attributes": {"startDate": None},
+                      "relationships": {"appPricePoint": {"data": {"type": "appPricePoints", "id": free["id"]}}}}],
+    })
+    return "무료로 정함" if res is not None else None
+
+
+def set_all_territories(app_id):
+    """판매 국가가 정해져 있지 않으면 전체 국가로 정한다."""
+    if call("GET", f"/v1/apps/{app_id}/appAvailabilityV2", soft=True):
+        return "이미 정해져 있음"
+    territories = call("GET", "/v1/territories", {"limit": 200}, soft=True)
+    if territories is None:
+        return None
+    ids = [t["id"] for t in territories["data"]]
+    res = call("POST", "/v2/appAvailabilities", soft=True, body={
+        "data": {"type": "appAvailabilities", "attributes": {"availableInNewTerritories": True}, "relationships": {
+            "app": {"data": {"type": "apps", "id": app_id}},
+            "territoryAvailabilities": {"data": [{"type": "territoryAvailabilities", "id": "${" + t + "}"} for t in ids]},
+        }},
+        "included": [{"type": "territoryAvailabilities", "id": "${" + t + "}", "attributes": {"available": True},
+                      "relationships": {"territory": {"data": {"type": "territories", "id": t}}}} for t in ids],
+    })
+    return f"전체 {len(ids)}개 국가로 정함" if res is not None else None
+
+
 def main():
     meta = json.load(open("store/metadata.json"))
     support_url = os.environ["SUPPORT_URL"]
@@ -282,6 +326,11 @@ def main():
         "type": "apps", "id": app_id,
         "attributes": {"contentRightsDeclaration": "DOES_NOT_USE_THIRD_PARTY_CONTENT"}}}) is not None
 
+    price_state = territories_state = None
+    if meta.get("price") == "free":
+        price_state = set_free_price(app_id) or "**실패: 웹에서 입력**"
+        territories_state = set_all_territories(app_id) or "**실패: 웹에서 입력**"
+
     # 6) 스크린샷: store/screenshots/<언어>/*.png
     uploaded = {}
     for loc in call("GET", f"/v1/appStoreVersions/{version_id}/appStoreVersionLocalizations", {"limit": 50})["data"]:
@@ -302,6 +351,9 @@ def main():
         summary(f"| 카테고리 | {mark(categories_ok)} |")
     summary(f"| 연령 등급 (모두 없음) | {mark(age_ok)} |")
     summary(f"| 콘텐츠 권한 (서드파티 없음) | {mark(rights_ok)} |")
+    if price_state:
+        summary(f"| 가격 무료 | {price_state} |")
+        summary(f"| 판매 국가 | {territories_state} |")
     for locale, (done, total) in uploaded.items():
         summary(f"| 스크린샷 올리기 {locale} | {done}/{total}장 |")
 
