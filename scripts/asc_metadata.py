@@ -131,6 +131,7 @@ AGE_RATING_NONE = [
 AGE_RATING_FALSE = [
     "advertising", "gambling", "healthOrWellnessTopics", "lootBox", "messagingAndChat", "parentalControls",
     "ageAssurance", "unrestrictedWebAccess", "userGeneratedContent",
+    "socialMedia", "socialMediaAgeRestricted", "sharedLocation", "datingAndRelationships",
 ]
 
 
