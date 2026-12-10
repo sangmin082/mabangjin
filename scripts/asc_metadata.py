@@ -6,6 +6,7 @@
 - 심사 메모를 바꾸고, 처리가 끝난 최신 빌드를 버전에 연결한다.
 - 카테고리, 연령 등급(모두 '없음'), 콘텐츠 권한(서드파티 콘텐츠 없음)을 넣는다.
 - store/screenshots/<언어>/*.png 가 있으면 iPhone 6.9" 스크린샷으로 올린다(있던 것은 바꾼다).
+- store/metadata.json에 iap가 있으면 인앱결제 상품을 만들고 이름·가격·판매 국가·심사용 스크린샷을 넣는다.
 - 가격·앱 개인정보 보호처럼 웹에서 할 일은 상태만 보고한다.
 - 심사 제출은 하지 않는다 (웹에서 '심사를 위해 제출').
 
@@ -129,7 +130,7 @@ AGE_RATING_NONE = [
     "violenceRealisticProlongedGraphicOrSadistic", "violenceRealistic",
 ]
 AGE_RATING_FALSE = [
-    "advertising", "gambling", "healthOrWellnessTopics", "lootBox", "messagingAndChat", "parentalControls",
+    "gambling", "healthOrWellnessTopics", "lootBox", "messagingAndChat", "parentalControls",
     "ageAssurance", "unrestrictedWebAccess", "userGeneratedContent",
     "socialMedia", "socialMediaAgeRestricted", "sharedLocation", "datingAndRelationships",
 ]
@@ -143,13 +144,14 @@ def set_categories(info_id, categories):
     return res is not None
 
 
-def set_age_rating(info_id):
-    """폭력·도박·웹 접속 등 모든 항목을 '없음'으로 → 4+"""
+def set_age_rating(info_id, advertising=False):
+    """폭력·도박·웹 접속 등 모든 항목을 '없음'으로 → 4+. 광고가 있으면 '광고 있음'만 켠다."""
     declaration = (call("GET", f"/v1/appInfos/{info_id}/ageRatingDeclaration", soft=True) or {}).get("data")
     if not declaration:
         return False
     attributes = {k: "NONE" for k in AGE_RATING_NONE}
     attributes.update({k: False for k in AGE_RATING_FALSE})
+    attributes["advertising"] = advertising
     res = call("PATCH", f"/v1/ageRatingDeclarations/{declaration['id']}", soft=True,
                body={"data": {"type": "ageRatingDeclarations", "id": declaration["id"], "attributes": attributes}})
     return res is not None
@@ -211,6 +213,146 @@ def upload_screenshots(localization_id, files, display_type="APP_IPHONE_67"):
             done += 1
             print(f"  스크린샷 올림: {path}")
     return done
+
+
+def upload_asset(kind, parent_relationship, parent_type, parent_id, path):
+    """파일 하나를 예약 → 조각 업로드 → 확정 순서로 올린다."""
+    blob = open(path, "rb").read()
+    reserved = call("POST", f"/v1/{kind}", soft=True, body={"data": {
+        "type": kind,
+        "attributes": {"fileName": os.path.basename(path), "fileSize": len(blob)},
+        "relationships": {parent_relationship: {"data": {"type": parent_type, "id": parent_id}}},
+    }})
+    if reserved is None:
+        return False
+    asset = reserved["data"]
+    for op in asset["attributes"]["uploadOperations"]:
+        req = urllib.request.Request(op["url"], data=blob[op["offset"]:op["offset"] + op["length"]], method=op["method"])
+        for header in op["requestHeaders"]:
+            req.add_header(header["name"], header["value"])
+        try:
+            urllib.request.urlopen(req).read()
+        except urllib.error.HTTPError as e:
+            print(f"  (조각 업로드 실패 {e.code}: {os.path.basename(path)})")
+            return False
+    return call("PATCH", f"/v1/{kind}/{asset['id']}", soft=True, body={"data": {
+        "type": kind, "id": asset["id"],
+        "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(blob).hexdigest()},
+    }}) is not None
+
+
+def set_in_app_purchase(app_id, iap):
+    """인앱결제 상품(비소모성)을 만들고 이름·설명·가격·판매 국가·심사용 스크린샷을 넣는다.
+    이미 있는 것은 고치고, 가격과 판매 국가는 정해져 있으면 건드리지 않는다. 항목별 상태를 돌려준다."""
+    state = {}
+    ref = {"data": {"type": "inAppPurchases", "id": None}}
+    found = call("GET", f"/v1/apps/{app_id}/inAppPurchasesV2",
+                 {"filter[productId]": iap["product_id"], "limit": 1}, soft=True)
+    if found is None:
+        return {"상품": "**실패: 유료 앱 계약(계약·세금·금융)을 확인**"}
+    if found["data"]:
+        item = found["data"][0]
+        iap_id = item["id"]
+        call("PATCH", f"/v2/inAppPurchases/{iap_id}", soft=True, body={"data": {
+            "type": "inAppPurchases", "id": iap_id, "attributes": {"reviewNote": iap["review_note"]}}})
+        state["상품"] = f"있음 ({item['attributes'].get('state')})"
+    else:
+        made = call("POST", "/v2/inAppPurchases", soft=True, body={"data": {
+            "type": "inAppPurchases",
+            "attributes": {"name": iap["reference_name"], "productId": iap["product_id"],
+                           "inAppPurchaseType": "NON_CONSUMABLE", "reviewNote": iap["review_note"]},
+            "relationships": {"app": {"data": {"type": "apps", "id": app_id}}},
+        }})
+        if made is None:
+            return {"상품": "**실패: 유료 앱 계약(계약·세금·금융)을 확인**"}
+        if DRY_RUN:
+            return {"상품": "(dry run) 새로 만들 예정"}
+        iap_id = made["data"]["id"]
+        state["상품"] = "새로 만듦"
+    ref["data"]["id"] = iap_id
+
+    # 이름·설명
+    listed = call("GET", f"/v2/inAppPurchases/{iap_id}/inAppPurchaseLocalizations", {"limit": 50}, soft=True) or {}
+    existing = {x["attributes"]["locale"]: x for x in listed.get("data", [])}
+    done = 0
+    for locale, values in iap["localizations"].items():
+        if locale in existing:
+            ok = call("PATCH", f"/v1/inAppPurchaseLocalizations/{existing[locale]['id']}", soft=True, body={"data": {
+                "type": "inAppPurchaseLocalizations", "id": existing[locale]["id"], "attributes": values}})
+        else:
+            ok = call("POST", "/v1/inAppPurchaseLocalizations", soft=True, body={"data": {
+                "type": "inAppPurchaseLocalizations", "attributes": {"locale": locale, **values},
+                "relationships": {"inAppPurchaseV2": ref}}})
+        done += ok is not None
+    state["이름·설명"] = f"{done}/{len(iap['localizations'])}개 언어"
+
+    # 가격
+    base = iap["base_territory"]
+    manual = call("GET", f"/v1/inAppPurchasePriceSchedules/{iap_id}/manualPrices", {"limit": 1}, soft=True)
+    if manual and manual.get("data"):
+        state["가격"] = "이미 정해져 있음"
+    else:
+        point, page = None, {"filter[territory]": base, "limit": 200}
+        path = f"/v2/inAppPurchases/{iap_id}/pricePoints"
+        while path and point is None:
+            points = call("GET", path, page, soft=True)
+            if points is None:
+                break
+            point = next((x for x in points["data"]
+                          if float(x["attributes"].get("customerPrice") or -1) == float(iap["price"])), None)
+            following = points.get("links", {}).get("next")
+            path, page = (following[len(API):], None) if following else (None, None)
+        if point is None:
+            state["가격"] = f"**실패: {base} {iap['price']} 가격 단계를 찾지 못함**"
+        else:
+            res = call("POST", "/v1/inAppPurchasePriceSchedules", soft=True, body={
+                "data": {"type": "inAppPurchasePriceSchedules", "relationships": {
+                    "inAppPurchase": ref,
+                    "baseTerritory": {"data": {"type": "territories", "id": base}},
+                    "manualPrices": {"data": [{"type": "inAppPurchasePrices", "id": "${price}"}]},
+                }},
+                "included": [{"type": "inAppPurchasePrices", "id": "${price}", "attributes": {"startDate": None},
+                              "relationships": {
+                                  "inAppPurchaseV2": ref,
+                                  "inAppPurchasePricePoint": {"data": {"type": "inAppPurchasePricePoints", "id": point["id"]}},
+                              }}],
+            })
+            state["가격"] = f"{base} {iap['price']}로 정함" if res is not None else "**실패: 웹에서 입력**"
+    usa = call("GET", f"/v1/inAppPurchasePriceSchedules/{iap_id}/automaticPrices",
+               {"filter[territory]": "USA", "include": "inAppPurchasePricePoint", "limit": 1}, soft=True) or {}
+    dollars = [x["attributes"].get("customerPrice") for x in usa.get("included", [])
+               if x["type"] == "inAppPurchasePricePoints"]
+    if dollars:
+        state["가격"] += f" (미국 ${dollars[0]}, 다른 나라는 자동 환산)"
+
+    # 판매 국가
+    if call("GET", f"/v2/inAppPurchases/{iap_id}/inAppPurchaseAvailability", soft=True):
+        state["판매 국가"] = "이미 정해져 있음"
+    else:
+        territories = call("GET", "/v1/territories", {"limit": 200}, soft=True) or {"data": []}
+        ids = [t["id"] for t in territories["data"]]
+        res = call("POST", "/v1/inAppPurchaseAvailabilities", soft=True, body={"data": {
+            "type": "inAppPurchaseAvailabilities", "attributes": {"availableInNewTerritories": True},
+            "relationships": {"inAppPurchase": ref,
+                              "availableTerritories": {"data": [{"type": "territories", "id": t} for t in ids]}},
+        }})
+        state["판매 국가"] = f"전체 {len(ids)}개 국가로 정함" if res is not None else "**실패: 웹에서 입력**"
+
+    # 심사용 스크린샷 (결제 버튼이 보이는 화면)
+    shot = iap.get("review_screenshot")
+    if shot and os.path.exists(shot):
+        if (call("GET", f"/v2/inAppPurchases/{iap_id}/appStoreReviewScreenshot", soft=True) or {}).get("data"):
+            state["심사용 스크린샷"] = "이미 있음"
+        else:
+            ok = upload_asset("inAppPurchaseAppStoreReviewScreenshots", "inAppPurchaseV2", "inAppPurchases", iap_id, shot)
+            state["심사용 스크린샷"] = "올림" if ok else "**실패: 웹에서 올리기**"
+    else:
+        state["심사용 스크린샷"] = "**파일 없음**"
+
+    now = call("GET", f"/v2/inAppPurchases/{iap_id}", soft=True)
+    if now:
+        state["상태"] = now["data"]["attributes"].get("state")
+    return state
 
 
 def set_free_price(app_id, base_territory="KOR"):
@@ -341,7 +483,8 @@ def main():
 
     # 5) 카테고리·연령 등급·콘텐츠 권한
     categories_ok = set_categories(info["id"], meta["categories"]) if meta.get("categories") else None
-    age_ok = set_age_rating(info["id"])
+    age_ok = set_age_rating(info["id"], advertising=bool(meta.get("ads")))
+    iap_state = set_in_app_purchase(app_id, meta["iap"]) if meta.get("iap") else {}
     rights_ok = call("PATCH", f"/v1/apps/{app_id}", soft=True, body={"data": {
         "type": "apps", "id": app_id,
         "attributes": {"contentRightsDeclaration": "DOES_NOT_USE_THIRD_PARTY_CONTENT"}}}) is not None
@@ -369,7 +512,9 @@ def main():
     mark = lambda ok: "입력함" if ok else "**실패: 웹에서 입력**"
     if categories_ok is not None:
         summary(f"| 카테고리 | {mark(categories_ok)} |")
-    summary(f"| 연령 등급 (모두 없음) | {mark(age_ok)} |")
+    summary(f"| 연령 등급 ({'광고 있음, 나머지 없음' if meta.get('ads') else '모두 없음'}) | {mark(age_ok)} |")
+    for key, value in iap_state.items():
+        summary(f"| 인앱결제 {key} | {value} |")
     summary(f"| 콘텐츠 권한 (서드파티 없음) | {mark(rights_ok)} |")
     if price_state:
         summary(f"| 가격 무료 | {price_state} |")
@@ -396,6 +541,8 @@ def main():
               for m in price.get("data", []) if m["relationships"]["appPricePoint"]["data"]["id"] in points]
     summary(f"| 가격 (기준 국가) | {', '.join(prices) or '**설정 안 됨**'} |")
 
+    if iap_state:
+        summary("\n인앱결제는 첫 심사 때 앱 버전과 함께 내야 한다: 웹의 버전 페이지 › '앱 내 구입 및 구독'에서 상품을 선택.")
     summary("\n남은 일: 앱 심사 정보 › 첨부 파일에 영상 올리기(링크를 넣지 않았다면) → 웹에서 '심사를 위해 제출'")
 
 
