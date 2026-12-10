@@ -5,9 +5,6 @@ on:
   workflow_dispatch:
   push:
     tags: ["v*"]
-    # 임시: main에 합치기 전, 작업 브랜치에서 이 파일을 고쳤을 때만 한 번 돌린다
-    branches: ['claude/**']
-    paths: ['.github/workflows/testflight.yml']
 
 concurrency:
   group: testflight
