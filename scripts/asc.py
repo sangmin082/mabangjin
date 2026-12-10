@@ -4,6 +4,7 @@
 - 번들 ID가 없으면 등록한다.
 - 앱 레코드가 있는지 확인한다(애플이 API로 앱 생성을 막아 두어 이것만은 웹에서 한 번 만들어야 한다).
 - TestFlight에 올라간 가장 큰 빌드 번호 + 1을 다음 빌드 번호로 정한다.
+- 내부 테스터 그룹을 만들고(모든 빌드 자동 접근) 계정 소유자를 테스터로 넣는다.
 
 환경 변수: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH
 """
@@ -75,6 +76,85 @@ def next_build_number(app_id, minimum):
     return max(latest + 1, minimum)
 
 
+def try_call(method, path, params=None, body=None):
+    """실패해도 멈추지 않는 호출. (상태 코드, 응답) — 저장소가 공개라 응답 내용은 로그에 찍지 않는다."""
+    url = API + path
+    if params:
+        url += "?" + urllib.parse.urlencode(params)
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(url, data=data, method=method)
+    req.add_header("Authorization", "Bearer " + token())
+    req.add_header("Content-Type", "application/json")
+    try:
+        with urllib.request.urlopen(req) as res:
+            raw = res.read()
+            return res.status, (json.loads(raw) if raw else {})
+    except urllib.error.HTTPError as e:
+        raw = e.read()
+        try:
+            return e.code, json.loads(raw)
+        except ValueError:
+            return e.code, {}
+
+
+def error_codes(response):
+    return ", ".join(err.get("code", "?") for err in response.get("errors", [])) or "알 수 없음"
+
+
+TESTER_GROUP = "Internal"
+
+
+def ensure_internal_tester(app_id):
+    """내부 테스터 그룹에 계정 소유자를 넣는다. 실패해도 업로드는 계속한다. 이메일은 출력하지 않는다."""
+    status, res = try_call("GET", f"/v1/apps/{app_id}/betaGroups", {"limit": 200})
+    if status != 200:
+        return f"테스터 그룹을 읽지 못함 ({status}: {error_codes(res)})"
+    group = next((g for g in res["data"] if g["attributes"].get("isInternalGroup")), None)
+    if group is None:
+        status, res = try_call("POST", "/v1/betaGroups", body={"data": {
+            "type": "betaGroups",
+            "attributes": {"name": TESTER_GROUP, "isInternalGroup": True, "hasAccessToAllBuilds": True},
+            "relationships": {"app": {"data": {"type": "apps", "id": app_id}}},
+        }})
+        if status != 201:
+            return f"테스터 그룹을 만들지 못함 ({status}: {error_codes(res)})"
+        group = res["data"]
+        print("내부 테스터 그룹을 만듦")
+    group_id = group["id"]
+
+    status, res = try_call("GET", "/v1/users", {"limit": 200})
+    if status != 200:
+        return f"팀 사용자를 읽지 못함 ({status}: {error_codes(res)}) — API 키 권한을 확인하세요"
+    owner = next((u for u in res["data"] if "ACCOUNT_HOLDER" in (u["attributes"].get("roles") or [])), None)
+    if owner is None:
+        return "계정 소유자를 찾지 못함"
+    attrs = owner["attributes"]
+    email = attrs.get("username") or attrs.get("email")
+
+    status, res = try_call("GET", f"/v1/betaGroups/{group_id}/betaTesters", {"limit": 200})
+    if status == 200 and any((t["attributes"].get("email") or "").lower() == (email or "").lower() for t in res["data"]):
+        return "계정 소유자가 이미 내부 테스터입니다"
+
+    status, res = try_call("POST", "/v1/betaTesters", body={"data": {
+        "type": "betaTesters",
+        "attributes": {"email": email, "firstName": attrs.get("firstName"), "lastName": attrs.get("lastName")},
+        "relationships": {"betaGroups": {"data": [{"type": "betaGroups", "id": group_id}]}},
+    }})
+    if status == 201:
+        return "계정 소유자를 내부 테스터로 추가함"
+    # 이미 다른 앱의 테스터로 있으면 그 테스터를 그룹에 넣는다
+    first_error = f"{status}: {error_codes(res)}"
+    status, res = try_call("GET", "/v1/betaTesters", {"filter[email]": email, "limit": 10})
+    if status == 200 and res["data"]:
+        tester_id = res["data"][0]["id"]
+        status, res = try_call("POST", f"/v1/betaGroups/{group_id}/relationships/betaTesters",
+                               body={"data": [{"type": "betaTesters", "id": tester_id}]})
+        if status in (200, 204):
+            return "계정 소유자를 내부 테스터로 추가함"
+        return f"테스터를 그룹에 넣지 못함 ({status}: {error_codes(res)})"
+    return f"테스터를 만들지 못함 ({first_error})"
+
+
 def summary(text):
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if path:
@@ -95,6 +175,7 @@ def main():
     parser.add_argument("--bundle-id", required=True)
     parser.add_argument("--name", required=True)
     parser.add_argument("--min-build", type=int, default=1)
+    parser.add_argument("--tester-only", action="store_true", help="테스터만 추가하고 끝낸다")
     args = parser.parse_args()
 
     ensure_bundle_id(args.bundle_id, args.name)
@@ -112,6 +193,10 @@ def main():
             "3. 이 워크플로를 다시 실행하세요."
         )
         sys.exit(f"::error::App Store Connect에 {args.bundle_id} 앱이 없습니다. 실행 요약(Summary)의 안내를 따라 주세요.")
+
+    summary("### 내부 테스터\n" + ensure_internal_tester(app["id"]))
+    if args.tester_only:
+        return
 
     build = next_build_number(app["id"], args.min_build)
     print(f"앱 ID {app['id']}, 다음 빌드 번호 {build}")
