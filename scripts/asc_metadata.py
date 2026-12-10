@@ -257,6 +257,20 @@ def set_all_territories(app_id):
     return f"전체 {len(ids)}개 국가로 정함" if res is not None else None
 
 
+def borrowed_contact(own_app_id, keys):
+    """같은 계정의 다른 앱 심사 정보에서 연락처를 찾는다."""
+    for other in (call("GET", "/v1/apps", {"limit": 200}, soft=True) or {}).get("data", []):
+        if other["id"] == own_app_id:
+            continue
+        versions = call("GET", f"/v1/apps/{other['id']}/appStoreVersions", {"limit": 5}, soft=True) or {}
+        for v in versions.get("data", []):
+            found = (call("GET", f"/v1/appStoreVersions/{v['id']}/appStoreReviewDetail", soft=True) or {}).get("data")
+            if found and all(found["attributes"].get(k) for k in keys):
+                print("  심사 연락처: 다른 앱에서 가져옴")
+                return {k: found["attributes"][k] for k in keys}
+    return None
+
+
 def main():
     meta = json.load(open("store/metadata.json"))
     support_url = os.environ["SUPPORT_URL"]
@@ -295,16 +309,21 @@ def main():
     notes = meta["review_notes"].replace("{VIDEO}", video)
     if len(notes) > 4000:
         sys.exit(f"::error::심사 메모가 4000자를 넘습니다 ({len(notes)})")
+    contact_keys = ("contactFirstName", "contactLastName", "contactPhone", "contactEmail")
     detail = call("GET", f"/v1/appStoreVersions/{version_id}/appStoreReviewDetail").get("data")
+    contact = {k: detail["attributes"].get(k) for k in contact_keys} if detail else {}
+    if not all(contact.get(k) for k in contact_keys):
+        # 연락처는 저장소에 적지 않는다. 같은 계정의 다른 앱에 넣어 둔 것을 가져온다 (로그에 찍지 않음)
+        contact = borrowed_contact(app_id, contact_keys) or {}
+    has_contact = all(contact.get(k) for k in contact_keys)
+    attributes = {"notes": notes, "demoAccountRequired": False, **({k: contact[k] for k in contact_keys} if has_contact else {})}
     if detail:
-        patch("appStoreReviewDetails", detail["id"], {"notes": notes, "demoAccountRequired": False})
-        contact = detail["attributes"]
-        has_contact = all(contact.get(k) for k in ("contactFirstName", "contactLastName", "contactPhone", "contactEmail"))
-        print("  심사 메모: 수정")
+        ok = call("PATCH", f"/v1/appStoreReviewDetails/{detail['id']}", soft=True, body={"data": {
+            "type": "appStoreReviewDetails", "id": detail["id"], "attributes": attributes}}) is not None
+        print("  심사 메모: 수정" if ok else "  심사 메모: 수정 실패 (연락처를 웹에서 넣은 뒤 다시 실행)")
     else:
-        create("appStoreReviewDetails", {"notes": notes, "demoAccountRequired": False},
+        create("appStoreReviewDetails", attributes,
                {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": version_id}}})
-        has_contact = False
         print("  심사 메모: 새로 만듦")
 
     # 4) 빌드: 처리가 끝난 가장 최근 빌드
