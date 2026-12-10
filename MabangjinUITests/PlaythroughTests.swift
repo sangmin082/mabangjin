@@ -77,12 +77,8 @@ final class PlaythroughTests: XCTestCase {
         tap("menu-rules")
         XCTAssertTrue(app.staticTexts["타일 놓기"].waitForExistence(timeout: 5))
         shot("02-rules")
-        let key = app.buttons["show-key"]
-        for _ in 0..<8 where !key.isHittable { app.swipeUp() }
-        key.tap()
         app.swipeUp()
-        XCTAssertTrue(element("glyph-key").waitForExistence(timeout: 5))
-        shot("03-glyph-key")
+        shot("03-methods")
     }
 
     /// 3×3 퍼즐을 직접 풀고 다음 퍼즐로 넘어간다
@@ -167,7 +163,7 @@ final class PlaythroughTests: XCTestCase {
         shot("10-5x5-free-solved")
     }
 
-    /// 최종 시험: 고대 문자 타일, 줄어드는 시간, 나갔다 와도 이어진다
+    /// 최종 시험: 줄어드는 시간, 나갔다 와도 이어진다
     func testTrialKeepsRunning() {
         tap("menu-trial")
         let board = readBoard(7)
@@ -188,18 +184,11 @@ final class PlaythroughTests: XCTestCase {
         XCTAssertTrue(element("time").label.hasPrefix("59:"), element("time").label)
     }
 
-    /// 고대 문자로 보기를 켜면 퍼즐도 기호로 나온다
-    func testGlyphSetting() {
-        let toggle = app.switches["glyph-toggle"]
-        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
-        for _ in 0..<4 where !toggle.isHittable { app.swipeUp() }
-        // 글자가 붙은 토글은 가운데를 누르면 안 바뀔 때가 있어 안쪽 스위치를 누른다
-        let inner = toggle.switches.firstMatch
-        if inner.exists { inner.tap() } else { toggle.tap() }
-        app.swipeDown()
+    /// 7×7 퍼즐과 오늘의 퍼즐 화면
+    func testLargeBoards() {
         start(size: 7, difficulty: 1, menu: "menu-stage")
         _ = readBoard(7)
-        shot("12-7x7-glyphs")
+        shot("12-7x7-normal")
         tap("back")
         tap("menu-daily")
         _ = readBoard(6)

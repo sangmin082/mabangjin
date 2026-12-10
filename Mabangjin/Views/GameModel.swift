@@ -9,7 +9,7 @@ enum GameMode: Hashable, Sendable {
     case daily(day: Int)
     /// 자유 작성: 1만 놓인 빈 판
     case free(n: Int)
-    /// 최종 시험: 7×7 자유 작성, 고대 문자, 1시간
+    /// 최종 시험: 7×7 자유 작성, 1시간, 합계는 맞음·틀림만
     case trial
 
     static let dailySize = 6
@@ -60,7 +60,7 @@ final class GameModel: ObservableObject {
     @Published private(set) var outcome: Outcome?
     @Published private(set) var elapsed = 0
     @Published private(set) var notice: Notice?
-    /// 트레이에 타일을 늘어놓는 순서. 최종 시험에서는 섞여 있다.
+    /// 트레이에 타일을 늘어놓는 순서
     @Published private(set) var trayOrder: [Int] = []
     /// 힌트로 방금 채운 칸
     @Published private(set) var flashedCell: Int?
@@ -112,13 +112,7 @@ final class GameModel: ObservableObject {
     private func begin(_ state: GameState, elapsed: Int, deadline: Date?) {
         self.deadline = deadline
         self.elapsed = elapsed
-        var order = state.tiles
-        if mode.isTrial {
-            // 판마다 정해진 순서로 섞는다 (나갔다 와도 같은 자리)
-            var rng = SeededRandom(seed: SeededRandom.seed(3, state.puzzle.givens.firstIndex(of: 1) ?? 0))
-            order.shuffle(using: &rng)
-        }
-        trayOrder = order
+        trayOrder = state.tiles
         game = state
         tick()
     }

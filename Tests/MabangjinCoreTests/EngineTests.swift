@@ -203,16 +203,6 @@ final class EngineTests: XCTestCase {
         XCTAssertTrue(game.isSolved)
     }
 
-    func testGlyphDigits() {
-        XCTAssertEqual(Glyph.digits(1), [1])
-        XCTAssertEqual(Glyph.digits(7), [7])
-        XCTAssertEqual(Glyph.digits(8), [1, 1])
-        XCTAssertEqual(Glyph.digits(14), [1, 7])
-        XCTAssertEqual(Glyph.digits(49), [6, 7])
-        XCTAssertEqual(Set((1...49).map { Glyph.digits($0) }).count, 49)
-        for v in 1...49 { XCTAssertEqual(Glyph.value(Glyph.digits(v)), v) }
-    }
-
     func testGenerationIsFastEnough() {
         let start = Date()
         _ = Generator.puzzle(n: 7, difficulty: .hard, seed: 12345)

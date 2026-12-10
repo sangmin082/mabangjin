@@ -3,7 +3,6 @@ import SwiftUI
 struct HomeView: View {
     @AppStorage("size") private var size = 4
     @AppStorage("difficulty") private var difficulty: Difficulty = .easy
-    @AppStorage("glyphs") private var glyphs = false
     @State private var showRules = false
     /// 게임에서 돌아오면 기록을 다시 읽는다
     @State private var statsTick = 0
@@ -20,20 +19,7 @@ struct HomeView: View {
                             .padding(.bottom, 30)
 
                         menu
-
-                        Toggle(isOn: $glyphs) {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("고대 문자로 보기")
-                                    .font(.subheadline.weight(.semibold))
-                                    .foregroundStyle(Theme.text)
-                                Text("숫자 대신 기호 일곱 개로 적힌 타일")
-                                    .font(.caption)
-                                    .foregroundStyle(Theme.textSoft)
-                            }
-                        }
-                        .tint(Theme.gold)
-                        .padding(.vertical, 16)
-                        .accessibilityIdentifier("glyph-toggle")
+                            .padding(.bottom, 24)
                     }
                     .padding(.horizontal, 26)
                 }
@@ -146,7 +132,7 @@ struct HomeView: View {
     private var trialDetail: LocalizedStringKey {
         _ = statsTick
         let passes = Stats.trialPasses
-        return passes > 0 ? "7×7 · 1시간 · 통과 \(passes)번" : "7×7 · 1시간 · 고대 문자"
+        return passes > 0 ? "7×7 · 1시간 · 통과 \(passes)번" : "7×7 · 1시간 · 1만 놓인 빈 판"
     }
 
     private var record: some View {

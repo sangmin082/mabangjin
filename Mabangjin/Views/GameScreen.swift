@@ -4,7 +4,6 @@ struct GameScreen: View {
     @StateObject private var model: GameModel
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
-    @AppStorage("glyphs") private var glyphSetting = false
     @State private var showRules = false
     @State private var confirmReset = false
 
@@ -13,9 +12,6 @@ struct GameScreen: View {
     init(mode: GameMode) {
         _model = StateObject(wrappedValue: GameModel(mode: mode))
     }
-
-    /// 최종 시험은 언제나 고대 문자
-    private var glyphs: Bool { model.mode.isTrial || glyphSetting }
 
     var body: some View {
         ZStack {
@@ -148,7 +144,6 @@ struct GameScreen: View {
             BoardView(
                 game: game,
                 selection: model.selection,
-                glyphs: glyphs,
                 showSums: !model.mode.isTrial,
                 flashedCell: model.flashedCell,
                 unit: unit,
@@ -171,8 +166,7 @@ struct GameScreen: View {
                     game: game,
                     order: model.trayOrder,
                     selection: model.selection,
-                    glyphs: glyphs,
-                    columns: columns,
+                        columns: columns,
                     tile: tile,
                     onTap: { model.tapTile($0) }
                 )

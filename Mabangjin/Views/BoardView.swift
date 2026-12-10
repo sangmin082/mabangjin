@@ -4,7 +4,6 @@ import SwiftUI
 struct BoardView: View {
     let game: GameState
     let selection: Selection?
-    let glyphs: Bool
     /// false면 합계를 숫자로 보여 주지 않고 맞음·틀림만 점으로 표시한다 (최종 시험)
     let showSums: Bool
     var flashedCell: Int? = nil
@@ -79,7 +78,7 @@ struct BoardView: View {
                 RoundedRectangle(cornerRadius: unit * 0.12)
                     .fill(fill)
                 if value != 0 {
-                    TileFace(value: value, glyphs: glyphs, size: unit)
+                    TileFace(value: value, size: unit)
                 }
                 if selected {
                     RoundedRectangle(cornerRadius: unit * 0.12)
@@ -141,7 +140,6 @@ struct TrayView: View {
     let game: GameState
     let order: [Int]
     let selection: Selection?
-    let glyphs: Bool
     let columns: Int
     let tile: CGFloat
     let onTap: (Int) -> Void
@@ -170,7 +168,7 @@ struct TrayView: View {
             ZStack {
                 RoundedRectangle(cornerRadius: tile * 0.14)
                     .fill(Theme.parchment)
-                TileFace(value: value, glyphs: glyphs, size: tile)
+                TileFace(value: value, size: tile)
                 if selected {
                     RoundedRectangle(cornerRadius: tile * 0.14)
                         .strokeBorder(Theme.gold, lineWidth: 3)

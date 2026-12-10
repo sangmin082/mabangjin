@@ -30,12 +30,10 @@ STRINGS = {
     "자유 작성": "Free Build",
     "1만 놓인 %lld×%lld 빈 판": "Empty %lld×%lld board, only the 1 placed",
     "최종 시험": "The Trial",
-    "7×7 · 1시간 · 고대 문자": "7×7 · 1 hour · ancient script",
+    "7×7 · 1시간 · 1만 놓인 빈 판": "7×7 · 1 hour · only the 1 placed",
     "7×7 · 1시간 · 통과 %lld번": "7×7 · 1 hour · passed %lld×",
     "규칙과 작성법": "Rules & Methods",
     "놓는 법, 합계 읽는 법": "Placing tiles, reading sums",
-    "고대 문자로 보기": "Show ancient script",
-    "숫자 대신 기호 일곱 개로 적힌 타일": "Tiles written with seven symbols instead of digits",
     # 게임 화면
     "나가기": "Leave",
     "규칙": "Rules",
@@ -80,8 +78,8 @@ STRINGS = {
         "Each puzzle has exactly one answer. Easy ones fall to subtracting along lines with one gap; harder ones make you reason about which numbers are left.",
     "1만 놓인 빈 판입니다. 합만 맞으면 어떤 배치든 정답입니다.":
         "An empty board with only the 1 placed. Any arrangement whose sums work is correct.",
-    "7×7 자유 작성을 고대 문자 타일로, 한 시간 안에 끝내야 합니다. 들어가는 순간 시간이 흐르고, 나가도 멈추지 않습니다. 합계는 맞았는지만 알려 줍니다.":
-        "A 7×7 free build with ancient-script tiles, to finish within one hour. The clock starts the moment you enter and doesn't stop if you leave. Lines only tell you right or wrong.",
+    "7×7 자유 작성을 한 시간 안에 끝내야 합니다. 들어가는 순간 시간이 흐르고, 나가도 멈추지 않습니다. 합계는 맞았는지만 알려 줍니다.":
+        "A 7×7 free build to finish within one hour. The clock starts the moment you enter and doesn't stop if you leave. Lines only tell you right or wrong.",
     "한 줄의 합": "Line sums",
     "작성법": "Methods",
     "홀수 판 (3×3, 5×5, 7×7)": "Odd boards (3×3, 5×5, 7×7)",
@@ -90,12 +88,6 @@ STRINGS = {
     "1이 다른 칸에 있을 때 (5×5, 7×7)": "When the 1 is elsewhere (5×5, 7×7)",
     "1에서 시작해 오른쪽으로 두 칸, 아래로 한 칸씩 건너뛰며 다음 수를 놓습니다. 판을 벗어나면 반대편으로 넘어가고, 갈 칸에 이미 수가 있으면 왼쪽으로 한 칸 옮깁니다. 1이 어디에 있든 통합니다.":
         "From the 1, jump two cells right and one down for each next number. Wrap around when you leave the board; if the cell is taken, move one cell left instead. It works wherever the 1 is.",
-    "고대 문자": "Ancient script",
-    "기호는 일곱 개뿐이고, 1부터 49까지를 기호 하나나 둘로 적습니다. 규칙을 스스로 찾아내는 것도 시험의 일부입니다.":
-        "There are only seven symbols, and 1 to 49 are written with one or two of them. Working out the rule is part of the trial.",
-    "해독표 보기": "Show the key",
-    "기호의 획 수가 곧 값입니다(1~7). 기호가 둘이면 앞의 기호는 7이 몇 번 들었는지입니다. 앞 기호 × 7 + 뒤 기호.":
-        "A symbol's stroke count is its value (1–7). With two symbols, the first counts sevens: first × 7 + second.",
 }
 
 

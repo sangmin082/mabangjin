@@ -3,7 +3,6 @@ import SwiftUI
 /// 규칙과 작성법 한 장
 struct RulesView: View {
     @Environment(\.dismiss) private var dismiss
-    @State private var showKey = false
 
     private let rules: [(title: LocalizedStringKey, body: LocalizedStringKey)] = [
         ("마방진", "1부터 칸 수만큼의 수를 한 번씩 써서 가로줄, 세로줄, 두 대각선의 합을 모두 같게 만듭니다."),
@@ -11,7 +10,7 @@ struct RulesView: View {
         ("합계 읽기", "판 오른쪽과 아래의 숫자는 그 줄이 목표까지 얼마나 남았는지입니다. 오른쪽 위와 아래 모서리는 두 대각선입니다. 줄이 맞으면 표시가 초록으로 바뀝니다."),
         ("퍼즐 풀기", "답이 하나뿐인 퍼즐입니다. 쉬움은 한 칸 남은 줄을 빼기만 해도 풀리고, 어려워질수록 남은 수를 따져 봐야 합니다."),
         ("자유 작성", "1만 놓인 빈 판입니다. 합만 맞으면 어떤 배치든 정답입니다."),
-        ("최종 시험", "7×7 자유 작성을 고대 문자 타일로, 한 시간 안에 끝내야 합니다. 들어가는 순간 시간이 흐르고, 나가도 멈추지 않습니다. 합계는 맞았는지만 알려 줍니다."),
+        ("최종 시험", "7×7 자유 작성을 한 시간 안에 끝내야 합니다. 들어가는 순간 시간이 흐르고, 나가도 멈추지 않습니다. 합계는 맞았는지만 알려 줍니다."),
     ]
 
     private let methods: [(title: LocalizedStringKey, body: LocalizedStringKey)] = [
@@ -56,21 +55,6 @@ struct RulesView: View {
                     example(Constructor.siamese(5))
                     paragraph(methods[1].title, methods[1].body)
                     example(Constructor.knight(5, startRow: 1, startCol: 3))
-
-                    divider
-                    Text("고대 문자")
-                        .font(.system(.headline, design: .serif))
-                    Text("기호는 일곱 개뿐이고, 1부터 49까지를 기호 하나나 둘로 적습니다. 규칙을 스스로 찾아내는 것도 시험의 일부입니다.")
-                        .font(.subheadline)
-                        .foregroundStyle(Theme.textSoft)
-                        .fixedSize(horizontal: false, vertical: true)
-                    if showKey {
-                        glyphKey
-                    } else {
-                        Button("해독표 보기") { showKey = true }
-                            .buttonStyle(GoldButtonStyle())
-                            .accessibilityIdentifier("show-key")
-                    }
                 }
                 .foregroundStyle(Theme.text)
                 .padding(24)
@@ -121,36 +105,5 @@ struct RulesView: View {
         }
         .frame(maxWidth: .infinity)
         .accessibilityHidden(true)
-    }
-
-    private var glyphKey: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text("기호의 획 수가 곧 값입니다(1~7). 기호가 둘이면 앞의 기호는 7이 몇 번 들었는지입니다. 앞 기호 × 7 + 뒤 기호.")
-                .font(.subheadline)
-                .foregroundStyle(Theme.textSoft)
-                .fixedSize(horizontal: false, vertical: true)
-            HStack(spacing: 6) {
-                ForEach(1...7, id: \.self) { value in
-                    keyTile(value)
-                }
-            }
-            HStack(spacing: 6) {
-                ForEach([8, 14, 15, 30, 49], id: \.self) { value in
-                    keyTile(value)
-                }
-            }
-        }
-        .accessibilityIdentifier("glyph-key")
-    }
-
-    private func keyTile(_ value: Int) -> some View {
-        VStack(spacing: 4) {
-            TileFace(value: value, glyphs: true, size: 40)
-                .frame(width: 40, height: 40)
-                .background(RoundedRectangle(cornerRadius: 6).fill(Theme.parchment))
-            Text(verbatim: "\(value)")
-                .font(.caption.monospacedDigit())
-                .foregroundStyle(Theme.textSoft)
-        }
     }
 }
