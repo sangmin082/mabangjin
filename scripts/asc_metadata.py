@@ -67,6 +67,10 @@ def call(method, path, params=None, body=None, soft=False):
             codes = ""
             try:
                 codes = "; ".join(f"{x.get('code')}: {x.get('detail')}" for x in json.loads(detail).get("errors", []))
+                for x in json.loads(detail).get("errors", []):
+                    for where, items in ((x.get("meta") or {}).get("associatedErrors") or {}).items():
+                        for item in items:
+                            print(f"    - {where.split('?')[0]}: {item.get('code')}: {item.get('detail')}")
             except ValueError:
                 pass
             print(f"  (실패: {method} {path} {e.code} {codes[:400]})")
