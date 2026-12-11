@@ -450,6 +450,19 @@ def borrowed_contact(own_app_id, keys):
     return None
 
 
+def borrowed_copyright(own_app_id):
+    """같은 계정의 다른 앱 버전에 적힌 저작권 표기를 찾는다 (이름은 저장소에 적지 않는다)."""
+    for other in (call("GET", "/v1/apps", {"limit": 200}, soft=True) or {}).get("data", []):
+        if other["id"] == own_app_id:
+            continue
+        versions = call("GET", f"/v1/apps/{other['id']}/appStoreVersions", {"limit": 5}, soft=True) or {}
+        for v in versions.get("data", []):
+            text = (v["attributes"].get("copyright") or "").strip()
+            if text:
+                return text
+    return None
+
+
 def main():
     meta = json.load(open("store/metadata.json"))
     support_url = os.environ["SUPPORT_URL"]
@@ -481,6 +494,16 @@ def main():
         {loc: {**values, "supportUrl": support_url, "marketingUrl": support_url}
          for loc, values in meta["version_localizations"].items()},
     )
+
+    # 저작권 표기: 비어 있으면 다른 앱의 표기에서 이름을 가져와 올해로 넣는다 (로그에 찍지 않음)
+    copyright_ok = bool((version["attributes"].get("copyright") or "").strip())
+    if not copyright_ok:
+        text = borrowed_copyright(app_id)
+        if text:
+            holder = text.lstrip("©(cC) ").lstrip("0123456789-–, ").strip() or text
+            copyright_ok = call("PATCH", f"/v1/appStoreVersions/{version_id}", soft=True, body={"data": {
+                "type": "appStoreVersions", "id": version_id,
+                "attributes": {"copyright": f"{time.strftime('%Y')} {holder}"}}}) is not None
 
     # 3) 심사 메모
     video = (f"is available here: {video_url}" if video_url
@@ -547,6 +570,7 @@ def main():
     summary(f"| 심사 메모 | 입력함 ({len(notes)}자){' · 영상 링크 포함' if video_url else ' · 영상은 심사 정보 첨부 파일로'} |")
     summary(f"| 심사 연락처 | {'있음' if has_contact else '**없음: 웹에서 이름·전화·이메일 입력**'} |")
     summary(f"| 빌드 | {build_number or '**처리된 빌드 없음**'} |")
+    summary(f"| 저작권 표기 | {'있음' if copyright_ok else '**없음: 웹의 버전 페이지 › 저작권에 입력**'} |")
     mark = lambda ok: "입력함" if ok else "**실패: 웹에서 입력**"
     if categories_ok is not None:
         summary(f"| 카테고리 | {mark(categories_ok)} |")
