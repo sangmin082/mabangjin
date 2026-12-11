@@ -1,0 +1,30 @@
+name: Submit for review
+
+# 1.0 버전(과 인앱결제)을 App Store 심사에 제출한다.
+# 먼저 웹에서 앱 개인정보 보호를 신고해야 한다 (docs/ADS.md).
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "앱 개인정보 보호 신고를 마쳤으면 submit 이라고 입력"
+        required: true
+
+jobs:
+  submit:
+    if: ${{ inputs.confirm == 'submit' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Submit
+        run: |
+          key_path="$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"
+          printf '%s\n' "$ASC_KEY_P8" > "$key_path"
+          export ASC_KEY_PATH="$key_path"
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography
+          "$RUNNER_TEMP/venv/bin/python" scripts/asc_submit.py
