@@ -241,7 +241,7 @@ def upload_asset(kind, parent_relationship, parent_type, parent_id, path):
     }}) is not None
 
 
-def set_in_app_purchase(app_id, iap):
+def set_in_app_purchase(app_id, iap, excluded=()):
     """인앱결제 상품(비소모성)을 만들고 이름·설명·가격·판매 국가·심사용 스크린샷을 넣는다.
     이미 있는 것은 고치고, 가격과 판매 국가는 정해져 있으면 건드리지 않는다. 항목별 상태를 돌려준다."""
     state = {}
@@ -286,57 +286,74 @@ def set_in_app_purchase(app_id, iap):
         done += ok is not None
     state["이름·설명"] = f"{done}/{len(iap['localizations'])}개 언어"
 
-    # 가격
+    # 가격: 기준 국가와 따로 정한 나라는 직접, 나머지는 기준 국가에서 자동 환산
     base = iap["base_territory"]
-    manual = call("GET", f"/v1/inAppPurchasePriceSchedules/{iap_id}/manualPrices", {"limit": 1}, soft=True)
-    if manual and manual.get("data"):
-        state["가격"] = "이미 정해져 있음"
+    wanted = {t: float(v) for t, v in iap["prices"].items()}
+    current = {}
+    manual = call("GET", f"/v1/inAppPurchasePriceSchedules/{iap_id}/manualPrices",
+                  {"include": "inAppPurchasePricePoint,territory", "limit": 200}, soft=True) or {}
+    cost = {x["id"]: float(x["attributes"].get("customerPrice") or -1)
+            for x in manual.get("included", []) if x["type"] == "inAppPurchasePricePoints"}
+    for price in manual.get("data", []):
+        if price["attributes"].get("endDate"):
+            continue
+        rel = price["relationships"]
+        current[rel["territory"]["data"]["id"]] = cost.get(rel["inAppPurchasePricePoint"]["data"]["id"])
+    label = ", ".join(f"{t} {iap['prices'][t]}" for t in iap["prices"])
+    if current == wanted:
+        state["가격"] = f"이미 정해져 있음 ({label})"
     else:
-        point, page = None, {"filter[territory]": base, "limit": 200}
-        path = f"/v2/inAppPurchases/{iap_id}/pricePoints"
-        while path and point is None:
-            points = call("GET", path, page, soft=True)
-            if points is None:
-                break
-            point = next((x for x in points["data"]
-                          if float(x["attributes"].get("customerPrice") or -1) == float(iap["price"])), None)
-            following = points.get("links", {}).get("next")
-            path, page = (following[len(API):], None) if following else (None, None)
-        if point is None:
-            state["가격"] = f"**실패: {base} {iap['price']} 가격 단계를 찾지 못함**"
+        points = {}
+        for territory, amount in wanted.items():
+            path, page = f"/v2/inAppPurchases/{iap_id}/pricePoints", {"filter[territory]": territory, "limit": 200}
+            while path and territory not in points:
+                listed = call("GET", path, page, soft=True)
+                if listed is None:
+                    break
+                hit = next((x for x in listed["data"]
+                            if float(x["attributes"].get("customerPrice") or -1) == amount), None)
+                if hit:
+                    points[territory] = hit["id"]
+                following = listed.get("links", {}).get("next")
+                path, page = (following[len(API):], None) if following else (None, None)
+        missing = [t for t in wanted if t not in points]
+        if missing:
+            state["가격"] = f"**실패: 가격 단계를 찾지 못함 ({', '.join(missing)})**"
         else:
             res = call("POST", "/v1/inAppPurchasePriceSchedules", soft=True, body={
                 "data": {"type": "inAppPurchasePriceSchedules", "relationships": {
                     "inAppPurchase": ref,
                     "baseTerritory": {"data": {"type": "territories", "id": base}},
-                    "manualPrices": {"data": [{"type": "inAppPurchasePrices", "id": "${price}"}]},
+                    "manualPrices": {"data": [{"type": "inAppPurchasePrices", "id": "${" + t + "}"} for t in points]},
                 }},
-                "included": [{"type": "inAppPurchasePrices", "id": "${price}", "attributes": {"startDate": None},
+                "included": [{"type": "inAppPurchasePrices", "id": "${" + t + "}", "attributes": {"startDate": None},
                               "relationships": {
                                   "inAppPurchaseV2": ref,
-                                  "inAppPurchasePricePoint": {"data": {"type": "inAppPurchasePricePoints", "id": point["id"]}},
-                              }}],
+                                  "inAppPurchasePricePoint": {"data": {"type": "inAppPurchasePricePoints", "id": point}},
+                              }} for t, point in points.items()],
             })
-            state["가격"] = f"{base} {iap['price']}로 정함" if res is not None else "**실패: 웹에서 입력**"
-    usa = call("GET", f"/v1/inAppPurchasePriceSchedules/{iap_id}/automaticPrices",
-               {"filter[territory]": "USA", "include": "inAppPurchasePricePoint", "limit": 1}, soft=True) or {}
-    dollars = [x["attributes"].get("customerPrice") for x in usa.get("included", [])
-               if x["type"] == "inAppPurchasePricePoints"]
-    if dollars:
-        state["가격"] += f" (미국 ${dollars[0]}, 다른 나라는 자동 환산)"
+            state["가격"] = f"{label}로 정함 (나머지 나라는 자동 환산)" if res is not None else "**실패: 웹에서 입력**"
 
-    # 판매 국가
-    if call("GET", f"/v2/inAppPurchases/{iap_id}/inAppPurchaseAvailability", soft=True):
-        state["판매 국가"] = "이미 정해져 있음"
-    else:
-        territories = call("GET", "/v1/territories", {"limit": 200}, soft=True) or {"data": []}
-        ids = [t["id"] for t in territories["data"]]
+    # 판매 국가: 뺄 나라를 뺀 전체
+    territories = call("GET", "/v1/territories", {"limit": 200}, soft=True) or {"data": []}
+    ids = [t["id"] for t in territories["data"] if t["id"] not in excluded]
+    availability = (call("GET", f"/v2/inAppPurchases/{iap_id}/inAppPurchaseAvailability", soft=True) or {}).get("data")
+    now_ids = None
+    if availability:
+        listed = call("GET", f"/v1/inAppPurchaseAvailabilities/{availability['id']}/availableTerritories",
+                      {"limit": 200}, soft=True)
+        now_ids = {t["id"] for t in listed["data"]} if listed else None
+    if now_ids is not None and now_ids == set(ids):
+        state["판매 국가"] = f"이미 정해져 있음 ({len(ids)}개 국가)"
+    elif ids:
         res = call("POST", "/v1/inAppPurchaseAvailabilities", soft=True, body={"data": {
             "type": "inAppPurchaseAvailabilities", "attributes": {"availableInNewTerritories": True},
             "relationships": {"inAppPurchase": ref,
                               "availableTerritories": {"data": [{"type": "territories", "id": t} for t in ids]}},
         }})
-        state["판매 국가"] = f"전체 {len(ids)}개 국가로 정함" if res is not None else "**실패: 웹에서 입력**"
+        state["판매 국가"] = f"{len(ids)}개 국가로 정함" if res is not None else "**실패: 웹에서 입력**"
+    if excluded:
+        state["판매 국가"] = state.get("판매 국가", "") + f" · 제외: {', '.join(sorted(excluded))}"
 
     # 심사용 스크린샷 (결제 버튼이 보이는 화면)
     shot = iap.get("review_screenshot")
@@ -380,10 +397,26 @@ def set_free_price(app_id, base_territory="KOR"):
     return "무료로 정함" if res is not None else None
 
 
-def set_all_territories(app_id):
-    """판매 국가가 정해져 있지 않으면 전체 국가로 정한다."""
+def set_all_territories(app_id, excluded=()):
+    """판매 국가가 정해져 있지 않으면 전체 국가로 정한다(뺄 나라는 빼고). 정해져 있으면 뺄 나라만 끈다."""
+    note = f" · 제외: {', '.join(sorted(excluded))}" if excluded else ""
     if call("GET", f"/v1/apps/{app_id}/appAvailabilityV2", soft=True):
-        return "이미 정해져 있음"
+        turned_off, path, page = [], f"/v2/appAvailabilities/{app_id}/territoryAvailabilities", {"include": "territory", "limit": 200}
+        while path:
+            listed = call("GET", path, page, soft=True)
+            if listed is None:
+                return None
+            for item in listed["data"]:
+                territory = item["relationships"]["territory"]["data"]["id"]
+                if territory in excluded and item["attributes"].get("available"):
+                    ok = call("PATCH", f"/v1/territoryAvailabilities/{item['id']}", soft=True, body={"data": {
+                        "type": "territoryAvailabilities", "id": item["id"], "attributes": {"available": False}}})
+                    if ok is None:
+                        return None
+                    turned_off.append(territory)
+            following = listed.get("links", {}).get("next")
+            path, page = (following[len(API):], None) if following else (None, None)
+        return ("이미 정해져 있음" + (f", 방금 뺌: {', '.join(turned_off)}" if turned_off else "")) + note
     territories = call("GET", "/v1/territories", {"limit": 200}, soft=True)
     if territories is None:
         return None
@@ -393,10 +426,10 @@ def set_all_territories(app_id):
             "app": {"data": {"type": "apps", "id": app_id}},
             "territoryAvailabilities": {"data": [{"type": "territoryAvailabilities", "id": "${" + t + "}"} for t in ids]},
         }},
-        "included": [{"type": "territoryAvailabilities", "id": "${" + t + "}", "attributes": {"available": True},
+        "included": [{"type": "territoryAvailabilities", "id": "${" + t + "}", "attributes": {"available": t not in excluded},
                       "relationships": {"territory": {"data": {"type": "territories", "id": t}}}} for t in ids],
     })
-    return f"전체 {len(ids)}개 국가로 정함" if res is not None else None
+    return f"{len(ids) - len(set(ids) & set(excluded))}개 국가로 정함{note}" if res is not None else None
 
 
 def borrowed_contact(own_app_id, keys):
@@ -483,8 +516,9 @@ def main():
 
     # 5) 카테고리·연령 등급·콘텐츠 권한
     categories_ok = set_categories(info["id"], meta["categories"]) if meta.get("categories") else None
+    excluded = set(meta.get("excluded_territories", []))
     age_ok = set_age_rating(info["id"], advertising=bool(meta.get("ads")))
-    iap_state = set_in_app_purchase(app_id, meta["iap"]) if meta.get("iap") else {}
+    iap_state = set_in_app_purchase(app_id, meta["iap"], excluded) if meta.get("iap") else {}
     rights_ok = call("PATCH", f"/v1/apps/{app_id}", soft=True, body={"data": {
         "type": "apps", "id": app_id,
         "attributes": {"contentRightsDeclaration": "DOES_NOT_USE_THIRD_PARTY_CONTENT"}}}) is not None
@@ -492,7 +526,7 @@ def main():
     price_state = territories_state = None
     if meta.get("price") == "free":
         price_state = set_free_price(app_id) or "**실패: 웹에서 입력**"
-        territories_state = set_all_territories(app_id) or "**실패: 웹에서 입력**"
+        territories_state = set_all_territories(app_id, excluded) or "**실패: 웹에서 입력**"
 
     # 6) 스크린샷: store/screenshots/<언어>/*.png
     uploaded = {}
@@ -543,7 +577,12 @@ def main():
 
     if iap_state:
         summary("\n인앱결제는 첫 심사 때 앱 버전과 함께 내야 한다: 웹의 버전 페이지 › '앱 내 구입 및 구독'에서 상품을 선택.")
-    summary("\n남은 일: 앱 심사 정보 › 첨부 파일에 영상 올리기(링크를 넣지 않았다면) → 웹에서 '심사를 위해 제출'")
+    attachments = call("GET", f"/v1/appStoreReviewDetails/{detail['id']}/appStoreReviewAttachments",
+                       {"limit": 50}, soft=True) if detail else None
+    names = [a["attributes"].get("fileName") for a in (attachments or {}).get("data", [])]
+    summary(f"| 심사 첨부 파일 | {', '.join(names) or '**없음: Review video 워크플로 실행**'} |")
+
+    summary("\n남은 일: 웹에서 앱 개인정보 보호 신고 → '심사를 위해 제출'")
 
 
 if __name__ == "__main__":

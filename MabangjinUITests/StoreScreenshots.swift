@@ -12,7 +12,8 @@ final class StoreScreenshots: XCTestCase {
         continueAfterFailure = false
         app = XCUIApplication()
         let language = isEnglish ? ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"] : ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
-        app.launchArguments = language + ["-uiTestReset"]
+        // 홈 화면만 광고가 켜진 모습으로(광고 제거 버튼이 보이게) 찍는다
+        app.launchArguments = language + ["-uiTestReset"] + (name.contains("test1_Home") ? ["-uiTestAds"] : [])
         app.launch()
     }
 

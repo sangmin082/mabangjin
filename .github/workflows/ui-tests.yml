@@ -37,6 +37,7 @@ jobs:
             -scheme Mabangjin \
             -destination "id=$SIM_UDID" \
             -skip-testing:MabangjinUITests/StoreScreenshots \
+            -skip-testing:MabangjinUITests/ReviewVideo \
             -resultBundlePath "$RUNNER_TEMP/ui.xcresult" \
             | grep -E "Test Case|error:|failed|passed|\*\*"
       - name: Export screenshots
