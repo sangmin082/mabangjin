@@ -51,16 +51,25 @@ jobs:
           xcrun simctl io "$SIM_UDID" recordVideo --codec h264 --force "$RUNNER_TEMP/raw.mp4" &
           recorder=$!
           sleep 3
+          began=$(date +%s)
           xcodebuild test-without-building \
             -project Mabangjin.xcodeproj -scheme Mabangjin \
             -destination "id=$SIM_UDID" -derivedDataPath "$RUNNER_TEMP/dd" \
             -only-testing:MabangjinUITests/ReviewVideo \
-            | grep -E "Test Case|error:|failed|passed|\*\*"
+            | grep --line-buffered -E "Test Case|error:|failed|passed|\*\*" \
+            | while IFS= read -r line; do
+                case "$line" in *"testWalkthrough]' started"*) date +%s > "$RUNNER_TEMP/started";; esac
+                echo "$line"
+              done
           kill -INT "$recorder"
           wait "$recorder" || true
           mkdir -p video
-          # 크기를 줄여 올리기 쉽게 한다
-          avconvert --source "$RUNNER_TEMP/raw.mp4" --preset Preset1280x720 --output video/mabangjin-review.mp4 --replace \
+          # 테스트가 시작되기 전의 빈 홈 화면을 잘라 내고, 크기를 줄여 올리기 쉽게 한다
+          skip=$(( $(cat "$RUNNER_TEMP/started" 2>/dev/null || echo "$began") - began ))
+          [ "$skip" -gt 2 ] && skip=$(( skip - 2 )) || skip=0
+          echo "앞부분 ${skip}초를 잘라 낸다"
+          avconvert --source "$RUNNER_TEMP/raw.mp4" --preset Preset1280x720 --start "$skip" --output video/mabangjin-review.mp4 --replace \
+            || avconvert --source "$RUNNER_TEMP/raw.mp4" --preset Preset1280x720 --output video/mabangjin-review.mp4 --replace \
             || cp "$RUNNER_TEMP/raw.mp4" video/mabangjin-review.mp4
           ls -la "$RUNNER_TEMP/raw.mp4" video
 

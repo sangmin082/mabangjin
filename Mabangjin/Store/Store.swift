@@ -19,7 +19,8 @@ final class Store: ObservableObject {
 
     /// 앱이 뜰 때 한 번: 구매 내역을 확인하고 상품 정보를 받아 온다
     func start() {
-        guard updates == nil else { return }
+        // UI 테스트는 스토어에 접속하지 않는다 (가격 표시가 시뮬레이터 지역을 따라가지 않게)
+        guard updates == nil, !ProcessInfo.processInfo.arguments.contains("-uiTestReset") else { return }
         updates = Task { [weak self] in
             for await result in Transaction.updates {
                 if case let .verified(transaction) = result { await transaction.finish() }
