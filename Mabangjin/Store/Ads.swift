@@ -189,18 +189,33 @@ struct BannerSlot: View {
 
     var body: some View {
         if ads.ready, !store.adsRemoved {
-            let size = AdSizeBanner.size
-            BannerRepresentable()
-                .frame(width: size.width, height: size.height)
-                .frame(maxWidth: .infinity)
-                .padding(.top, 2)
+            // 적응형 배너: 화면 폭에 맞춰 높이를 정한다 (기기마다 50~150pt)
+            let width = BannerSlot.screenWidth
+            let size = largeAnchoredAdaptiveBanner(width: width)
+            VStack(spacing: 0) {
+                Rectangle().fill(Theme.rule).frame(height: 1)
+                BannerRepresentable(adSize: size)
+                    .frame(width: size.size.width, height: size.size.height)
+                    .frame(maxWidth: .infinity)
+            }
+            .background(Theme.sheet)
         }
+    }
+
+    private static var screenWidth: CGFloat {
+        let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
+        let window = scene?.keyWindow ?? scene?.windows.first
+        let bounds = window?.bounds ?? scene?.screen.bounds ?? CGRect(x: 0, y: 0, width: 375, height: 0)
+        let insets = window?.safeAreaInsets ?? .zero
+        return bounds.width - insets.left - insets.right
     }
 }
 
 private struct BannerRepresentable: UIViewRepresentable {
+    let adSize: AdSize
+
     func makeUIView(context: Context) -> BannerView {
-        let view = BannerView(adSize: AdSizeBanner)
+        let view = BannerView(adSize: adSize)
         view.adUnitID = AdUnit.banner
         view.rootViewController = UIApplication.shared.connectedScenes
             .compactMap { ($0 as? UIWindowScene)?.keyWindow }.first?.rootViewController

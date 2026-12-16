@@ -101,6 +101,13 @@ def editable_version(app_id, version_string):
         if a["versionString"] == version_string and a["appStoreState"] in EDITABLE_STATES:
             return v
     states = ", ".join(f"{v['attributes']['versionString']}={v['attributes']['appStoreState']}" for v in versions)
+    # 업데이트: 아직 고칠 수 있는 다른 버전이 없고 같은 번호가 쓰인 적도 없으면 새 버전을 만든다
+    taken = any(v["attributes"]["versionString"] == version_string for v in versions)
+    pending = any(v["attributes"]["appStoreState"] in EDITABLE_STATES for v in versions)
+    if not taken and not pending and not DRY_RUN:
+        print(f"  {version_string} 버전을 새로 만듭니다")
+        return create("appStoreVersions", {"platform": "IOS", "versionString": version_string},
+                      {"app": {"data": {"type": "apps", "id": app_id}}})["data"]
     sys.exit(f"::error::고칠 수 있는 {version_string} 버전이 없습니다 ({states})")
 
 

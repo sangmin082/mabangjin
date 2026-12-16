@@ -21,88 +21,117 @@ struct RulesView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 22) {
+                VStack(alignment: .leading, spacing: 0) {
                     ForEach(rules.indices, id: \.self) { i in
                         HStack(alignment: .firstTextBaseline, spacing: 14) {
-                            Text(verbatim: "\(i + 1)")
-                                .font(.system(size: 28, weight: .black, design: .serif))
-                                .foregroundStyle(Theme.gold)
-                                .frame(width: 24, alignment: .leading)
+                            Text(verbatim: String(format: "%02d", i + 1))
+                                .font(Theme.numeral(13, weight: .semibold))
+                                .foregroundStyle(Theme.seal)
+                                .frame(width: 22, alignment: .leading)
                             paragraph(rules[i].title, rules[i].body)
                         }
+                        .padding(.bottom, 22)
                     }
 
-                    divider
-                    Text("한 줄의 합")
-                        .font(.system(.headline, design: .serif))
+                    sectionTitle("한 줄의 합")
                     HStack(spacing: 0) {
                         ForEach(Array(Magic.sizes), id: \.self) { n in
-                            VStack(spacing: 4) {
+                            VStack(spacing: 6) {
                                 Text(verbatim: "\(n)×\(n)")
-                                    .font(.caption)
-                                    .foregroundStyle(Theme.textSoft)
+                                    .font(.system(size: 12, weight: .medium))
+                                    .foregroundStyle(Theme.inkSoft)
                                 Text(verbatim: "\(Magic.constant(n))")
-                                    .font(.system(.title3, design: .rounded).weight(.bold))
+                                    .font(Theme.numeral(22, weight: .semibold))
+                                    .foregroundStyle(Theme.ink)
                             }
                             .frame(maxWidth: .infinity)
+                            .padding(.vertical, 14)
+                            .overlay(alignment: .leading) {
+                                if n != Magic.sizes.lowerBound {
+                                    Rectangle().fill(Theme.rule).frame(width: 1)
+                                }
+                            }
                         }
                     }
+                    .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Theme.sheet))
+                    .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Theme.rule, lineWidth: 1))
+                    .padding(.bottom, 32)
 
-                    divider
-                    Text("작성법")
-                        .font(.system(.headline, design: .serif))
+                    sectionTitle("작성법")
                     paragraph(methods[0].title, methods[0].body)
                     example(Constructor.siamese(5))
+                        .padding(.vertical, 20)
                     paragraph(methods[1].title, methods[1].body)
                     example(Constructor.knight(5, startRow: 1, startCol: 3))
+                        .padding(.top, 20)
                 }
-                .foregroundStyle(Theme.text)
-                .padding(24)
+                .padding(.horizontal, 24)
+                .padding(.top, 20)
+                .padding(.bottom, 40)
             }
-            .background(Theme.night.ignoresSafeArea())
+            .background(Theme.paper.ignoresSafeArea())
             .navigationTitle(Text("규칙과 작성법"))
             .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(Theme.paper, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("닫기") { dismiss() }
+                        .fontWeight(.semibold)
                 }
             }
         }
-        .tint(Theme.gold)
-        .preferredColorScheme(.dark)
+        .tint(Theme.ink)
     }
 
-    private var divider: some View {
-        Rectangle().fill(Theme.hairline).frame(height: 1)
+    private func sectionTitle(_ text: LocalizedStringKey) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Rectangle().fill(Theme.rule).frame(height: 1)
+            Text(text)
+                .font(Theme.heading)
+                .foregroundStyle(Theme.ink)
+        }
+        .padding(.top, 6)
+        .padding(.bottom, 14)
     }
 
     private func paragraph(_ title: LocalizedStringKey, _ body: LocalizedStringKey) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 5) {
             Text(title)
-                .font(.system(.headline, design: .serif))
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundStyle(Theme.ink)
             Text(body)
-                .font(.subheadline)
-                .foregroundStyle(Theme.textSoft)
+                .font(.system(size: 15))
+                .lineSpacing(3)
+                .foregroundStyle(Theme.inkSoft)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
 
-    /// 완성된 5×5 예시. 1~5를 금빛으로 칠해 놓는 순서가 보이게 한다.
+    /// 완성된 5×5 예시. 퍼즐 책 그림처럼 괘선 판에 1~5만 인주색으로 찍어 놓는 순서가 보이게 한다.
     private func example(_ cells: [Int]) -> some View {
-        VStack(spacing: 3) {
-            ForEach(0..<5, id: \.self) { r in
-                HStack(spacing: 3) {
-                    ForEach(0..<5, id: \.self) { c in
-                        let value = cells[r * 5 + c]
-                        Text(verbatim: "\(value)")
-                            .font(.system(size: 14, weight: .bold, design: .rounded))
-                            .foregroundStyle(Theme.ink)
-                            .frame(width: 34, height: 34)
-                            .background(RoundedRectangle(cornerRadius: 5).fill(value <= 5 ? Theme.gold : Theme.parchment))
-                    }
+        let unit: CGFloat = 40
+        let grid = unit * 5
+        return ZStack(alignment: .topLeading) {
+            Rectangle().fill(Theme.sheet)
+            ForEach(0..<25, id: \.self) { i in
+                let value = cells[i]
+                Text(verbatim: "\(value)")
+                    .font(Theme.numeral(16, weight: value <= 5 ? .bold : .regular))
+                    .foregroundStyle(value <= 5 ? Theme.seal : Theme.ink.opacity(0.7))
+                    .frame(width: unit, height: unit)
+                    .offset(x: CGFloat(i % 5) * unit, y: CGFloat(i / 5) * unit)
+            }
+            Path { path in
+                for k in 1..<5 {
+                    let p = CGFloat(k) * unit
+                    path.move(to: CGPoint(x: p, y: 0)); path.addLine(to: CGPoint(x: p, y: grid))
+                    path.move(to: CGPoint(x: 0, y: p)); path.addLine(to: CGPoint(x: grid, y: p))
                 }
             }
+            .stroke(Theme.rule, lineWidth: 1)
+            Rectangle().strokeBorder(Theme.ruleStrong, lineWidth: 1.5)
         }
+        .frame(width: grid, height: grid)
         .frame(maxWidth: .infinity)
         .accessibilityHidden(true)
     }

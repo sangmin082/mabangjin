@@ -129,38 +129,6 @@
         }
       }
     },
-    "6×6 보통 · 매일 새 퍼즐": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "6×6 Normal · new every day"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "6×6 보통 · 매일 새 퍼즐"
-          }
-        }
-      }
-    },
-    "6×6 보통 · 연속 %lld일": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "6×6 Normal · %lld-day streak"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "6×6 보통 · 연속 %lld일"
-          }
-        }
-      }
-    },
     "7×7 · 1시간 · 1만 놓인 빈 판": {
       "localizations": {
         "en": {
@@ -369,6 +337,22 @@
         }
       }
     },
+    "끝": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "끝"
+          }
+        }
+      }
+    },
     "나가기": {
       "localizations": {
         "en": {
@@ -381,6 +365,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "나가기"
+          }
+        }
+      }
+    },
+    "난이도": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DIFFICULTY"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "난이도"
           }
         }
       }
@@ -657,6 +657,38 @@
         }
       }
     },
+    "보통 · 매일 새 퍼즐": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal · new every day"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보통 · 매일 새 퍼즐"
+          }
+        }
+      }
+    },
+    "보통 · 연속 %lld일": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal · %lld-day streak"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보통 · 연속 %lld일"
+          }
+        }
+      }
+    },
     "복원할 구매가 없습니다": {
       "localizations": {
         "en": {
@@ -717,6 +749,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "시간 초과"
+          }
+        }
+      }
+    },
+    "시작": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시작"
           }
         }
       }
@@ -801,6 +849,38 @@
         }
       }
     },
+    "완료": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완료"
+          }
+        }
+      }
+    },
+    "완성": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solved"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완성"
+          }
+        }
+      }
+    },
     "자유 작성": {
       "localizations": {
         "en": {
@@ -877,6 +957,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "취소"
+          }
+        }
+      }
+    },
+    "크기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SIZE"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "크기"
           }
         }
       }

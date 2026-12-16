@@ -19,7 +19,7 @@ struct GameScreen: View {
 
     var body: some View {
         ZStack {
-            Theme.night.ignoresSafeArea()
+            Theme.paper.ignoresSafeArea()
             VStack(spacing: 0) {
                 topBar
                 if let game = model.game {
@@ -29,10 +29,10 @@ struct GameScreen: View {
                 } else {
                     Spacer()
                     ProgressView()
-                        .tint(Theme.gold)
+                        .tint(Theme.inkSoft)
                     Text("퍼즐을 만드는 중…")
                         .font(.subheadline)
-                        .foregroundStyle(Theme.textSoft)
+                        .foregroundStyle(Theme.inkSoft)
                         .padding(.top, 12)
                     Spacer()
                 }
@@ -43,8 +43,10 @@ struct GameScreen: View {
             }
             if let outcome = model.outcome {
                 resultCard(outcome)
+                    .transition(.opacity)
             }
         }
+        .animation(.easeOut(duration: 0.25), value: model.outcome)
         .toolbar(.hidden, for: .navigationBar)
         .sheet(isPresented: $showRules) { RulesView() }
         .onReceive(timer) { _ in
@@ -71,54 +73,57 @@ struct GameScreen: View {
     // MARK: - 머리글
 
     private var topBar: some View {
-        HStack(spacing: 0) {
-            Button {
-                dismiss()
-            } label: {
-                Image(systemName: "chevron.left")
-                    .font(.system(.body, weight: .semibold))
-                    .frame(width: 44, height: 44)
-            }
-            .accessibilityLabel(Text("나가기"))
-            .accessibilityIdentifier("back")
-
-            VStack(alignment: .leading, spacing: 1) {
+        ZStack {
+            VStack(spacing: 2) {
                 title
-                    .font(.system(.headline, design: .serif))
-                    .foregroundStyle(Theme.text)
+                    .font(.system(size: 16, weight: .bold))
+                    .foregroundStyle(Theme.ink)
                 if let game = model.game {
                     Text("한 줄의 합 \(Magic.constant(game.n))")
-                        .font(.caption)
-                        .foregroundStyle(Theme.textSoft)
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(Theme.inkSoft)
                 }
             }
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("title")
 
-            Spacer()
+            HStack(spacing: 0) {
+                Button {
+                    dismiss()
+                } label: {
+                    Image(systemName: "chevron.backward")
+                        .font(.system(size: 17, weight: .semibold))
+                        .frame(width: 44, height: 44)
+                }
+                .accessibilityLabel(Text("나가기"))
+                .accessibilityIdentifier("back")
 
-            timeLabel
-            Button {
-                showRules = true
-            } label: {
-                Image(systemName: "questionmark.circle")
-                    .font(.system(.body, weight: .semibold))
-                    .frame(width: 44, height: 44)
+                Spacer()
+
+                timeLabel
+                Button {
+                    showRules = true
+                } label: {
+                    Image(systemName: "questionmark.circle")
+                        .font(.system(size: 18, weight: .regular))
+                        .frame(width: 44, height: 44)
+                }
+                .accessibilityLabel(Text("규칙"))
             }
-            .accessibilityLabel(Text("규칙"))
         }
-        .foregroundStyle(Theme.gold)
-        .padding(.horizontal, 4)
+        .foregroundStyle(Theme.ink)
+        .padding(.horizontal, 6)
+        .padding(.top, 2)
     }
 
     private var title: Text {
         switch model.mode {
         case let .stage(n, difficulty, index):
-            Text(verbatim: "\(n)×\(n) ") + Text(difficulty.label) + Text(verbatim: " #\(index)")
+            Text(verbatim: "\(n)×\(n) · ") + Text(difficulty.label) + Text(verbatim: " · #\(index)")
         case .daily:
             Text("오늘의 퍼즐")
         case let .free(n):
-            Text(verbatim: "\(n)×\(n) ") + Text("자유 작성")
+            Text(verbatim: "\(n)×\(n) · ") + Text("자유 작성")
         case .trial:
             Text("최종 시험")
         }
@@ -127,34 +132,30 @@ struct GameScreen: View {
     private var timeLabel: some View {
         let remaining = model.remaining
         let urgent = (remaining ?? .max) <= 300
-        return HStack(spacing: 5) {
-            Image(systemName: remaining == nil ? "clock" : "hourglass")
-                .font(.caption.weight(.semibold))
-            Text(verbatim: clock(remaining ?? model.elapsed))
-                .font(.system(.body, design: .rounded).weight(.semibold))
-                .monospacedDigit()
-        }
-        .foregroundStyle(urgent ? Theme.vermilion : Theme.text)
-        .accessibilityElement(children: .ignore)
-        .accessibilityIdentifier("time")
-        .accessibilityLabel(Text(verbatim: clock(remaining ?? model.elapsed)))
+        return Text(verbatim: clock(remaining ?? model.elapsed))
+            .font(Theme.numeral(15, weight: .medium))
+            .foregroundStyle(urgent ? Theme.seal : Theme.inkSoft)
+            .padding(.horizontal, 2)
+            .accessibilityElement(children: .ignore)
+            .accessibilityIdentifier("time")
+            .accessibilityLabel(Text(verbatim: clock(remaining ?? model.elapsed)))
     }
 
     // MARK: - 판과 트레이
 
     private func play(_ game: GameState, in size: CGSize) -> some View {
         let n = game.n
-        let width = size.width - 24
-        let unit = min(width / (CGFloat(n) + BoardView.badgeRatio), 66)
+        let width = size.width - 32
+        let unit = min(width / (CGFloat(n) + BoardView.badgeRatio), 68)
         let board = BoardView.size(n: n, unit: unit)
         let count = model.trayOrder.count
         let columns = count <= 9 ? max(count, 1) : (count <= 36 ? 9 : 10)
         let rows = max(1, Int((Double(count) / Double(columns)).rounded(.up)))
         // 판·안내·버튼을 빼고 남는 높이에 트레이를 맞춘다. 너무 작아지면 스크롤한다.
-        let trayHeight = size.height - board.height - 132
+        let trayHeight = size.height - board.height - 140
         let byWidth = (width - TrayView.gap * CGFloat(columns - 1)) / CGFloat(columns)
         let byHeight = trayHeight / CGFloat(rows) - TrayView.gap
-        let tile = max(30, min(byWidth, byHeight, 52))
+        let tile = max(30, min(byWidth, byHeight, 50))
 
         return VStack(spacing: 0) {
             BoardView(
@@ -165,16 +166,18 @@ struct GameScreen: View {
                 unit: unit,
                 onTap: { model.tapCell($0) }
             )
-            .padding(.top, 4)
+            // 합계 띠만큼 오른쪽으로 치우친 판을 화면 가운데로
+            .offset(x: min(unit * BoardView.badgeRatio / 2, max(0, (size.width - board.width) / 2 - 6)))
+            .padding(.top, 2)
 
             Text(status(game))
-                .font(.system(.footnote, weight: .medium))
-                .foregroundStyle(Theme.textSoft)
+                .font(.system(size: 13, weight: .medium))
+                .foregroundStyle(model.notice == .notMagic ? Theme.seal : Theme.inkSoft)
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
                 .minimumScaleFactor(0.8)
-                .frame(maxWidth: .infinity, minHeight: 36)
-                .padding(.horizontal, 16)
+                .frame(maxWidth: .infinity, minHeight: 40)
+                .padding(.horizontal, 24)
                 .accessibilityIdentifier("status")
 
             ScrollView(.vertical, showsIndicators: false) {
@@ -182,11 +185,11 @@ struct GameScreen: View {
                     game: game,
                     order: model.trayOrder,
                     selection: model.selection,
-                        columns: columns,
+                    columns: columns,
                     tile: tile,
                     onTap: { model.tapTile($0) }
                 )
-                .padding(.top, 4)
+                .padding(.top, 6)
                 .frame(maxWidth: .infinity)
             }
             .accessibilityIdentifier("tray")
@@ -214,16 +217,20 @@ struct GameScreen: View {
     }
 
     private var controls: some View {
-        HStack(spacing: 0) {
-            control("arrow.uturn.backward", "되돌리기", id: "undo", enabled: model.game?.canUndo ?? false) { model.undo() }
-            control("arrow.uturn.forward", "다시 하기", id: "redo", enabled: model.game?.canRedo ?? false) { model.redo() }
-            if model.game?.puzzle.unique ?? false {
-                control(hintIcon, hintLabel, id: "hint", enabled: model.canHint) { hintTapped() }
+        VStack(spacing: 0) {
+            Rectangle().fill(Theme.rule).frame(height: 1)
+            HStack(spacing: 0) {
+                control("arrow.uturn.backward", "되돌리기", id: "undo", enabled: model.game?.canUndo ?? false) { model.undo() }
+                control("arrow.uturn.forward", "다시 하기", id: "redo", enabled: model.game?.canRedo ?? false) { model.redo() }
+                if model.game?.puzzle.unique ?? false {
+                    control(hintIcon, hintLabel, id: "hint", enabled: model.canHint) { hintTapped() }
+                }
+                control("eraser", "모두 치우기", id: "reset", enabled: model.game?.canUndo ?? false) { confirmReset = true }
             }
-            control("trash", "모두 치우기", id: "reset", enabled: model.game?.canUndo ?? false) { confirmReset = true }
+            .padding(.horizontal, 8)
+            .padding(.top, 4)
+            .padding(.bottom, 2)
         }
-        .padding(.horizontal, 12)
-        .padding(.bottom, 4)
     }
 
     // MARK: - 힌트 (광고가 켜져 있으면 개수 제한)
@@ -267,17 +274,18 @@ struct GameScreen: View {
     private func control(_ icon: String, _ label: LocalizedStringKey, id: String, enabled: Bool,
                          action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            VStack(spacing: 3) {
+            VStack(spacing: 4) {
                 Image(systemName: icon)
-                    .font(.system(size: 19, weight: .semibold))
+                    .font(.system(size: 18, weight: .regular))
+                    .frame(height: 22)
                 Text(label)
-                    .font(.caption2)
+                    .font(.system(size: 11, weight: .medium))
             }
-            .frame(maxWidth: .infinity, minHeight: 48)
-            .contentShape(Rectangle())
+            .frame(maxWidth: .infinity, minHeight: 50)
         }
-        .foregroundStyle(Theme.gold)
-        .opacity(enabled && model.isPlaying ? 1 : 0.3)
+        .buttonStyle(PressableStyle())
+        .foregroundStyle(Theme.ink)
+        .opacity(enabled && model.isPlaying ? 1 : 0.28)
         .disabled(!enabled || !model.isPlaying)
         .accessibilityIdentifier(id)
     }
@@ -286,46 +294,67 @@ struct GameScreen: View {
 
     private func resultCard(_ outcome: Outcome) -> some View {
         let hints = model.game?.hints ?? 0
+        let solved = outcome == .solved
         return ZStack {
-            Color.black.opacity(0.55).ignoresSafeArea()
-            VStack(spacing: 14) {
-                Image(systemName: outcome == .solved ? "sparkles" : "hourglass.bottomhalf.filled")
-                    .font(.system(size: 34, weight: .semibold))
-                    .foregroundStyle(outcome == .solved ? Theme.gold : Theme.vermilion)
+            Theme.paper.opacity(0.72).ignoresSafeArea()
+                .background(.ultraThinMaterial)
+            VStack(spacing: 0) {
+                // 도장
+                Seal(size: 92, filled: false) {
+                    Text(solved ? "완성" : "끝")
+                        .font(.system(size: 28, weight: .black, design: .serif))
+                        .foregroundStyle(Theme.seal)
+                }
+                .rotationEffect(.degrees(-8))
+                .opacity(solved ? 1 : 0.55)
+                .padding(.bottom, 22)
+                .accessibilityHidden(true)
+
                 Text(resultTitle(outcome))
-                    .font(.system(size: 28, weight: .black, design: .serif))
-                    .foregroundStyle(Theme.text)
+                    .font(.system(size: 26, weight: .heavy))
+                    .foregroundStyle(Theme.ink)
                     .accessibilityIdentifier("result")
                 Text(resultDetail(outcome))
-                    .font(.subheadline)
-                    .foregroundStyle(Theme.textSoft)
+                    .font(.system(size: 15))
+                    .foregroundStyle(Theme.inkSoft)
                     .multilineTextAlignment(.center)
-                if outcome == .solved, hints > 0 {
+                    .padding(.top, 8)
+                if solved, hints > 0 {
                     Text("힌트 \(hints)번")
-                        .font(.caption)
-                        .foregroundStyle(Theme.textSoft)
+                        .font(.system(size: 13))
+                        .foregroundStyle(Theme.inkFaint)
+                        .padding(.top, 4)
                 }
                 VStack(spacing: 10) {
                     if case .daily = model.mode {
                         EmptyView()
-                    } else if !(model.mode.isTrial && outcome == .solved) {
+                    } else if !(model.mode.isTrial && solved) {
                         Button(nextLabel(outcome)) {
                             ads.interstitialIfDue { model.next() }
                         }
-                            .buttonStyle(GoldButtonStyle(filled: true))
-                            .accessibilityIdentifier("next")
+                        .buttonStyle(InkButtonStyle())
+                        .accessibilityIdentifier("next")
                     }
                     Button("홈으로") {
                         ads.interstitialIfDue { dismiss() }
                     }
-                        .buttonStyle(GoldButtonStyle())
-                        .accessibilityIdentifier("home")
+                    .buttonStyle(OutlineButtonStyle())
+                    .accessibilityIdentifier("home")
                 }
-                .padding(.top, 6)
+                .padding(.top, 28)
             }
-            .padding(24)
-            .frame(maxWidth: 320)
-            .background(RoundedRectangle(cornerRadius: 14).fill(Theme.slate))
+            .padding(.horizontal, 28)
+            .padding(.vertical, 32)
+            .frame(maxWidth: 340)
+            .background(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .fill(Theme.sheet)
+                    .shadow(color: .black.opacity(0.12), radius: 24, y: 10)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .strokeBorder(Theme.rule, lineWidth: 1)
+            )
             .padding(24)
         }
     }
