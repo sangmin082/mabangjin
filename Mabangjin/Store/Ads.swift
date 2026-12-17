@@ -192,13 +192,10 @@ struct BannerSlot: View {
             // 적응형 배너: 화면 폭에 맞춰 높이를 정한다 (기기마다 50~150pt)
             let width = BannerSlot.screenWidth
             let size = largeAnchoredAdaptiveBanner(width: width)
-            VStack(spacing: 0) {
-                Rectangle().fill(Theme.rule).frame(height: 1)
-                BannerRepresentable(adSize: size)
-                    .frame(width: size.size.width, height: size.size.height)
-                    .frame(maxWidth: .infinity)
-            }
-            .background(Theme.sheet)
+            BannerRepresentable(adSize: size)
+                .frame(width: size.size.width, height: size.size.height)
+                .frame(maxWidth: .infinity)
+                .padding(.top, 2)
         }
     }
 
