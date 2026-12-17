@@ -101,6 +101,8 @@ struct BoardView: View {
             onTap(cell)
         } label: {
             ZStack {
+                // 빈 칸도 칸 크기만큼 눌리도록 바탕을 깐다
+                Color.clear
                 if selected {
                     Rectangle().fill(Theme.penWash)
                     Rectangle()
@@ -117,6 +119,7 @@ struct BoardView: View {
                         .minimumScaleFactor(0.6)
                 }
             }
+            .frame(width: unit, height: unit)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
