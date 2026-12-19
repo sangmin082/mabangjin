@@ -107,7 +107,7 @@ struct HomeView: View {
 
             picker(Array(Magic.sizes), selected: size, id: { "size-\($0)" },
                    label: { Text(verbatim: "\($0)×\($0)") }) { size = $0 }
-                .padding(.bottom, 12)
+                .padding(.bottom, 2)
             HStack(spacing: 0) {
                 picker(Difficulty.allCases, selected: difficulty, id: { "difficulty-\($0.rawValue)" },
                        label: { Text($0.label) }) { difficulty = $0 }
@@ -217,7 +217,7 @@ struct HomeView: View {
     private func picker<Item: Hashable>(_ items: [Item], selected: Item, id: @escaping (Item) -> String,
                                         label: @escaping (Item) -> Text,
                                         choose: @escaping (Item) -> Void) -> some View {
-        HStack(spacing: 20) {
+        HStack(spacing: 8) {
             ForEach(items, id: \.self) { item in
                 let isSelected = item == selected
                 Button {
@@ -225,14 +225,18 @@ struct HomeView: View {
                     Haptics.tap()
                 } label: {
                     label(item)
-                        .font(.system(.subheadline, weight: isSelected ? .bold : .regular))
+                        .font(.system(.body, weight: isSelected ? .bold : .medium))
                         .foregroundStyle(isSelected ? Theme.gold : Theme.textSoft)
                         .overlay(alignment: .bottom) {
                             if isSelected {
                                 Rectangle().fill(Theme.gold).frame(height: 2).offset(y: 4)
                             }
                         }
+                        // 손가락으로 누르기 쉽게 글자보다 넓은 영역
+                        .frame(minWidth: 52, minHeight: 44, alignment: .leading)
+                        .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
                 .accessibilityIdentifier(id(item))
                 .accessibilityAddTraits(isSelected ? .isSelected : [])
             }
@@ -248,7 +252,7 @@ struct HomeView: View {
                     .foregroundStyle(Theme.text)
                 Spacer()
                 Text(detail)
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(Theme.textSoft)
                     .multilineTextAlignment(.trailing)
                 Image(systemName: "chevron.right")

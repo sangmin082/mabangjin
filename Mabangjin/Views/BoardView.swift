@@ -80,6 +80,14 @@ struct BoardView: View {
                 if value != 0 {
                     TileFace(value: value, size: unit)
                 }
+                if given {
+                    // 처음부터 놓인 수: 왼쪽 위의 작은 점으로 '고정'임을 표시
+                    Circle()
+                        .fill(Theme.ink.opacity(0.4))
+                        .frame(width: max(3, unit * 0.07), height: max(3, unit * 0.07))
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                        .padding(unit * 0.1)
+                }
                 if selected {
                     RoundedRectangle(cornerRadius: unit * 0.12)
                         .strokeBorder(Theme.gold, lineWidth: 3)

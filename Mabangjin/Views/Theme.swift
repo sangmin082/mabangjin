@@ -7,10 +7,10 @@ enum Theme {
     static let slate = Color(red: 0.149, green: 0.165, blue: 0.220)      // 판·카드
     static let slot = Color(red: 0.063, green: 0.071, blue: 0.102)       // 빈칸
     static let parchment = Color(red: 0.933, green: 0.890, blue: 0.784)  // 타일
-    static let stone = Color(red: 0.698, green: 0.667, blue: 0.604)      // 처음부터 놓인 수
+    static let stone = Color(red: 0.600, green: 0.572, blue: 0.518)      // 처음부터 놓인 수
     static let ink = Color(red: 0.118, green: 0.110, blue: 0.133)        // 타일 위 글씨
     static let text = Color(red: 0.925, green: 0.910, blue: 0.867)       // 본문
-    static let textSoft = Color(red: 0.925, green: 0.910, blue: 0.867).opacity(0.58)
+    static let textSoft = Color(red: 0.925, green: 0.910, blue: 0.867).opacity(0.7)
     static let hairline = Color(red: 0.925, green: 0.910, blue: 0.867).opacity(0.16)
     static let gold = Color(red: 0.890, green: 0.682, blue: 0.290)       // 악센트: 선택·강조
     static let jade = Color(red: 0.353, green: 0.741, blue: 0.588)       // 합이 맞은 줄

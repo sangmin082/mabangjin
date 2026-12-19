@@ -45,6 +45,7 @@ struct GameScreen: View {
                 resultCard(outcome)
             }
         }
+        .animation(.spring(response: 0.45, dampingFraction: 0.85), value: model.outcome)
         .toolbar(.hidden, for: .navigationBar)
         .sheet(isPresented: $showRules) { RulesView() }
         .onReceive(timer) { _ in
@@ -148,13 +149,10 @@ struct GameScreen: View {
         let unit = min(width / (CGFloat(n) + BoardView.badgeRatio), 66)
         let board = BoardView.size(n: n, unit: unit)
         let count = model.trayOrder.count
-        let columns = count <= 9 ? max(count, 1) : (count <= 36 ? 9 : 10)
-        let rows = max(1, Int((Double(count) / Double(columns)).rounded(.up)))
         // 판·안내·버튼을 빼고 남는 높이에 트레이를 맞춘다. 너무 작아지면 스크롤한다.
         let trayHeight = size.height - board.height - 132
-        let byWidth = (width - TrayView.gap * CGFloat(columns - 1)) / CGFloat(columns)
-        let byHeight = trayHeight / CGFloat(rows) - TrayView.gap
-        let tile = max(30, min(byWidth, byHeight, 52))
+        // 남는 자리를 가장 잘 채우는 열 수를 고른다: 타일이 가장 커지는 쪽
+        let (columns, tile) = Self.trayLayout(count: count, width: width, height: trayHeight)
 
         return VStack(spacing: 0) {
             BoardView(
@@ -194,6 +192,20 @@ struct GameScreen: View {
             controls
         }
         .frame(maxWidth: .infinity)
+    }
+
+    static func trayLayout(count: Int, width: CGFloat, height: CGFloat) -> (columns: Int, tile: CGFloat) {
+        guard count > 0 else { return (1, 52) }
+        var best = (columns: min(count, 9), tile: CGFloat(0))
+        for columns in min(count, 5)...10 where columns <= count {
+            let rows = Int((Double(count) / Double(columns)).rounded(.up))
+            let byWidth = (width - TrayView.gap * CGFloat(columns - 1)) / CGFloat(columns)
+            let byHeight = height / CGFloat(rows) - TrayView.gap
+            let tile = min(byWidth, byHeight, 60)
+            // 크기가 거의 같으면 열이 많은(줄이 적은) 쪽
+            if tile > best.tile + 1 { best = (columns, tile) }
+        }
+        return (min(best.columns, count), max(30, best.tile))
     }
 
     private func status(_ game: GameState) -> LocalizedStringKey {
@@ -286,26 +298,37 @@ struct GameScreen: View {
 
     private func resultCard(_ outcome: Outcome) -> some View {
         let hints = model.game?.hints ?? 0
-        return ZStack {
-            Color.black.opacity(0.55).ignoresSafeArea()
-            VStack(spacing: 14) {
-                Image(systemName: outcome == .solved ? "sparkles" : "hourglass.bottomhalf.filled")
-                    .font(.system(size: 34, weight: .semibold))
-                    .foregroundStyle(outcome == .solved ? Theme.gold : Theme.vermilion)
-                Text(resultTitle(outcome))
-                    .font(.system(size: 28, weight: .black, design: .serif))
-                    .foregroundStyle(Theme.text)
-                    .accessibilityIdentifier("result")
-                Text(resultDetail(outcome))
-                    .font(.subheadline)
-                    .foregroundStyle(Theme.textSoft)
-                    .multilineTextAlignment(.center)
-                if outcome == .solved, hints > 0 {
-                    Text("힌트 \(hints)번")
-                        .font(.caption)
-                        .foregroundStyle(Theme.textSoft)
+        return ZStack(alignment: .bottom) {
+            // 완성한 판이 보이도록 위쪽은 거의 가리지 않는다
+            LinearGradient(colors: [.clear, Theme.night.opacity(0.85)], startPoint: .top, endPoint: .bottom)
+                .ignoresSafeArea()
+                .allowsHitTesting(true)
+            VStack(spacing: 6) {
+                HStack(spacing: 8) {
+                    Image(systemName: outcome == .solved ? "sparkles" : "hourglass.bottomhalf.filled")
+                        .font(.system(size: 24, weight: .semibold))
+                        .foregroundStyle(outcome == .solved ? Theme.gold : Theme.vermilion)
+                    Text(resultTitle(outcome))
+                        .font(.system(size: 26, weight: .black, design: .serif))
+                        .foregroundStyle(Theme.text)
+                        .accessibilityIdentifier("result")
                 }
-                VStack(spacing: 10) {
+                Group {
+                    if outcome == .solved, hints > 0 {
+                        Text(resultDetail(outcome)) + Text(verbatim: " · ") + Text("힌트 \(hints)번")
+                    } else {
+                        Text(resultDetail(outcome))
+                    }
+                }
+                .font(.subheadline)
+                .foregroundStyle(Theme.textSoft)
+                .multilineTextAlignment(.center)
+                HStack(spacing: 10) {
+                    Button("홈으로") {
+                        ads.interstitialIfDue { dismiss() }
+                    }
+                        .buttonStyle(GoldButtonStyle())
+                        .accessibilityIdentifier("home")
                     if case .daily = model.mode {
                         EmptyView()
                     } else if !(model.mode.isTrial && outcome == .solved) {
@@ -315,18 +338,19 @@ struct GameScreen: View {
                             .buttonStyle(GoldButtonStyle(filled: true))
                             .accessibilityIdentifier("next")
                     }
-                    Button("홈으로") {
-                        ads.interstitialIfDue { dismiss() }
-                    }
-                        .buttonStyle(GoldButtonStyle())
-                        .accessibilityIdentifier("home")
                 }
-                .padding(.top, 6)
+                .padding(.top, 10)
             }
-            .padding(24)
-            .frame(maxWidth: 320)
-            .background(RoundedRectangle(cornerRadius: 14).fill(Theme.slate))
-            .padding(24)
+            .padding(22)
+            .frame(maxWidth: 360)
+            .background(
+                RoundedRectangle(cornerRadius: 18)
+                    .fill(Theme.slate)
+                    .shadow(color: .black.opacity(0.4), radius: 18, y: 6)
+            )
+            .padding(.horizontal, 16)
+            .padding(.bottom, 12)
+            .transition(.move(edge: .bottom).combined(with: .opacity))
         }
     }
 
