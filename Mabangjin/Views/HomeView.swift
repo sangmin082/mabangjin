@@ -78,7 +78,7 @@ struct HomeView: View {
                     .foregroundStyle(Theme.text)
                     .minimumScaleFactor(0.7)
                     .lineLimit(1)
-                Text("가로·세로·대각선, 모든 줄의 합을 같게")
+                Text("가로, 세로, 대각선의 합을 모두 같게")
                     .font(.system(.footnote, design: .serif))
                     .italic()
                     .foregroundStyle(Theme.textSoft)
@@ -165,7 +165,7 @@ struct HomeView: View {
                 .disabled(store.busy)
                 .accessibilityIdentifier("remove-ads")
 
-                Text("한 번 구매하면 배너·전면 광고가 사라지고 힌트를 광고 없이 씁니다")
+                Text("한 번 구매하면 배너와 전면 광고가 사라지고 힌트를 광고 없이 씁니다")
                     .font(.caption)
                     .foregroundStyle(Theme.textSoft)
 
@@ -188,14 +188,14 @@ struct HomeView: View {
     private var dailyDetail: LocalizedStringKey {
         _ = statsTick
         let streak = Stats.streak
-        if Stats.lastDaily == Stats.dayNumber() { return "오늘 완료 · 연속 \(streak)일" }
-        return streak > 0 ? "6×6 보통 · 연속 \(streak)일" : "6×6 보통 · 매일 새 퍼즐"
+        if Stats.lastDaily == Stats.dayNumber() { return "오늘 완료, \(streak)일 연속" }
+        return streak > 0 ? "6×6 보통, \(streak)일 연속" : "6×6 보통, 매일 새 퍼즐"
     }
 
     private var trialDetail: LocalizedStringKey {
         _ = statsTick
         let passes = Stats.trialPasses
-        return passes > 0 ? "7×7 · 1시간 · 통과 \(passes)번" : "7×7 · 1시간 · 1만 놓인 빈 판"
+        return passes > 0 ? "7×7 한 시간 제한, \(passes)번 통과" : "7×7 한 시간 제한, 1만 놓인 빈 판"
     }
 
     private var record: some View {
@@ -203,7 +203,7 @@ struct HomeView: View {
         let best = Stats.best(n: size, difficulty: difficulty)
         return Group {
             if let best {
-                Text("\(solved)개 풀이 · 최고 \(clock(best))")
+                Text("\(solved)개 풀이, 최고 기록 \(clock(best))")
             } else {
                 Text("\(solved)개 풀이")
             }

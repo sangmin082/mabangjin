@@ -315,7 +315,7 @@ struct GameScreen: View {
                 }
                 Group {
                     if outcome == .solved, hints > 0 {
-                        Text(resultDetail(outcome)) + Text(verbatim: " · ") + Text("힌트 \(hints)번")
+                        Text(resultDetail(outcome)) + Text(verbatim: " (") + Text("힌트 \(hints)번") + Text(verbatim: ")")
                     } else {
                         Text(resultDetail(outcome))
                     }
