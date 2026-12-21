@@ -13,6 +13,37 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 APP = ROOT / "Mabangjin"
 
 STRINGS = {
+    "Game Center 로그인": "Sign In to Game Center",
+    "Game Center에 로그인할 수 없습니다. 설정 앱의 Game Center에서 로그인한 뒤 다시 시도해 주세요": "Can't sign in to Game Center. Sign in under Settings > Game Center, then try again",
+    "같은 4×4 퍼즐을 먼저 완성하는 사람이 이깁니다. 상대가 얼마나 채웠는지 위쪽 막대로 보입니다.": "You both get the same 4×4 puzzle. Whoever finishes first wins. The bar at the top shows how far your opponent has got.",
+    "상대": "Opponent",
+    "상대 찾기": "Find an Opponent",
+    "상대를 기다리는 중…": "Waiting for an opponent…",
+    "승": "Wins",
+    "패": "Losses",
+    "%lld/%lld단계, 별 %lld개": "%lld/%lld stages, %lld stars",
+    "%lld단계": "Stage %lld",
+    "%lld단계 도전 중": "On stage %lld",
+    "%lld단계 완료": "Stage %lld clear",
+    "1:1 대전": "1:1 Match",
+    "300단계, 3×3부터 차례로": "300 stages, starting at 3×3",
+    "같은 퍼즐로 먼저 완성하기": "Race to solve the same puzzle",
+    "광고 보고 하트 1개 받기": "Watch an ad for 1 heart",
+    "광고 제거 (하트 무제한)": "Remove Ads (unlimited hearts)",
+    "다음 단계": "Next Stage",
+    "상대가 나갔습니다": "Your opponent left",
+    "상대가 먼저 완성했습니다": "Your opponent finished first",
+    "스테이지": "Stages",
+    "승리": "You Win",
+    "지금 나가면 이번 대전은 패배로 기록됩니다": "If you leave now, this match counts as a loss",
+    "지도로": "Map",
+    "패배": "You Lose",
+    "하트 %lld개 남음": "%lld hearts left",
+    "하트 무제한": "Unlimited hearts",
+    "하트 받기": "Get a Heart",
+    "하트가 없습니다": "Out of hearts",
+    "하트는 30분마다 하나씩 다시 찹니다": "One heart refills every 30 minutes",
+    "합이 맞지 않습니다": "The sums don't match",
     # 홈
     "마방진": "Magic Square",
     "가로, 세로, 대각선의 합을 모두 같게": "Make every row, column and diagonal add up the same",
@@ -133,7 +164,7 @@ def catalog(entries):
 
 def used_keys():
     keys = set()
-    for path in sorted(APP.glob("Views/*.swift")) + sorted(APP.glob("Store/*.swift")):
+    for path in sorted(APP.glob("Views/*.swift")) + sorted(APP.glob("Store/*.swift")) + sorted(APP.glob("Versus/*.swift")):
         for line in path.read_text().splitlines():
             code = line.split("//")[0]
             for literal in re.findall(r'"((?:[^"\\]|\\.)*)"', code):

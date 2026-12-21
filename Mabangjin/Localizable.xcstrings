@@ -1,6 +1,22 @@
 {
   "sourceLanguage": "ko",
   "strings": {
+    "%lld/%lld단계, 별 %lld개": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/%lld stages, %lld stars"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/%lld단계, 별 %lld개"
+          }
+        }
+      }
+    },
     "%lld개 풀이": {
       "localizations": {
         "en": {
@@ -29,6 +45,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld개 풀이, 최고 기록 %@"
+          }
+        }
+      }
+    },
+    "%lld단계": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stage %lld"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld단계"
+          }
+        }
+      }
+    },
+    "%lld단계 도전 중": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On stage %lld"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld단계 도전 중"
+          }
+        }
+      }
+    },
+    "%lld단계 완료": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stage %lld clear"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld단계 완료"
+          }
+        }
+      }
+    },
+    "1:1 대전": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1:1 Match"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1:1 대전"
           }
         }
       }
@@ -129,6 +209,22 @@
         }
       }
     },
+    "300단계, 3×3부터 차례로": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "300 stages, starting at 3×3"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "300단계, 3×3부터 차례로"
+          }
+        }
+      }
+    },
     "6×6 보통, %lld일 연속": {
       "localizations": {
         "en": {
@@ -209,6 +305,38 @@
         }
       }
     },
+    "Game Center 로그인": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign In to Game Center"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game Center 로그인"
+          }
+        }
+      }
+    },
+    "Game Center에 로그인할 수 없습니다. 설정 앱의 Game Center에서 로그인한 뒤 다시 시도해 주세요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't sign in to Game Center. Sign in under Settings > Game Center, then try again"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game Center에 로그인할 수 없습니다. 설정 앱의 Game Center에서 로그인한 뒤 다시 시도해 주세요"
+          }
+        }
+      }
+    },
     "가로, 세로, 대각선의 합을 모두 같게": {
       "localizations": {
         "en": {
@@ -221,6 +349,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "가로, 세로, 대각선의 합을 모두 같게"
+          }
+        }
+      }
+    },
+    "같은 4×4 퍼즐을 먼저 완성하는 사람이 이깁니다. 상대가 얼마나 채웠는지 위쪽 막대로 보입니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You both get the same 4×4 puzzle. Whoever finishes first wins. The bar at the top shows how far your opponent has got."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "같은 4×4 퍼즐을 먼저 완성하는 사람이 이깁니다. 상대가 얼마나 채웠는지 위쪽 막대로 보입니다."
+          }
+        }
+      }
+    },
+    "같은 퍼즐로 먼저 완성하기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Race to solve the same puzzle"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "같은 퍼즐로 먼저 완성하기"
           }
         }
       }
@@ -273,6 +433,22 @@
         }
       }
     },
+    "광고 보고 하트 1개 받기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch an ad for 1 heart"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "광고 보고 하트 1개 받기"
+          }
+        }
+      }
+    },
     "광고 보기": {
       "localizations": {
         "en": {
@@ -301,6 +477,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "광고 제거"
+          }
+        }
+      }
+    },
+    "광고 제거 (하트 무제한)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Ads (unlimited hearts)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "광고 제거 (하트 무제한)"
           }
         }
       }
@@ -497,6 +689,22 @@
         }
       }
     },
+    "다음 단계": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next Stage"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음 단계"
+          }
+        }
+      }
+    },
     "다음 퍼즐": {
       "localizations": {
         "en": {
@@ -673,6 +881,86 @@
         }
       }
     },
+    "상대": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opponent"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대"
+          }
+        }
+      }
+    },
+    "상대 찾기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find an Opponent"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대 찾기"
+          }
+        }
+      }
+    },
+    "상대가 나갔습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your opponent left"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대가 나갔습니다"
+          }
+        }
+      }
+    },
+    "상대가 먼저 완성했습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your opponent finished first"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대가 먼저 완성했습니다"
+          }
+        }
+      }
+    },
+    "상대를 기다리는 중…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for an opponent…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대를 기다리는 중…"
+          }
+        }
+      }
+    },
     "새 판": {
       "localizations": {
         "en": {
@@ -701,6 +989,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "쉬움"
+          }
+        }
+      }
+    },
+    "스테이지": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stages"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스테이지"
+          }
+        }
+      }
+    },
+    "승": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wins"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "승"
+          }
+        }
+      }
+    },
+    "승리": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You Win"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "승리"
           }
         }
       }
@@ -849,6 +1185,38 @@
         }
       }
     },
+    "지금 나가면 이번 대전은 패배로 기록됩니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you leave now, this match counts as a loss"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금 나가면 이번 대전은 패배로 기록됩니다"
+          }
+        }
+      }
+    },
+    "지도로": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Map"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지도로"
+          }
+        }
+      }
+    },
     "최종 시험": {
       "localizations": {
         "en": {
@@ -961,6 +1329,38 @@
         }
       }
     },
+    "패": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Losses"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "패"
+          }
+        }
+      }
+    },
+    "패배": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You Lose"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "패배"
+          }
+        }
+      }
+    },
     "퍼즐 풀기": {
       "localizations": {
         "en": {
@@ -989,6 +1389,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "퍼즐을 만드는 중…"
+          }
+        }
+      }
+    },
+    "하트 %lld개 남음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld hearts left"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "하트 %lld개 남음"
+          }
+        }
+      }
+    },
+    "하트 무제한": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlimited hearts"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "하트 무제한"
+          }
+        }
+      }
+    },
+    "하트 받기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get a Heart"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "하트 받기"
+          }
+        }
+      }
+    },
+    "하트가 없습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Out of hearts"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "하트가 없습니다"
+          }
+        }
+      }
+    },
+    "하트는 30분마다 하나씩 다시 찹니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One heart refills every 30 minutes"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "하트는 30분마다 하나씩 다시 찹니다"
           }
         }
       }
@@ -1085,6 +1565,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "합계 읽기"
+          }
+        }
+      }
+    },
+    "합이 맞지 않습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The sums don't match"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "합이 맞지 않습니다"
           }
         }
       }

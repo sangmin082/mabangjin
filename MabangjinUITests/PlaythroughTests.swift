@@ -194,4 +194,55 @@ final class PlaythroughTests: XCTestCase {
         _ = readBoard(6)
         shot("13-daily")
     }
+
+    /// 스테이지: 1단계를 일부러 틀려 하트를 잃고, 다시 도전해 별을 받은 뒤 2단계로
+    func testStagesHeartsAndStars() {
+        tap("menu-levels")
+        XCTAssertTrue(element("hearts").waitForExistence(timeout: 5))
+        XCTAssertTrue(element("hearts").label.contains("5"), element("hearts").label)
+        shot("14-level-map")
+        tap("level-1")
+        var board = readBoard(3)
+        XCTAssertTrue(element("title").label.contains("1"), element("title").label)
+        guard let answer = threeByThree.first(where: { square in
+            zip(board, square).allSatisfy { $0 == 0 || $0 == $1 }
+        }) else {
+            return XCTFail("주어진 수가 3×3 마방진과 맞지 않음: \(board)")
+        }
+        let blanks = board.indices.filter { board[$0] == 0 }
+        XCTAssertGreaterThan(blanks.count, 1)
+        // 빈칸의 수를 한 칸씩 밀어 놓으면 다 채워도 틀린 판이 된다
+        for (k, cell) in blanks.enumerated() {
+            place(answer[blanks[(k + 1) % blanks.count]], at: cell)
+        }
+        XCTAssertTrue(element("result").waitForExistence(timeout: 5), "실패 카드가 뜨지 않음")
+        XCTAssertEqual(element("result").label, "합이 맞지 않습니다")
+        shot("15-level-failed")
+        tap("next")
+        board = readBoard(3)
+        XCTAssertEqual(board.filter { $0 == 0 }.count, blanks.count, "다시 도전했는데 판이 그대로가 아님")
+        for cell in blanks { place(answer[cell], at: cell) }
+        XCTAssertTrue(element("result").waitForExistence(timeout: 5), "완성되지 않음")
+        XCTAssertTrue(element("stars").exists)
+        shot("16-level-clear")
+        tap("next")
+        _ = readBoard(Levels2.size)
+        XCTAssertTrue(element("title").label.contains("2"), element("title").label)
+        tap("back")
+        XCTAssertTrue(element("hearts").waitForExistence(timeout: 5))
+        XCTAssertTrue(element("hearts").label.contains("4"), element("hearts").label)
+        XCTAssertTrue(app.buttons["level-2"].isEnabled)
+    }
+
+    /// 1:1 대전 대기 화면이 뜬다 (시뮬레이터에서는 실제 매칭을 하지 않는다)
+    func testVersusLobby() {
+        tap("menu-versus")
+        XCTAssertTrue(element("versus-record").waitForExistence(timeout: 5))
+        shot("17-versus")
+    }
+}
+
+/// 스테이지 2는 1과 같은 3×3
+private enum Levels2 {
+    static let size = 3
 }

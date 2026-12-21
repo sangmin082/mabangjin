@@ -91,6 +91,13 @@ struct HomeView: View {
     private var menu: some View {
         VStack(alignment: .leading, spacing: 0) {
             NavigationLink {
+                LevelMapView()
+            } label: {
+                rowLabel(title: "스테이지", detail: levelsDetail)
+            }
+            .accessibilityIdentifier("menu-levels")
+
+            NavigationLink {
                 GameScreen(mode: .daily(day: Stats.dayNumber()))
             } label: {
                 rowLabel(title: "오늘의 퍼즐", detail: dailyDetail)
@@ -115,6 +122,13 @@ struct HomeView: View {
                 record
             }
             .padding(.bottom, 18)
+
+            NavigationLink {
+                VersusView()
+            } label: {
+                rowLabel(title: "1:1 대전", detail: "같은 퍼즐로 먼저 완성하기")
+            }
+            .accessibilityIdentifier("menu-versus")
 
             NavigationLink {
                 GameScreen(mode: .free(n: size))
@@ -190,6 +204,11 @@ struct HomeView: View {
         let streak = Stats.streak
         if Stats.lastDaily == Stats.dayNumber() { return "오늘 완료, \(streak)일 연속" }
         return streak > 0 ? "6×6 보통, \(streak)일 연속" : "6×6 보통, 매일 새 퍼즐"
+    }
+
+    private var levelsDetail: LocalizedStringKey {
+        _ = statsTick
+        return Levels.cleared == 0 ? "300단계, 3×3부터 차례로" : "\(Levels.unlocked)단계 도전 중"
     }
 
     private var trialDetail: LocalizedStringKey {

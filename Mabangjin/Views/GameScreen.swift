@@ -10,11 +10,18 @@ struct GameScreen: View {
     @State private var hintCredits = HintBank.credits
     @ObservedObject private var ads = Ads.shared
     @ObservedObject private var store = Store.shared
+    @ObservedObject private var hearts = Hearts.shared
+    /// 스테이지를 깨고 받은 별
+    @State private var earnedStars = 0
+    @State private var confirmResign = false
+    /// 1:1 대전이면 상대와 주고받는 세션
+    private let versus: VersusSession?
 
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
-    init(mode: GameMode) {
+    init(mode: GameMode, versus: VersusSession? = nil) {
         _model = StateObject(wrappedValue: GameModel(mode: mode))
+        self.versus = versus
     }
 
     var body: some View {
@@ -22,6 +29,9 @@ struct GameScreen: View {
             Theme.night.ignoresSafeArea()
             VStack(spacing: 0) {
                 topBar
+                if let versus {
+                    VersusBar(session: versus, model: model)
+                }
                 if let game = model.game {
                     GeometryReader { geo in
                         play(game, in: geo.size)
@@ -37,7 +47,7 @@ struct GameScreen: View {
                     Spacer()
                 }
                 // 최종 시험은 한 시간 동안 판에만 집중하도록 배너를 두지 않는다
-                if !model.mode.isTrial {
+                if !model.mode.isTrial, !model.mode.isVersus {
                     BannerSlot()
                 }
             }
@@ -56,7 +66,26 @@ struct GameScreen: View {
         }
         .onDisappear { model.pause() }
         .onChange(of: model.outcome) { _, outcome in
-            if outcome != nil { ads.gameFinished() }
+            guard let outcome else { return }
+            ads.gameFinished()
+            if let level = model.mode.level {
+                switch outcome {
+                case .solved:
+                    earnedStars = Levels.record(level: level, seconds: model.elapsed, hints: model.game?.hints ?? 0)
+                case .timeUp, .wrongBoard:
+                    hearts.lose()
+                default:
+                    break
+                }
+            }
+        }
+        .confirmationDialog("지금 나가면 이번 대전은 패배로 기록됩니다", isPresented: $confirmResign,
+                            titleVisibility: .visible) {
+            Button("나가기", role: .destructive) {
+                versus?.resign()
+                dismiss()
+            }
+            Button("취소", role: .cancel) {}
         }
         .confirmationDialog("광고를 보고 힌트 \(HintBank.reward)개를 받을까요?", isPresented: $confirmHintAd,
                             titleVisibility: .visible) {
@@ -74,7 +103,11 @@ struct GameScreen: View {
     private var topBar: some View {
         HStack(spacing: 0) {
             Button {
-                dismiss()
+                if model.mode.isVersus, model.isPlaying {
+                    confirmResign = true
+                } else {
+                    dismiss()
+                }
             } label: {
                 Image(systemName: "chevron.left")
                     .font(.system(.body, weight: .semibold))
@@ -122,12 +155,17 @@ struct GameScreen: View {
             Text(verbatim: "\(n)×\(n) ") + Text("자유 작성")
         case .trial:
             Text("최종 시험")
+        case let .level(level):
+            Text("\(level)단계") + Text(verbatim: "  \(Levels.spec(level).n)×\(Levels.spec(level).n) ")
+                + Text(Levels.spec(level).difficulty.label)
+        case .versus:
+            Text("1:1 대전")
         }
     }
 
     private var timeLabel: some View {
         let remaining = model.remaining
-        let urgent = (remaining ?? .max) <= 300
+        let urgent = (remaining ?? .max) <= (model.mode.isTrial ? 300 : 30)
         return HStack(spacing: 5) {
             Image(systemName: remaining == nil ? "clock" : "hourglass")
                 .font(.caption.weight(.semibold))
@@ -229,7 +267,7 @@ struct GameScreen: View {
         HStack(spacing: 0) {
             control("arrow.uturn.backward", "되돌리기", id: "undo", enabled: model.game?.canUndo ?? false) { model.undo() }
             control("arrow.uturn.forward", "다시 하기", id: "redo", enabled: model.game?.canRedo ?? false) { model.redo() }
-            if model.game?.puzzle.unique ?? false {
+            if (model.game?.puzzle.unique ?? false) && !model.mode.isVersus {
                 control(hintIcon, hintLabel, id: "hint", enabled: model.canHint) { hintTapped() }
             }
             control("trash", "모두 치우기", id: "reset", enabled: model.game?.canUndo ?? false) { confirmReset = true }
@@ -298,6 +336,7 @@ struct GameScreen: View {
 
     private func resultCard(_ outcome: Outcome) -> some View {
         let hints = model.game?.hints ?? 0
+        let good = outcome == .solved || outcome == .won
         return ZStack(alignment: .bottom) {
             // 완성한 판이 보이도록 위쪽은 거의 가리지 않는다
             LinearGradient(colors: [.clear, Theme.night.opacity(0.85)], startPoint: .top, endPoint: .bottom)
@@ -305,13 +344,18 @@ struct GameScreen: View {
                 .allowsHitTesting(true)
             VStack(spacing: 6) {
                 HStack(spacing: 8) {
-                    Image(systemName: outcome == .solved ? "sparkles" : "hourglass.bottomhalf.filled")
+                    Image(systemName: resultIcon(outcome))
                         .font(.system(size: 24, weight: .semibold))
-                        .foregroundStyle(outcome == .solved ? Theme.gold : Theme.vermilion)
+                        .foregroundStyle(good ? Theme.gold : Theme.vermilion)
                     Text(resultTitle(outcome))
                         .font(.system(size: 26, weight: .black, design: .serif))
                         .foregroundStyle(Theme.text)
                         .accessibilityIdentifier("result")
+                }
+                if model.mode.level != nil, outcome == .solved {
+                    StarRow(stars: earnedStars, size: 22)
+                        .padding(.vertical, 2)
+                        .accessibilityIdentifier("stars")
                 }
                 Group {
                     if outcome == .solved, hints > 0 {
@@ -324,20 +368,12 @@ struct GameScreen: View {
                 .foregroundStyle(Theme.textSoft)
                 .multilineTextAlignment(.center)
                 HStack(spacing: 10) {
-                    Button("홈으로") {
+                    Button(homeLabel) {
                         ads.interstitialIfDue { dismiss() }
                     }
                         .buttonStyle(GoldButtonStyle())
                         .accessibilityIdentifier("home")
-                    if case .daily = model.mode {
-                        EmptyView()
-                    } else if !(model.mode.isTrial && outcome == .solved) {
-                        Button(nextLabel(outcome)) {
-                            ads.interstitialIfDue { model.next() }
-                        }
-                            .buttonStyle(GoldButtonStyle(filled: true))
-                            .accessibilityIdentifier("next")
-                    }
+                    nextButton(outcome)
                 }
                 .padding(.top, 10)
             }
@@ -354,19 +390,105 @@ struct GameScreen: View {
         }
     }
 
+    @ViewBuilder
+    private func nextButton(_ outcome: Outcome) -> some View {
+        switch model.mode {
+        case .daily, .versus:
+            EmptyView()
+        case .trial where outcome == .solved:
+            EmptyView()
+        case .level where outcome != .solved && !hearts.canPlay:
+            // 하트가 없으면 광고를 보고 하나 받아 바로 다시 도전
+            if ads.enabled {
+                Button {
+                    ads.showRewarded { earned in
+                        guard earned else { return }
+                        hearts.gain()
+                        model.next()
+                    }
+                } label: {
+                    Label("하트 받기", systemImage: "play.rectangle")
+                }
+                .buttonStyle(GoldButtonStyle(filled: true))
+                .accessibilityIdentifier("refill")
+            }
+        default:
+            Button(nextLabel(outcome)) {
+                ads.interstitialIfDue { model.next() }
+            }
+                .buttonStyle(GoldButtonStyle(filled: true))
+                .accessibilityIdentifier("next")
+        }
+    }
+
+    private var homeLabel: LocalizedStringKey {
+        switch model.mode {
+        case .level: "지도로"
+        case .versus: "나가기"
+        default: "홈으로"
+        }
+    }
+
+    private func resultIcon(_ outcome: Outcome) -> String {
+        switch outcome {
+        case .solved: "sparkles"
+        case .won: "trophy.fill"
+        case .lost: "flag.fill"
+        case .timeUp: model.mode.level == nil ? "hourglass.bottomhalf.filled" : "heart.slash.fill"
+        case .wrongBoard: "heart.slash.fill"
+        }
+    }
+
     private func resultTitle(_ outcome: Outcome) -> LocalizedStringKey {
-        if outcome == .timeUp { return "시간 초과" }
-        return model.mode.isTrial ? "시험 통과" : "마방진 완성"
+        switch outcome {
+        case .timeUp: return "시간 초과"
+        case .wrongBoard: return "합이 맞지 않습니다"
+        case .won: return "승리"
+        case .lost: return "패배"
+        case .solved:
+            if let level = model.mode.level { return "\(level)단계 완료" }
+            return model.mode.isTrial ? "시험 통과" : "마방진 완성"
+        }
     }
 
     private func resultDetail(_ outcome: Outcome) -> LocalizedStringKey {
-        if outcome == .timeUp { return "한 시간이 모두 흘렀습니다. 판은 사라집니다" }
-        return "걸린 시간 \(clock(model.elapsed))"
+        switch outcome {
+        case .timeUp where model.mode.level == nil:
+            return "한 시간이 모두 흘렀습니다. 판은 사라집니다"
+        case .timeUp, .wrongBoard:
+            if hearts.unlimited { return "하트 무제한" }
+            return "하트 \(hearts.count)개 남음"
+        case .lost:
+            return versus?.opponentLeft == true ? "상대가 나갔습니다" : "상대가 먼저 완성했습니다"
+        case .won where versus?.opponentLeft == true:
+            return "상대가 나갔습니다"
+        case .solved, .won:
+            return "걸린 시간 \(clock(model.elapsed))"
+        }
     }
 
     private func nextLabel(_ outcome: Outcome) -> LocalizedStringKey {
+        if case .level = model.mode { return outcome == .solved ? "다음 단계" : "다시 도전" }
         if outcome == .timeUp { return "다시 도전" }
         if case .stage = model.mode { return "다음 퍼즐" }
         return "새 판"
+    }
+}
+
+/// 별 세 개 중 받은 만큼 금빛으로
+struct StarRow: View {
+    let stars: Int
+    var size: CGFloat = 12
+
+    var body: some View {
+        HStack(spacing: size * 0.2) {
+            ForEach(0..<3, id: \.self) { i in
+                Image(systemName: "star.fill")
+                    .font(.system(size: size, weight: .bold))
+                    .foregroundStyle(i < stars ? Theme.gold : Theme.hairline)
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: "\(stars)"))
     }
 }
