@@ -1393,6 +1393,22 @@
         }
       }
     },
+    "이 너머는 아직 지도에 없습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beyond here is still off the map"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 너머는 아직 지도에 없습니다"
+          }
+        }
+      }
+    },
     "자유 작성": {
       "localizations": {
         "en": {

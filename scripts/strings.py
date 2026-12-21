@@ -55,6 +55,7 @@ STRINGS = {
     "정상": "Summit",
     "끝에 무엇이 있을까요": "What waits at the top?",
     "출발": "Start",
+    "이 너머는 아직 지도에 없습니다": "Beyond here is still off the map",
     "초원": "Meadow",
     "숲": "Forest",
     "호숫가": "Lakeside",

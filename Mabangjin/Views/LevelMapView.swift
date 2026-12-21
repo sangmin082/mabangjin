@@ -29,10 +29,11 @@ struct LevelMapView: View {
                         map
                             .padding(.bottom, 150)
                     }
+                    .defaultScrollAnchor(.bottom)
                     // 처음에는 지금 단계로 옮긴 뒤에 보여 준다 (맨 위가 잠깐 보이지 않게)
                     .opacity(positioned ? 1 : 0)
                     .task(id: tick) {
-                        // 지도가 그려진 뒤에 옮겨야 한다. 게으른 목록이라 한 번 더 맞춘다
+                        // 지도가 그려진 뒤에 옮겨야 한다. 탭이 막 뜬 때를 위해 한 번 더 맞춘다
                         for delay in [80, 250] {
                             try? await Task.sleep(for: .milliseconds(delay))
                             proxy.scrollTo(Levels.unlocked, anchor: .center)
@@ -178,9 +179,13 @@ struct LevelMapView: View {
         _ = tick
         let unlocked = Levels.unlocked
         let reached = Levels.segment(unlocked)
-        return LazyVStack(spacing: 0) {
-            summit(revealed: reached == Levels.segmentCount - 1)
-            ForEach((1...Levels.count).reversed(), id: \.self) { level in
+        // 지도는 지금 지역의 바로 다음 지역(안개 속)까지만 그려진다. 그 위는 아직 아무도 모른다
+        let top = reached + 1 < Levels.segmentCount
+            ? Levels.range(ofSegment: reached + 1).upperBound
+            : Levels.count
+        return VStack(spacing: 0) {
+            summit(revealed: reached == Levels.segmentCount - 1, last: top == Levels.count)
+            ForEach((1...top).reversed(), id: \.self) { level in
                 row(level, unlocked: unlocked, reached: reached)
                     .id(level)
             }
@@ -262,13 +267,13 @@ struct LevelMapView: View {
         }
     }
 
-    /// 지도 맨 위: 마방진의 탑 꼭대기
-    private func summit(revealed: Bool) -> some View {
+    /// 지도 맨 위: 마방진의 탑 꼭대기, 또는 아직 그려지지 않은 너머
+    private func summit(revealed: Bool, last: Bool) -> some View {
         VStack(spacing: 6) {
-            Image(systemName: revealed ? "crown.fill" : "questionmark")
+            Image(systemName: revealed ? "crown.fill" : last ? "questionmark" : "cloud.fog.fill")
                 .font(.system(size: 30, weight: .bold))
                 .foregroundStyle(revealed ? Theme.gold : Theme.textSoft.opacity(0.5))
-            Text(revealed ? "정상" : "끝에 무엇이 있을까요")
+            Text(revealed ? "정상" : last ? "끝에 무엇이 있을까요" : "이 너머는 아직 지도에 없습니다")
                 .font(.system(.footnote, design: .serif).weight(.semibold))
                 .foregroundStyle(Theme.textSoft)
         }
