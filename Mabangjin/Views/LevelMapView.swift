@@ -12,8 +12,6 @@ struct LevelMapView: View {
     @State private var noHearts = false
     /// 게임에서 돌아오면 진행을 다시 읽는다
     @State private var tick = 0
-    /// 지금 단계로 옮겨졌는가
-    @State private var positioned = false
     /// 지도 스크롤뷰와 지금 단계의 자리
     @State private var scroller = MapScroller()
     private static let mapSpace = "map"
@@ -32,8 +30,6 @@ struct LevelMapView: View {
                 Theme.night.ignoresSafeArea()
                 VStack(spacing: 0) {
                     header
-                    // 스크롤뷰와 내용을 함께 위아래로 뒤집는다. 보이는 모습은 같지만
-                    // 스크롤의 처음 자리가 지도의 아래쪽(출발점)이 된다
                     ScrollView(showsIndicators: false) {
                         map
                             .padding(.bottom, 150)
@@ -46,11 +42,9 @@ struct LevelMapView: View {
                             }
                             .background(ScrollViewFinder { scroller.view = $0 })
                             .coordinateSpace(name: Self.mapSpace)
-                            .scaleEffect(x: 1, y: -1)
                     }
-                    .scaleEffect(x: 1, y: -1)
-                    // 처음에는 지금 단계로 옮긴 뒤에 보여 준다
-                    .opacity(positioned ? 1 : 0)
+                    .defaultScrollAnchor(.bottom)
+                    .hideScrollEdgeEffect()
                     .task(id: tick) {
                         // SwiftUI의 scrollTo는 탭 첫 화면에서 듣지 않아, 스크롤뷰의 위치를 직접 정한다.
                         // 지도가 그려질 때까지 몇 번 더 맞춘다
@@ -59,7 +53,6 @@ struct LevelMapView: View {
                             try? await Task.sleep(for: .milliseconds(delay))
                             guard !Task.isCancelled else { return }
                             scroller.centerCurrent()
-                            positioned = true
                             debug = scroller.debugText
                         }
                     }
@@ -616,9 +609,9 @@ final class MapScroller {
             if Date() < guardUntil { DispatchQueue.main.async { self.centerCurrent() } }
         }
     }
-    /// 뒤집기 전 지도 안에서 지금 단계 노드의 가운데 높이
+    /// 지도 안에서 지금 단계 노드의 가운데 높이
     var currentY: CGFloat?
-    /// 뒤집기 전 지도 전체 높이
+    /// 지도 전체 높이
     var mapHeight: CGFloat = 0
     private var observation: NSKeyValueObservation?
     /// 이때까지는 저절로 되돌려지는 스크롤을 다시 잡는다
@@ -638,13 +631,12 @@ final class MapScroller {
         guardUntil = Date().addingTimeInterval(5)
     }
 
-    /// 스크롤뷰가 뒤집혀 있어 처음 자리(0)가 지도의 아래쪽이다
     private func target(in view: UIScrollView) -> CGFloat? {
         guard let currentY, mapHeight > 0 else { return nil }
         let insets = view.adjustedContentInset
         let lowest = -insets.top
         let highest = max(lowest, view.contentSize.height - view.bounds.height + insets.bottom)
-        return min(max(mapHeight - currentY - view.bounds.height / 2, lowest), highest)
+        return min(max(currentY - view.bounds.height / 2, lowest), highest)
     }
 
     /// 지금 단계를 화면 가운데에 둔다
@@ -661,6 +653,18 @@ final class MapScroller {
               let target = target(in: scroll), abs(scroll.contentOffset.y - target) > 40 else { return }
         resets += 1
         centerCurrent()
+    }
+}
+
+private extension View {
+    /// iOS 26의 스크롤 가장자리 효과가 지도 전체를 흐리게 하지 않도록 끈다
+    @ViewBuilder
+    func hideScrollEdgeEffect() -> some View {
+        if #available(iOS 26.0, *) {
+            scrollEdgeEffectHidden(true, for: .all)
+        } else {
+            self
+        }
     }
 }
 
