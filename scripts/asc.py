@@ -96,6 +96,19 @@ def ensure_capabilities(identifier, capabilities, entitlements):
     return bool(missing)
 
 
+def ensure_game_center(app_id):
+    """앱에 Game Center를 켠다 (1:1 대전 매칭에 필요). 이미 켜져 있으면 그대로 둔다."""
+    status, body = try_call("GET", f"/v1/apps/{app_id}/gameCenterDetail")
+    if status == 200 and (body or {}).get("data"):
+        print("Game Center 켜져 있음")
+        return
+    status, body = try_call("POST", "/v1/gameCenterDetails", body={"data": {
+        "type": "gameCenterDetails",
+        "relationships": {"app": {"data": {"type": "apps", "id": app_id}}},
+    }})
+    print("Game Center 켬" if status in (200, 201) else f"Game Center 켜기 실패 ({status}): {error_codes(body)}")
+
+
 def find_app(identifier):
     apps = call("GET", "/v1/apps", {"filter[bundleId]": identifier})["data"]
     return next((a for a in apps if a["attributes"]["bundleId"] == identifier), None)
@@ -228,6 +241,7 @@ def main():
         )
         sys.exit(f"::error::App Store Connect에 {args.bundle_id} 앱이 없습니다. 실행 요약(Summary)의 안내를 따라 주세요.")
 
+    ensure_game_center(app["id"])
     summary("### 내부 테스터\n" + ensure_internal_tester(app["id"]))
     if args.tester_only:
         return
