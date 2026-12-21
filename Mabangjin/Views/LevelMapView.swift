@@ -11,8 +11,6 @@ struct LevelMapView: View {
     @State private var noHearts = false
     /// 게임에서 돌아오면 진행을 다시 읽는다
     @State private var tick = 0
-    /// 지도가 가운데에 둔 단계
-    @State private var focused: Int?
     /// 지금 단계로 옮겨졌는가
     @State private var positioned = false
 
@@ -29,22 +27,25 @@ struct LevelMapView: View {
                 VStack(spacing: 0) {
                     header
                     ScrollViewReader { proxy in
+                        // 스크롤뷰와 내용을 함께 위아래로 뒤집는다. 보이는 모습은 같지만
+                        // 스크롤의 처음 자리가 지도의 아래쪽(출발점)이 된다.
+                        // 탭 첫 화면은 시스템이 스크롤을 처음 자리로 되돌리기도 해서, 그래도 출발점이 보이게 한다
                         ScrollView(showsIndicators: false) {
                             map
-                                .scrollTargetLayout()
                                 .padding(.bottom, 150)
+                                .scaleEffect(x: 1, y: -1)
                         }
-                        .scrollPosition(id: $focused, anchor: .center)
-                        .defaultScrollAnchor(.bottom)
-                        // 처음에는 지금 단계로 옮긴 뒤에 보여 준다 (맨 위가 잠깐 보이지 않게)
+                        .scaleEffect(x: 1, y: -1)
+                        // 처음에는 지금 단계로 옮긴 뒤에 보여 준다
                         .opacity(positioned ? 1 : 0)
                         .task(id: tick) {
-                            // 지도가 그려진 뒤에 옮겨야 한다. 탭이 막 뜬 때를 위해 한 번 더 맞춘다
-                            try? await Task.sleep(for: .milliseconds(50))
-                            focused = Levels.unlocked
-                            try? await Task.sleep(for: .milliseconds(250))
-                            proxy.scrollTo(Levels.unlocked, anchor: .center)
-                            positioned = true
+                            // 지도가 그려진 뒤에 옮겨야 한다. 탭이 막 뜬 때를 위해 몇 번 더 맞춘다
+                            for (i, delay) in [50, 250, 600, 1200].enumerated() {
+                                try? await Task.sleep(for: .milliseconds(delay))
+                                guard !Task.isCancelled else { return }
+                                proxy.scrollTo(Levels.unlocked, anchor: .center)
+                                if i == 0 { positioned = true }
+                            }
                         }
                     }
                 }
