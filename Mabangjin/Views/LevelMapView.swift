@@ -11,6 +11,8 @@ struct LevelMapView: View {
     @State private var noHearts = false
     /// 게임에서 돌아오면 진행을 다시 읽는다
     @State private var tick = 0
+    /// 지도가 보여 주는 단계 (처음에는 지금 도전할 단계를 가운데로)
+    @State private var focused: Int?
 
     /// 한 단계가 차지하는 높이와 구간 이름판의 높이
     private static let rowHeight: CGFloat = 104
@@ -23,22 +25,14 @@ struct LevelMapView: View {
             background
             VStack(spacing: 0) {
                 header
-                ScrollViewReader { proxy in
-                    ScrollView(showsIndicators: false) {
-                        map
-                            .padding(.top, 40)
-                            .padding(.bottom, 120)
-                    }
-                    .defaultScrollAnchor(.bottom)
-                    .onAppear {
-                        proxy.scrollTo(Levels.unlocked, anchor: .center)
-                    }
-                    .onChange(of: tick) { _, _ in
-                        withAnimation(.easeInOut(duration: 0.5)) {
-                            proxy.scrollTo(Levels.unlocked, anchor: .center)
-                        }
-                    }
+                ScrollView(showsIndicators: false) {
+                    map
+                        .scrollTargetLayout()
+                        .padding(.top, 40)
+                        .padding(.bottom, 170)
                 }
+                .scrollPosition(id: $focused, anchor: .center)
+                .defaultScrollAnchor(.bottom)
             }
             playButton
         }
@@ -49,6 +43,10 @@ struct LevelMapView: View {
         .onAppear {
             hearts.refresh()
             tick += 1
+            // 지도가 그려진 뒤에 지금 단계로 옮긴다
+            DispatchQueue.main.async {
+                focused = Levels.unlocked
+            }
         }
         .alert("하트가 없습니다", isPresented: $noHearts) {
             if ads.enabled {
@@ -354,7 +352,7 @@ private struct ClearedNode: View {
             ForEach(0..<3, id: \.self) { i in
                 Image(systemName: "star.fill")
                     .font(.system(size: i == 1 ? 13 : 11, weight: .bold))
-                    .foregroundStyle(i < stars ? Theme.gold : Theme.slot)
+                    .foregroundStyle(i < stars ? Theme.gold : Color.white.opacity(0.16))
                     .shadow(color: .black.opacity(0.5), radius: 1)
                     .offset(y: -36)
                     .rotationEffect(.degrees(Double(i - 1) * 32))
