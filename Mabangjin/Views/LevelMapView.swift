@@ -440,28 +440,29 @@ private struct Scenery: View {
     var body: some View {
         GeometryReader { geo in
             let mid = geo.size.width / 2
-            ForEach(0..<2, id: \.self) { i in
+            ForEach(0..<3, id: \.self) { i in
                 let seed = Self.hash(level * 7 + i * 13)
-                // 길 반대쪽에 하나, 같은 쪽 먼 가장자리에 하나
-                let side: CGFloat = (avoid >= 0 ? -1 : 1) * (i == 0 ? 1 : -1)
-                let distance: CGFloat = i == 0 ? 105 + CGFloat(seed % 50) : 150 + CGFloat(seed % 20)
-                let x = min(max(mid + side * distance, 22), geo.size.width - 22)
-                let y = height * (0.25 + CGFloat(seed % 50) / 100)
-                let size = CGFloat(18 + seed % 20)
-                Group {
-                    if hidden {
-                        Image(systemName: "cloud.fill")
-                            .font(.system(size: size * 1.6))
-                            .foregroundStyle(Color.white.opacity(0.045))
-                    } else {
-                        Image(systemName: region.scenery[(seed / 7) % region.scenery.count])
-                            .font(.system(size: size))
-                            .foregroundStyle(region.tint.opacity(0.42))
-                            .rotationEffect(.degrees(Double(seed % 21) - 10))
+                // 길 반대쪽에 하나, 같은 쪽 먼 가장자리에 하나, 반대쪽 끝에 작은 것 하나
+                let away: CGFloat = avoid >= 0 ? -1 : 1
+                let side: CGFloat = i == 1 ? -away : away
+                let distance: CGFloat = [95 + CGFloat(seed % 40), 145 + CGFloat(seed % 20), 160 + CGFloat(seed % 15)][i]
+                let x = min(max(mid + side * distance, 24), geo.size.width - 24)
+                let y = height * (i == 2 ? 0.2 + CGFloat(seed % 20) / 100 : 0.45 + CGFloat(seed % 35) / 100)
+                if hidden {
+                    if i < 2 {
+                        PropView(prop: .cloud)
+                            .frame(width: 70, height: 70)
+                            .opacity(0.06)
+                            .position(x: x, y: y)
                     }
+                } else {
+                    let prop = region.scenery[(seed / 7 + i) % region.scenery.count]
+                    let size = (i == 2 ? 30 : 44 + CGFloat(seed % 18)) * prop.scale
+                    PropView(prop: prop, flipped: seed % 2 == 0)
+                        .frame(width: size, height: size)
+                        .opacity(0.9)
+                        .position(x: x, y: y - size / 2)
                 }
-                .position(x: x, y: y)
-                .accessibilityHidden(true)
             }
         }
         .allowsHitTesting(false)
