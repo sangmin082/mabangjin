@@ -11,8 +11,8 @@ struct LevelMapView: View {
     @State private var noHearts = false
     /// 게임에서 돌아오면 진행을 다시 읽는다
     @State private var tick = 0
-    /// 지도가 보여 주는 단계 (처음에는 지금 도전할 단계를 가운데로)
-    @State private var focused: Int?
+    /// 지금 단계로 옮겨졌는가
+    @State private var positioned = false
 
     /// 한 단계가 차지하는 높이와 지역 경계(표지판)의 높이
     private static let rowHeight: CGFloat = 104
@@ -24,13 +24,22 @@ struct LevelMapView: View {
         NavigationStack {
             ZStack(alignment: .bottom) {
                 Theme.night.ignoresSafeArea()
-                ScrollView(showsIndicators: false) {
-                    map
-                        .scrollTargetLayout()
-                        .padding(.bottom, 150)
+                ScrollViewReader { proxy in
+                    ScrollView(showsIndicators: false) {
+                        map
+                            .padding(.bottom, 150)
+                    }
+                    // 처음에는 지금 단계로 옮긴 뒤에 보여 준다 (맨 위가 잠깐 보이지 않게)
+                    .opacity(positioned ? 1 : 0)
+                    .task(id: tick) {
+                        // 지도가 그려진 뒤에 옮겨야 한다. 게으른 목록이라 한 번 더 맞춘다
+                        for delay in [80, 250] {
+                            try? await Task.sleep(for: .milliseconds(delay))
+                            proxy.scrollTo(Levels.unlocked, anchor: .center)
+                        }
+                        positioned = true
+                    }
                 }
-                .scrollPosition(id: $focused, anchor: .center)
-                .defaultScrollAnchor(.bottom)
                 .safeAreaInset(edge: .top, spacing: 0) { header }
                 playButton
             }
@@ -41,8 +50,6 @@ struct LevelMapView: View {
             .onAppear {
                 hearts.refresh()
                 tick += 1
-                // 지도가 그려진 뒤에 지금 단계로 옮긴다
-                DispatchQueue.main.async { focused = Levels.unlocked }
             }
             .alert("하트가 없습니다", isPresented: $noHearts) {
                 if ads.enabled {
