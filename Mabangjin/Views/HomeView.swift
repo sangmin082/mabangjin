@@ -371,13 +371,13 @@ struct MoreView: View {
                 Text("기록")
                     .font(.system(size: 20, weight: .bold, design: .serif))
                     .foregroundStyle(Theme.text)
-                Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 14) {
-                    GridRow {
+                SwiftUI.Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 14) {
+                    SwiftUI.GridRow {
                         stat("map.fill", "\(Levels.cleared)/\(Levels.count)", "단계")
                         stat("star.fill", "\(Levels.totalStars)", "별")
                         stat("flame.fill", "\(Stats.streak)", "연속")
                     }
-                    GridRow {
+                    SwiftUI.GridRow {
                         stat("hourglass", "\(Stats.trialPasses)", "시험 통과")
                         stat("trophy.fill", "\(VersusStats.wins)", "승")
                         stat("xmark.circle", "\(VersusStats.losses)", "패")
