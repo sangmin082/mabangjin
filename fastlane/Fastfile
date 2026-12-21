@@ -39,7 +39,8 @@ platform :ios do
     ENV["MATCH_GIT_BASIC_AUTHORIZATION"] = normalized_match_auth(ENV.fetch("MATCH_GIT_BASIC_AUTHORIZATION"))
 
     # 새 앱이면 배포 프로파일을 만들어 인증서 저장소에 추가한다. 기존 배포 인증서를 재사용한다.
-    match(api_key: api_key, app_identifier: app_id, readonly: false)
+    # 번들 ID에 새 기능(Game Center 등)을 켜서 프로파일에 권한이 빠져 있으면 force로 다시 만든다
+    match(api_key: api_key, app_identifier: app_id, readonly: false, force: ENV["MATCH_FORCE"] == "true")
 
     update_code_signing_settings(
       path: PROJECT,

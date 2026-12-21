@@ -10,6 +10,7 @@
 """
 
 import argparse
+import base64
 import json
 import os
 import sys
@@ -63,6 +64,36 @@ def ensure_bundle_id(identifier, name):
         "platform": "IOS",
     }}})
     print(f"번들 ID 등록함: {identifier}")
+
+
+def ensure_capabilities(identifier, capabilities, entitlements):
+    """번들 ID에 기능(예: GAME_CENTER)을 켜고, 배포 프로파일에 그 권한이 빠져 있으면 다시 만들라고 알린다."""
+    bundle = next(b for b in call("GET", "/v1/bundleIds", {"filter[identifier]": identifier, "limit": 200})["data"]
+                  if b["attributes"]["identifier"] == identifier)
+    enabled = {c["attributes"]["capabilityType"]
+               for c in call("GET", f"/v1/bundleIds/{bundle['id']}/bundleIdCapabilities", {"limit": 200})["data"]}
+    for capability in capabilities:
+        if capability in enabled:
+            print(f"기능 켜져 있음: {capability}")
+            continue
+        call("POST", "/v1/bundleIdCapabilities", body={"data": {
+            "type": "bundleIdCapabilities",
+            "attributes": {"capabilityType": capability},
+            "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": bundle["id"]}}},
+        }})
+        print(f"기능 켬: {capability}")
+
+    # match가 만든 배포 프로파일 안에 권한이 들어 있는지 본다. 없으면 프로파일을 새로 만들어야 한다.
+    name = f"match AppStore {identifier}"
+    profiles = [p for p in call("GET", "/v1/profiles", {"filter[name]": name, "limit": 20})["data"]
+                if p["attributes"].get("profileState") == "ACTIVE"]
+    if not profiles:
+        return False
+    content = base64.b64decode(profiles[0]["attributes"].get("profileContent") or "")
+    missing = [e for e in entitlements if e.encode() not in content]
+    if missing:
+        print(f"배포 프로파일에 권한이 없음: {', '.join(missing)} → 다시 만듦")
+    return bool(missing)
 
 
 def find_app(identifier):
@@ -179,6 +210,9 @@ def main():
     args = parser.parse_args()
 
     ensure_bundle_id(args.bundle_id, args.name)
+    if not args.tester_only:
+        stale = ensure_capabilities(args.bundle_id, ["GAME_CENTER"], ["com.apple.developer.game-center"])
+        output("match_force", "true" if stale else "false")
 
     app = find_app(args.bundle_id)
     if app is None:
