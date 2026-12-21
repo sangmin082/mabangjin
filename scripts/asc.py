@@ -71,7 +71,7 @@ def ensure_capabilities(identifier, capabilities, entitlements):
     bundle = next(b for b in call("GET", "/v1/bundleIds", {"filter[identifier]": identifier, "limit": 200})["data"]
                   if b["attributes"]["identifier"] == identifier)
     enabled = {c["attributes"]["capabilityType"]
-               for c in call("GET", f"/v1/bundleIds/{bundle['id']}/bundleIdCapabilities", {"limit": 200})["data"]}
+               for c in call("GET", f"/v1/bundleIds/{bundle['id']}/bundleIdCapabilities")["data"]}
     for capability in capabilities:
         if capability in enabled:
             print(f"기능 켜져 있음: {capability}")
