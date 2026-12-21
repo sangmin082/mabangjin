@@ -54,7 +54,8 @@ struct LevelMapView: View {
                     .task(id: tick) {
                         // SwiftUI의 scrollTo는 탭 첫 화면에서 듣지 않아, 스크롤뷰의 위치를 직접 정한다.
                         // 지도가 그려질 때까지 몇 번 더 맞춘다
-                        for delay in [30, 200, 500, 1000] {
+                        scroller.arm()
+                        for delay in [30, 200, 500, 1000, 2500] {
                             try? await Task.sleep(for: .milliseconds(delay))
                             guard !Task.isCancelled else { return }
                             scroller.centerCurrent()
@@ -601,30 +602,65 @@ private struct CurrentNode: View {
 
 // MARK: - 스크롤 위치
 
-/// 지도 스크롤뷰를 직접 움직인다. 바꿔도 화면을 다시 그리지 않도록 참조 타입에 담는다
+/// 지도 스크롤뷰를 직접 움직인다. 바꿔도 화면을 다시 그리지 않도록 참조 타입에 담는다.
+/// 탭 첫 화면에서는 앱이 막 뜬 뒤 시스템이 스크롤을 처음 자리로 되돌리는 일이 있어,
+/// 사용자가 만지기 전까지 잠시 지켜보다가 되돌려지면 다시 지금 단계로 옮긴다
 final class MapScroller {
-    weak var view: UIScrollView?
+    weak var view: UIScrollView? {
+        didSet {
+            guard view !== oldValue else { return }
+            viewChanges += 1
+            observation = view?.observe(\.contentOffset, options: [.new]) { [weak self] scroll, _ in
+                DispatchQueue.main.async { self?.offsetChanged(scroll) }
+            }
+            if Date() < guardUntil { DispatchQueue.main.async { self.centerCurrent() } }
+        }
+    }
     /// 뒤집기 전 지도 안에서 지금 단계 노드의 가운데 높이
     var currentY: CGFloat?
     /// 뒤집기 전 지도 전체 높이
     var mapHeight: CGFloat = 0
+    private var observation: NSKeyValueObservation?
+    /// 이때까지는 저절로 되돌려지는 스크롤을 다시 잡는다
+    private var guardUntil = Date.distantPast
+    private var userMoved = false
+    private(set) var resets = 0
+    private(set) var viewChanges = 0
 
     var debugText: String {
         guard let view else { return "no-view y=\(currentY ?? -1) h=\(mapHeight)" }
-        return "y=\(currentY ?? -1) h=\(mapHeight) off=\(view.contentOffset.y) size=\(view.contentSize.height) bounds=\(view.bounds.height) inset=\(view.adjustedContentInset.top),\(view.adjustedContentInset.bottom) type=\(type(of: view))"
+        return "y=\(currentY ?? -1) h=\(mapHeight) off=\(view.contentOffset.y) target=\(target(in: view) ?? -1) size=\(view.contentSize.height) bounds=\(view.bounds.height) resets=\(resets) views=\(viewChanges) user=\(userMoved)"
     }
 
-    /// 지금 단계를 화면 가운데에 둔다. 스크롤뷰가 뒤집혀 있어 처음 자리(0)가 지도의 아래쪽이다
-    func centerCurrent() {
-        guard let view, let currentY, mapHeight > 0 else { return }
-        let fromBottom = mapHeight - currentY
+    /// 지도가 다시 보일 때마다 부른다: 몇 초 동안 지금 단계를 지킨다
+    func arm() {
+        userMoved = false
+        guardUntil = Date().addingTimeInterval(5)
+    }
+
+    /// 스크롤뷰가 뒤집혀 있어 처음 자리(0)가 지도의 아래쪽이다
+    private func target(in view: UIScrollView) -> CGFloat? {
+        guard let currentY, mapHeight > 0 else { return nil }
         let insets = view.adjustedContentInset
         let lowest = -insets.top
         let highest = max(lowest, view.contentSize.height - view.bounds.height + insets.bottom)
-        let target = min(max(fromBottom - view.bounds.height / 2, lowest), highest)
+        return min(max(mapHeight - currentY - view.bounds.height / 2, lowest), highest)
+    }
+
+    /// 지금 단계를 화면 가운데에 둔다
+    func centerCurrent() {
+        guard let view, let target = target(in: view) else { return }
         if abs(view.contentOffset.y - target) > 1 {
             view.setContentOffset(CGPoint(x: view.contentOffset.x, y: target), animated: false)
         }
+    }
+
+    private func offsetChanged(_ scroll: UIScrollView) {
+        if scroll.isTracking || scroll.isDragging || scroll.isDecelerating { userMoved = true }
+        guard scroll === view, !userMoved, Date() < guardUntil,
+              let target = target(in: scroll), abs(scroll.contentOffset.y - target) > 40 else { return }
+        resets += 1
+        centerCurrent()
     }
 }
 
