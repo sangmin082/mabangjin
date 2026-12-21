@@ -17,6 +17,8 @@ struct LevelMapView: View {
     /// 지도 스크롤뷰와 지금 단계의 자리
     @State private var scroller = MapScroller()
     private static let mapSpace = "map"
+    /// UI 테스트가 읽는 스크롤 상태 (임시 진단)
+    @State private var debug = ""
 
     /// 한 단계가 차지하는 높이와 지역 경계(표지판)의 높이
     private static let rowHeight: CGFloat = 104
@@ -57,10 +59,16 @@ struct LevelMapView: View {
                             guard !Task.isCancelled else { return }
                             scroller.centerCurrent()
                             positioned = true
+                            debug = scroller.debugText
                         }
                     }
                 }
                 playButton
+                Text(verbatim: debug)
+                    .font(.system(size: 1))
+                    .opacity(0.01)
+                    .allowsHitTesting(false)
+                    .accessibilityIdentifier("map-debug")
             }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(item: $playing) { level in
@@ -552,15 +560,19 @@ private struct LockedNode: View {
 private struct CurrentNode: View {
     let level: Int
     let gate: Bool
-    @State private var pulse = false
 
     var body: some View {
         ZStack {
+            // 맥박과 깃발은 phaseAnimator로 이 노드 안에서만 움직인다.
+            // repeatForever를 withAnimation으로 걸면 같은 때 바뀐 스크롤 위치까지 끝없이 흔든다
             Circle()
                 .fill(Theme.gold.opacity(0.2))
                 .frame(width: 98, height: 98)
-                .scaleEffect(pulse ? 1.08 : 0.84)
-                .opacity(pulse ? 0.35 : 1)
+                .phaseAnimator([false, true]) { content, phase in
+                    content
+                        .scaleEffect(phase ? 1.08 : 0.84)
+                        .opacity(phase ? 0.35 : 1)
+                } animation: { _ in .easeInOut(duration: 1.3) }
             Circle()
                 .fill(LinearGradient(colors: [Theme.gold, Theme.gold.opacity(0.78)],
                                      startPoint: .top, endPoint: .bottom))
@@ -579,12 +591,11 @@ private struct CurrentNode: View {
                 .font(.system(size: 20, weight: .bold))
                 .foregroundStyle(gate ? Theme.gold : Theme.vermilion)
                 .shadow(color: .black.opacity(0.5), radius: 2)
-                .offset(x: 22, y: pulse ? -46 : -42)
+                .phaseAnimator([false, true]) { content, phase in
+                    content.offset(x: 22, y: phase ? -46 : -42)
+                } animation: { _ in .easeInOut(duration: 1.3) }
         }
         .frame(width: 98, height: 98)
-        .onAppear {
-            withAnimation(.easeInOut(duration: 1.3).repeatForever(autoreverses: true)) { pulse = true }
-        }
     }
 }
 
@@ -597,6 +608,11 @@ final class MapScroller {
     var currentY: CGFloat?
     /// 뒤집기 전 지도 전체 높이
     var mapHeight: CGFloat = 0
+
+    var debugText: String {
+        guard let view else { return "no-view y=\(currentY ?? -1) h=\(mapHeight)" }
+        return "y=\(currentY ?? -1) h=\(mapHeight) off=\(view.contentOffset.y) size=\(view.contentSize.height) bounds=\(view.bounds.height) inset=\(view.adjustedContentInset.top),\(view.adjustedContentInset.bottom) type=\(type(of: view))"
+    }
 
     /// 지금 단계를 화면 가운데에 둔다. 스크롤뷰가 뒤집혀 있어 처음 자리(0)가 지도의 아래쪽이다
     func centerCurrent() {

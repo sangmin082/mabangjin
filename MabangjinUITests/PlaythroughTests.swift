@@ -248,8 +248,13 @@ final class PlaythroughTests: XCTestCase {
         tap("menu-levels")
         XCTAssertTrue(app.buttons["play-current"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["play-current"].label.contains("14"), app.buttons["play-current"].label)
-        sleep(1)
+        sleep(2)
         shot("18-level-map-progress")
+        // 임시 진단: 지도 스크롤 상태
+        let debug = XCTAttachment(string: app.staticTexts["map-debug"].label)
+        debug.name = "map-debug"
+        debug.lifetime = .keepAlways
+        add(debug)
         app.swipeDown()
         shot("19-level-map-ahead")
     }
