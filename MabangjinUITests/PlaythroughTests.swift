@@ -10,6 +10,8 @@ final class PlaythroughTests: XCTestCase {
         continueAfterFailure = false
         app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR", "-uiTestReset"]
+        // 진행된 지도는 처음부터 진행을 넣고 띄운다 (다시 띄우면 화면 캡처가 멈춘 그림을 찍는다)
+        if name.contains("testLevelMapProgress") { app.launchArguments += ["-uiTestLevels", "13"] }
         app.launch()
     }
 
@@ -242,9 +244,6 @@ final class PlaythroughTests: XCTestCase {
 
     /// 진행된 스테이지 지도 (스크린샷용)
     func testLevelMapProgress() {
-        app.terminate()
-        app.launchArguments += ["-uiTestLevels", "13"]
-        app.launch()
         tap("menu-levels")
         XCTAssertTrue(app.buttons["play-current"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["play-current"].label.contains("14"), app.buttons["play-current"].label)
