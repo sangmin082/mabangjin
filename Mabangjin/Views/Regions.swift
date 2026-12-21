@@ -12,7 +12,7 @@ struct Region {
     let tint: Color
 
     static let all: [Region] = [
-        Region(name: "초원", symbol: "leaf.fill", scenery: [.oak, .bush, .flowers, .grass, .mushroom],
+        Region(name: "초원", symbol: "leaf.fill", scenery: [.oak, .flowers, .bush, .grass, .oak, .flowers],
                tint: Color(red: 0.42, green: 0.66, blue: 0.40)),
         Region(name: "숲", symbol: "tree.fill", scenery: [.pine, .oak, .pine, .mushroom, .bush],
                tint: Color(red: 0.25, green: 0.52, blue: 0.36)),
