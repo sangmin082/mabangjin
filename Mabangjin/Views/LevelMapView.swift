@@ -15,8 +15,6 @@ struct LevelMapView: View {
     /// 지도 스크롤뷰와 지금 단계의 자리
     @State private var scroller = MapScroller()
     private static let mapSpace = "map"
-    /// UI 테스트가 읽는 스크롤 상태 (임시 진단)
-    @State private var debug = ""
 
     /// 한 단계가 차지하는 높이와 지역 경계(표지판)의 높이
     private static let rowHeight: CGFloat = 104
@@ -53,16 +51,10 @@ struct LevelMapView: View {
                             try? await Task.sleep(for: .milliseconds(delay))
                             guard !Task.isCancelled else { return }
                             scroller.centerCurrent()
-                            debug = scroller.debugText
                         }
                     }
                 }
                 playButton
-                Text(verbatim: debug)
-                    .font(.system(size: 1))
-                    .opacity(0.01)
-                    .allowsHitTesting(false)
-                    .accessibilityIdentifier("map-debug")
             }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(item: $playing) { level in
@@ -602,7 +594,6 @@ final class MapScroller {
     weak var view: UIScrollView? {
         didSet {
             guard view !== oldValue else { return }
-            viewChanges += 1
             observation = view?.observe(\.contentOffset, options: [.new]) { [weak self] scroll, _ in
                 DispatchQueue.main.async { self?.offsetChanged(scroll) }
             }
@@ -617,13 +608,6 @@ final class MapScroller {
     /// 이때까지는 저절로 되돌려지는 스크롤을 다시 잡는다
     private var guardUntil = Date.distantPast
     private var userMoved = false
-    private(set) var resets = 0
-    private(set) var viewChanges = 0
-
-    var debugText: String {
-        guard let view else { return "no-view y=\(currentY ?? -1) h=\(mapHeight)" }
-        return "y=\(currentY ?? -1) h=\(mapHeight) off=\(view.contentOffset.y) target=\(target(in: view) ?? -1) size=\(view.contentSize.height) bounds=\(view.bounds.height) resets=\(resets) views=\(viewChanges) user=\(userMoved)"
-    }
 
     /// 지도가 다시 보일 때마다 부른다: 몇 초 동안 지금 단계를 지킨다
     func arm() {
@@ -651,7 +635,6 @@ final class MapScroller {
         if scroll.isTracking || scroll.isDragging || scroll.isDecelerating { userMoved = true }
         guard scroll === view, !userMoved, Date() < guardUntil,
               let target = target(in: scroll), abs(scroll.contentOffset.y - target) > 40 else { return }
-        resets += 1
         centerCurrent()
     }
 }
