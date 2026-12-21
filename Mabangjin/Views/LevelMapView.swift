@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// 스테이지 지도: 1단계가 맨 아래, 위로 올라가며 지역을 하나씩 개척하는 모험 지도.
 /// 지역마다 땅 색과 풍경이 다르고, 아직 닿지 않은 지역은 안개에 가려 이름이 보이지 않는다.
@@ -13,6 +14,9 @@ struct LevelMapView: View {
     @State private var tick = 0
     /// 지금 단계로 옮겨졌는가
     @State private var positioned = false
+    /// 지도 스크롤뷰와 지금 단계의 자리
+    @State private var scroller = MapScroller()
+    private static let mapSpace = "map"
 
     /// 한 단계가 차지하는 높이와 지역 경계(표지판)의 높이
     private static let rowHeight: CGFloat = 104
@@ -26,26 +30,33 @@ struct LevelMapView: View {
                 Theme.night.ignoresSafeArea()
                 VStack(spacing: 0) {
                     header
-                    ScrollViewReader { proxy in
-                        // 스크롤뷰와 내용을 함께 위아래로 뒤집는다. 보이는 모습은 같지만
-                        // 스크롤의 처음 자리가 지도의 아래쪽(출발점)이 된다.
-                        // 탭 첫 화면은 시스템이 스크롤을 처음 자리로 되돌리기도 해서, 그래도 출발점이 보이게 한다
-                        ScrollView(showsIndicators: false) {
-                            map
-                                .padding(.bottom, 150)
-                                .scaleEffect(x: 1, y: -1)
-                        }
-                        .scaleEffect(x: 1, y: -1)
-                        // 처음에는 지금 단계로 옮긴 뒤에 보여 준다
-                        .opacity(positioned ? 1 : 0)
-                        .task(id: tick) {
-                            // 지도가 그려진 뒤에 옮겨야 한다. 탭이 막 뜬 때를 위해 몇 번 더 맞춘다
-                            for (i, delay) in [50, 250, 600, 1200].enumerated() {
-                                try? await Task.sleep(for: .milliseconds(delay))
-                                guard !Task.isCancelled else { return }
-                                proxy.scrollTo(Levels.unlocked, anchor: .center)
-                                if i == 0 { positioned = true }
+                    // 스크롤뷰와 내용을 함께 위아래로 뒤집는다. 보이는 모습은 같지만
+                    // 스크롤의 처음 자리가 지도의 아래쪽(출발점)이 된다
+                    ScrollView(showsIndicators: false) {
+                        map
+                            .padding(.bottom, 150)
+                            .background {
+                                GeometryReader { geo in
+                                    Color.clear
+                                        .onAppear { scroller.mapHeight = geo.size.height }
+                                        .onChange(of: geo.size.height) { _, height in scroller.mapHeight = height }
+                                }
                             }
+                            .background(ScrollViewFinder { scroller.view = $0 })
+                            .coordinateSpace(name: Self.mapSpace)
+                            .scaleEffect(x: 1, y: -1)
+                    }
+                    .scaleEffect(x: 1, y: -1)
+                    // 처음에는 지금 단계로 옮긴 뒤에 보여 준다
+                    .opacity(positioned ? 1 : 0)
+                    .task(id: tick) {
+                        // SwiftUI의 scrollTo는 탭 첫 화면에서 듣지 않아, 스크롤뷰의 위치를 직접 정한다.
+                        // 지도가 그려질 때까지 몇 번 더 맞춘다
+                        for delay in [30, 200, 500, 1000] {
+                            try? await Task.sleep(for: .milliseconds(delay))
+                            guard !Task.isCancelled else { return }
+                            scroller.centerCurrent()
+                            positioned = true
                         }
                     }
                 }
@@ -312,6 +323,14 @@ struct LevelMapView: View {
         } label: {
             if current {
                 CurrentNode(level: level, gate: gate)
+                    .background {
+                        GeometryReader { geo in
+                            let frame = geo.frame(in: .named(Self.mapSpace))
+                            Color.clear
+                                .onAppear { scroller.currentY = frame.midY }
+                                .onChange(of: frame.midY) { _, y in scroller.currentY = y }
+                        }
+                    }
             } else if locked {
                 LockedNode(level: level, gate: gate)
             } else {
@@ -565,6 +584,64 @@ private struct CurrentNode: View {
         .frame(width: 98, height: 98)
         .onAppear {
             withAnimation(.easeInOut(duration: 1.3).repeatForever(autoreverses: true)) { pulse = true }
+        }
+    }
+}
+
+// MARK: - 스크롤 위치
+
+/// 지도 스크롤뷰를 직접 움직인다. 바꿔도 화면을 다시 그리지 않도록 참조 타입에 담는다
+final class MapScroller {
+    weak var view: UIScrollView?
+    /// 뒤집기 전 지도 안에서 지금 단계 노드의 가운데 높이
+    var currentY: CGFloat?
+    /// 뒤집기 전 지도 전체 높이
+    var mapHeight: CGFloat = 0
+
+    /// 지금 단계를 화면 가운데에 둔다. 스크롤뷰가 뒤집혀 있어 처음 자리(0)가 지도의 아래쪽이다
+    func centerCurrent() {
+        guard let view, let currentY, mapHeight > 0 else { return }
+        let fromBottom = mapHeight - currentY
+        let insets = view.adjustedContentInset
+        let lowest = -insets.top
+        let highest = max(lowest, view.contentSize.height - view.bounds.height + insets.bottom)
+        let target = min(max(fromBottom - view.bounds.height / 2, lowest), highest)
+        if abs(view.contentOffset.y - target) > 1 {
+            view.setContentOffset(CGPoint(x: view.contentOffset.x, y: target), animated: false)
+        }
+    }
+}
+
+/// 내용 안에 숨어 있다가 자신을 품은 UIScrollView를 찾아 알려 준다
+private struct ScrollViewFinder: UIViewRepresentable {
+    let found: (UIScrollView) -> Void
+
+    func makeUIView(context: Context) -> FinderView {
+        let view = FinderView()
+        view.found = found
+        view.isUserInteractionEnabled = false
+        return view
+    }
+
+    func updateUIView(_ view: FinderView, context: Context) {
+        view.found = found
+    }
+
+    final class FinderView: UIView {
+        var found: ((UIScrollView) -> Void)?
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            DispatchQueue.main.async { [weak self] in
+                var candidate = self?.superview
+                while let view = candidate {
+                    if let scroll = view as? UIScrollView {
+                        self?.found?(scroll)
+                        return
+                    }
+                    candidate = view.superview
+                }
+            }
         }
     }
 }
