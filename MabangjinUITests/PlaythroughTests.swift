@@ -27,6 +27,7 @@ final class PlaythroughTests: XCTestCase {
     }
 
     private func tap(_ id: String, timeout: TimeInterval = 10, file: StaticString = #filePath, line: UInt = #line) {
+        if app.reveal(id) { return }
         let target = app.buttons[id]
         XCTAssertTrue(target.waitForExistence(timeout: timeout), "버튼 없음: \(id)", file: file, line: line)
         target.tap()
@@ -72,8 +73,13 @@ final class PlaythroughTests: XCTestCase {
     // MARK: - 시나리오
 
     func testHomeAndRules() {
+        XCTAssertTrue(app.buttons["play-current"].waitForExistence(timeout: 5), "스테이지 지도가 첫 화면이 아님")
+        app.selectTab(1)
         XCTAssertTrue(app.staticTexts["마방진"].waitForExistence(timeout: 5))
         shot("01-home")
+        app.selectTab(3)
+        XCTAssertTrue(element("more-stats").waitForExistence(timeout: 5))
+        shot("01b-more")
         tap("menu-rules")
         XCTAssertTrue(app.staticTexts["타일 놓기"].waitForExistence(timeout: 5))
         shot("02-rules")
@@ -245,7 +251,7 @@ final class PlaythroughTests: XCTestCase {
         sleep(1)
         shot("18-level-map-progress")
         app.swipeDown()
-        shot("19-level-map-start")
+        shot("19-level-map-ahead")
     }
 
     /// 1:1 대전 대기 화면이 뜬다 (시뮬레이터에서는 실제 매칭을 하지 않는다)

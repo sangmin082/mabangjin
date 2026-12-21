@@ -44,6 +44,20 @@ enum Levels {
                     timeLimit: Int((Double(base) * factor).rounded()))
     }
 
+    /// 몇 번째 구간(지역)인가 (0부터)
+    static func segment(_ level: Int) -> Int {
+        let clamped = min(max(level, 1), count)
+        return segments.firstIndex { clamped <= $0.upTo } ?? segments.count - 1
+    }
+
+    /// 구간의 첫 단계와 마지막 단계
+    static func range(ofSegment index: Int) -> ClosedRange<Int> {
+        let first = index == 0 ? 1 : segments[index - 1].upTo + 1
+        return first...segments[index].upTo
+    }
+
+    static var segmentCount: Int { segments.count }
+
     /// 새 크기·난이도가 시작되는 스테이지인가 (지도에 구간 이름을 붙인다)
     static func startsSegment(_ level: Int) -> Bool {
         level == 1 || segments.contains { $0.upTo + 1 == level }

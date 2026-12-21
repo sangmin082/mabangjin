@@ -1,9 +1,9 @@
 import SwiftUI
 
-/// 스테이지 지도: 1단계가 맨 아래, 위로 올라가며 깨는 굽은 길.
-/// 지나온 길은 금빛, 앞으로 갈 길은 점선. 깬 단계는 별, 지금 단계는 빛나는 금빛 원.
+/// 스테이지 지도: 1단계가 맨 아래, 위로 올라가며 지역을 하나씩 개척하는 모험 지도.
+/// 지역마다 땅 색과 풍경이 다르고, 아직 닿지 않은 지역은 안개에 가려 이름이 보이지 않는다.
+/// 지역의 마지막 단계는 관문(왕관), 지금 단계에는 깃발이 꽂혀 있다.
 struct LevelMapView: View {
-    @Environment(\.dismiss) private var dismiss
     @ObservedObject private var hearts = Hearts.shared
     @ObservedObject private var ads = Ads.shared
     @ObservedObject private var store = Store.shared
@@ -14,118 +14,106 @@ struct LevelMapView: View {
     /// 지도가 보여 주는 단계 (처음에는 지금 도전할 단계를 가운데로)
     @State private var focused: Int?
 
-    /// 한 단계가 차지하는 높이와 구간 이름판의 높이
+    /// 한 단계가 차지하는 높이와 지역 경계(표지판)의 높이
     private static let rowHeight: CGFloat = 104
-    private static let bannerHeight: CGFloat = 64
+    private static let borderHeight: CGFloat = 132
     /// 길이 좌우로 흔들리는 폭
-    private static let swing: CGFloat = 92
+    private static let swing: CGFloat = 88
 
     var body: some View {
-        ZStack(alignment: .bottom) {
-            background
-            VStack(spacing: 0) {
-                header
+        NavigationStack {
+            ZStack(alignment: .bottom) {
+                Theme.night.ignoresSafeArea()
                 ScrollView(showsIndicators: false) {
                     map
                         .scrollTargetLayout()
-                        .padding(.top, 40)
-                        .padding(.bottom, 170)
+                        .padding(.bottom, 150)
                 }
                 .scrollPosition(id: $focused, anchor: .center)
                 .defaultScrollAnchor(.bottom)
+                .safeAreaInset(edge: .top, spacing: 0) { header }
+                playButton
             }
-            playButton
-        }
-        .toolbar(.hidden, for: .navigationBar)
-        .navigationDestination(item: $playing) { level in
-            GameScreen(mode: .level(level))
-        }
-        .onAppear {
-            hearts.refresh()
-            tick += 1
-            // 지도가 그려진 뒤에 지금 단계로 옮긴다
-            DispatchQueue.main.async {
-                focused = Levels.unlocked
+            .toolbar(.hidden, for: .navigationBar)
+            .navigationDestination(item: $playing) { level in
+                GameScreen(mode: .level(level))
             }
-        }
-        .alert("하트가 없습니다", isPresented: $noHearts) {
-            if ads.enabled {
-                Button("광고 보고 하트 1개 받기") { watchAdForHeart() }
-                Button("광고 제거 (하트 무제한)") { Task { await store.buy() } }
+            .onAppear {
+                hearts.refresh()
+                tick += 1
+                // 지도가 그려진 뒤에 지금 단계로 옮긴다
+                DispatchQueue.main.async { focused = Levels.unlocked }
             }
-            Button("닫기", role: .cancel) {}
-        } message: {
-            Text("하트는 30분마다 하나씩 다시 찹니다")
+            .alert("하트가 없습니다", isPresented: $noHearts) {
+                if ads.enabled {
+                    Button("광고 보고 하트 1개 받기") { watchAdForHeart() }
+                    Button("광고 제거 (하트 무제한)") { Task { await store.buy() } }
+                }
+                Button("닫기", role: .cancel) {}
+            } message: {
+                Text("하트는 30분마다 하나씩 다시 찹니다")
+            }
         }
     }
 
-    /// 밤하늘 바탕에 아래쪽이 은은하게 밝다
-    private var background: some View {
-        ZStack {
-            Theme.night
-            RadialGradient(colors: [Theme.gold.opacity(0.10), .clear],
-                           center: .bottom, startRadius: 20, endRadius: 520)
-        }
-        .ignoresSafeArea()
-    }
-
-    // MARK: - 머리글: 뒤로, 진행, 하트
+    // MARK: - 머리글: 지금 지역, 진행, 하트
 
     private var header: some View {
-        VStack(spacing: 8) {
-            HStack(spacing: 0) {
-                Button {
-                    dismiss()
-                } label: {
-                    Image(systemName: "chevron.left")
-                        .font(.system(.body, weight: .semibold))
-                        .frame(width: 44, height: 44)
-                }
-                .foregroundStyle(Theme.gold)
-                .accessibilityLabel(Text("나가기"))
-                .accessibilityIdentifier("back")
-
-                VStack(alignment: .leading, spacing: 1) {
-                    Text("스테이지")
-                        .font(.system(.headline, design: .serif))
+        _ = tick
+        let level = Levels.unlocked
+        let region = Region.of(level: level)
+        let segment = Levels.segment(level)
+        return VStack(spacing: 10) {
+            HStack(alignment: .center, spacing: 12) {
+                Image(systemName: region.symbol)
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundStyle(Theme.night)
+                    .frame(width: 40, height: 40)
+                    .background(Circle().fill(region.tint))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(region.name)
+                        .font(.system(size: 22, weight: .black, design: .serif))
                         .foregroundStyle(Theme.text)
-                    progressText
+                    Text("지역 \(segment + 1)/\(Levels.segmentCount), 별 \(Levels.totalStars)개")
                         .font(.caption)
                         .foregroundStyle(Theme.textSoft)
                 }
-
                 Spacer()
-
                 heartBadge
             }
             progressBar
-                .padding(.horizontal, 16)
         }
-        .padding(.horizontal, 4)
-        .padding(.trailing, 8)
-        .padding(.bottom, 8)
-        .background(Theme.night.opacity(0.92).ignoresSafeArea(edges: .top))
-    }
-
-    private var progressText: Text {
-        _ = tick
-        return Text("\(Levels.cleared)/\(Levels.count)단계, 별 \(Levels.totalStars)개")
+        .padding(.horizontal, 18)
+        .padding(.top, 6)
+        .padding(.bottom, 12)
+        .background(
+            LinearGradient(colors: [Theme.night, Theme.night.opacity(0.92), Theme.night.opacity(0)],
+                           startPoint: .top, endPoint: .bottom)
+                .ignoresSafeArea(edges: .top)
+        )
     }
 
     private var progressBar: some View {
         _ = tick
         let ratio = CGFloat(Levels.cleared) / CGFloat(Levels.count)
-        return GeometryReader { geo in
-            ZStack(alignment: .leading) {
-                Capsule().fill(Theme.slot)
-                Capsule()
-                    .fill(LinearGradient(colors: [Theme.gold.opacity(0.7), Theme.gold],
-                                         startPoint: .leading, endPoint: .trailing))
-                    .frame(width: max(6, geo.size.width * ratio))
+        return HStack(spacing: 8) {
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Theme.slot)
+                    Capsule()
+                        .fill(LinearGradient(colors: [Theme.gold.opacity(0.7), Theme.gold],
+                                             startPoint: .leading, endPoint: .trailing))
+                        .frame(width: max(6, geo.size.width * ratio))
+                }
             }
+            .frame(height: 5)
+            Text(verbatim: "\(Levels.cleared)/\(Levels.count)")
+                .font(.caption2.monospacedDigit().weight(.semibold))
+                .foregroundStyle(Theme.textSoft)
         }
-        .frame(height: 4)
-        .accessibilityHidden(true)
+        .accessibilityElement(children: .ignore)
+        .accessibilityIdentifier("map-progress")
+        .accessibilityLabel(Text(verbatim: "\(Levels.cleared)"))
     }
 
     private var heartBadge: some View {
@@ -182,11 +170,14 @@ struct LevelMapView: View {
     private var map: some View {
         _ = tick
         let unlocked = Levels.unlocked
+        let reached = Levels.segment(unlocked)
         return LazyVStack(spacing: 0) {
+            summit(revealed: reached == Levels.segmentCount - 1)
             ForEach((1...Levels.count).reversed(), id: \.self) { level in
-                row(level, unlocked: unlocked)
+                row(level, unlocked: unlocked, reached: reached)
                     .id(level)
             }
+            trailhead
         }
         .frame(maxWidth: .infinity)
     }
@@ -196,20 +187,42 @@ struct LevelMapView: View {
         CGFloat(sin(Double(level) * 0.75)) * swing
     }
 
-    /// 한 단계: 위에 노드, 새 구간이 시작되면 아래에 구간 이름판. 노드에서 아래 단계 노드까지 길을 긋는다.
-    private func row(_ level: Int, unlocked: Int) -> some View {
-        let banner = Levels.startsSegment(level)
-        let height = Self.rowHeight + (banner ? Self.bannerHeight : 0)
+    /// 한 단계: 위에 노드, 지역이 시작되는 단계면 아래에 경계 표지판.
+    /// 땅(지역 색), 풍경, 안개를 깔고, 노드에서 아래 단계 노드까지 길을 긋는다.
+    private func row(_ level: Int, unlocked: Int, reached: Int) -> some View {
+        let border = Levels.startsSegment(level)
+        let height = Self.rowHeight + (border ? Self.borderHeight : 0)
+        let segment = Levels.segment(level)
+        let region = Region.of(segment: segment)
+        let hidden = segment > reached
         return VStack(spacing: 0) {
             node(level, unlocked: unlocked)
                 .offset(x: Self.offset(level))
                 .frame(height: Self.rowHeight)
-            if banner {
-                segmentBanner(level)
-                    .frame(height: Self.bannerHeight)
+            if border {
+                RegionSign(segment: segment, hidden: hidden)
+                    .frame(height: Self.borderHeight)
             }
         }
         .frame(maxWidth: .infinity)
+        .background {
+            ZStack(alignment: .top) {
+                // 땅: 지역 색을 옅게. 경계에서는 아래 지역 색으로 이어진다
+                VStack(spacing: 0) {
+                    Rectangle().fill(region.tint.opacity(hidden ? 0.05 : 0.13))
+                        .frame(height: Self.rowHeight)
+                    if border {
+                        LinearGradient(colors: [region.tint.opacity(hidden ? 0.05 : 0.13),
+                                                Region.of(segment: segment - 1).tint.opacity(segment - 1 > reached ? 0.05 : 0.13)],
+                                       startPoint: .top, endPoint: .bottom)
+                            .frame(height: Self.borderHeight)
+                    }
+                }
+                Scenery(level: level, region: region, hidden: hidden,
+                        avoid: Self.offset(level), height: Self.rowHeight)
+                    .frame(height: Self.rowHeight)
+            }
+        }
         .background(alignment: .top) {
             if level > 1 {
                 trail(from: level, rowHeight: height, walked: level <= unlocked)
@@ -232,40 +245,49 @@ struct LevelMapView: View {
                           control1: CGPoint(x: start.x, y: start.y + bend),
                           control2: CGPoint(x: end.x, y: end.y - bend))
             if walked {
-                context.stroke(path, with: .color(Theme.gold.opacity(0.25)), style: StrokeStyle(lineWidth: 12, lineCap: .round))
+                context.stroke(path, with: .color(Theme.gold.opacity(0.22)), style: StrokeStyle(lineWidth: 14, lineCap: .round))
                 context.stroke(path, with: .color(Theme.gold), style: StrokeStyle(lineWidth: 4, lineCap: .round))
             } else {
-                context.stroke(path, with: .color(Theme.hairline),
-                               style: StrokeStyle(lineWidth: 3, lineCap: .round, dash: [1, 9]))
+                // 아직 안 간 길: 발자국 같은 점선
+                context.stroke(path, with: .color(Theme.parchment.opacity(0.28)),
+                               style: StrokeStyle(lineWidth: 4, lineCap: .round, dash: [0.5, 11]))
             }
         }
     }
 
-    /// 새 크기·난이도가 시작되는 곳의 이름판
-    private func segmentBanner(_ level: Int) -> some View {
-        let spec = Levels.spec(level)
-        let last = (level...Levels.count).first { $0 == Levels.count || Levels.startsSegment($0 + 1) } ?? level
-        return HStack(spacing: 10) {
-            MiniGrid(n: spec.n)
-            VStack(alignment: .leading, spacing: 1) {
-                (Text(verbatim: "\(spec.n)×\(spec.n) ") + Text(spec.difficulty.label))
-                    .font(.system(.subheadline, design: .serif).weight(.bold))
-                    .foregroundStyle(Theme.text)
-                Text(verbatim: "\(level)–\(last)")
-                    .font(.caption2.monospacedDigit())
-                    .foregroundStyle(Theme.textSoft)
-            }
+    /// 지도 맨 위: 마방진의 탑 꼭대기
+    private func summit(revealed: Bool) -> some View {
+        VStack(spacing: 6) {
+            Image(systemName: revealed ? "crown.fill" : "questionmark")
+                .font(.system(size: 30, weight: .bold))
+                .foregroundStyle(revealed ? Theme.gold : Theme.textSoft.opacity(0.5))
+            Text(revealed ? "정상" : "끝에 무엇이 있을까요")
+                .font(.system(.footnote, design: .serif).weight(.semibold))
+                .foregroundStyle(Theme.textSoft)
         }
-        .padding(.leading, 10)
-        .padding(.trailing, 16)
-        .padding(.vertical, 8)
-        .background(Capsule().fill(Theme.slate))
-        .overlay(Capsule().strokeBorder(Theme.gold.opacity(0.35), lineWidth: 1))
+        .frame(maxWidth: .infinity)
+        .padding(.top, 150)
+        .padding(.bottom, 30)
+    }
+
+    /// 지도 맨 아래: 출발점
+    private var trailhead: some View {
+        VStack(spacing: 4) {
+            Image(systemName: "house.fill")
+                .font(.system(size: 18))
+                .foregroundStyle(Theme.parchment.opacity(0.7))
+            Text("출발")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(Theme.textSoft)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, 10)
     }
 
     private func node(_ level: Int, unlocked: Int) -> some View {
         let locked = level > unlocked
         let current = level == unlocked
+        let gate = Levels.range(ofSegment: Levels.segment(level)).upperBound == level
         return Button {
             guard !locked else { return }
             if hearts.canPlay {
@@ -275,17 +297,11 @@ struct LevelMapView: View {
             }
         } label: {
             if current {
-                CurrentNode(level: level)
+                CurrentNode(level: level, gate: gate)
             } else if locked {
-                Text(verbatim: "\(level)")
-                    .font(.system(size: 17, weight: .bold, design: .rounded))
-                    .monospacedDigit()
-                    .foregroundStyle(Theme.textSoft.opacity(0.6))
-                    .frame(width: 50, height: 50)
-                    .background(Circle().fill(Theme.slate))
-                    .overlay(Circle().strokeBorder(Theme.hairline, lineWidth: 1.5))
+                LockedNode(level: level, gate: gate)
             } else {
-                ClearedNode(level: level, stars: Levels.stars(level))
+                ClearedNode(level: level, stars: Levels.stars(level), gate: gate)
             }
         }
         .buttonStyle(.plain)
@@ -318,7 +334,7 @@ struct LevelMapView: View {
         .buttonStyle(GoldButtonStyle(filled: true))
         .shadow(color: .black.opacity(0.45), radius: 16, y: 6)
         .padding(.horizontal, 40)
-        .padding(.bottom, 16)
+        .padding(.bottom, 14)
         .accessibilityIdentifier("play-current")
     }
 
@@ -329,91 +345,205 @@ struct LevelMapView: View {
     }
 }
 
-/// 깬 단계: 양피지 원 위에 별 세 개가 활처럼
+// MARK: - 지역 경계 표지판
+
+/// 지역이 시작되는 곳의 표지판. 아직 닿지 않은 지역은 안개 속 '미지의 땅'
+private struct RegionSign: View {
+    let segment: Int
+    let hidden: Bool
+
+    var body: some View {
+        let region = Region.of(segment: segment)
+        let range = Levels.range(ofSegment: segment)
+        let spec = Levels.spec(range.lowerBound)
+        VStack(spacing: 6) {
+            ZStack {
+                Circle()
+                    .fill(hidden ? Theme.slot : region.tint)
+                    .frame(width: 46, height: 46)
+                    .shadow(color: (hidden ? Color.clear : region.tint).opacity(0.6), radius: 10)
+                Image(systemName: hidden ? "lock.fill" : region.symbol)
+                    .font(.system(size: hidden ? 16 : 20, weight: .bold))
+                    .foregroundStyle(hidden ? Theme.textSoft : Theme.night)
+            }
+            Group {
+                if hidden {
+                    Text("미지의 땅")
+                } else {
+                    Text(region.name)
+                }
+            }
+            .font(.system(size: 19, weight: .black, design: .serif))
+            .foregroundStyle(hidden ? Theme.textSoft : Theme.text)
+            (Text(verbatim: "\(spec.n)×\(spec.n) ") + Text(spec.difficulty.label)
+                + Text(verbatim: "  \(range.lowerBound)–\(range.upperBound)"))
+                .font(.caption.monospacedDigit())
+                .foregroundStyle(Theme.textSoft)
+        }
+        .padding(.horizontal, 22)
+        .padding(.vertical, 10)
+        .background(
+            RoundedRectangle(cornerRadius: 18)
+                .fill(Theme.night.opacity(0.85))
+                .overlay(RoundedRectangle(cornerRadius: 18)
+                    .strokeBorder((hidden ? Theme.hairline : region.tint.opacity(0.5)), lineWidth: 1))
+        )
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("region-\(segment)")
+    }
+}
+
+// MARK: - 풍경
+
+/// 길을 피해 양옆에 흩어 놓은 지역 풍경. 단계 번호로 자리가 정해져 늘 같은 모습이다.
+private struct Scenery: View {
+    let level: Int
+    let region: Region
+    let hidden: Bool
+    /// 길이 지나가는 가로 위치 (피한다)
+    let avoid: CGFloat
+    let height: CGFloat
+
+    var body: some View {
+        GeometryReader { geo in
+            let mid = geo.size.width / 2
+            ForEach(0..<2, id: \.self) { i in
+                let seed = Self.hash(level * 7 + i * 13)
+                // 길 반대쪽에 하나, 같은 쪽 먼 가장자리에 하나
+                let side: CGFloat = (avoid >= 0 ? -1 : 1) * (i == 0 ? 1 : -1)
+                let distance: CGFloat = i == 0 ? 105 + CGFloat(seed % 50) : 150 + CGFloat(seed % 20)
+                let x = min(max(mid + side * distance, 22), geo.size.width - 22)
+                let y = height * (0.25 + CGFloat(seed % 50) / 100)
+                let size = CGFloat(18 + seed % 20)
+                Group {
+                    if hidden {
+                        Image(systemName: "cloud.fill")
+                            .font(.system(size: size * 1.6))
+                            .foregroundStyle(Color.white.opacity(0.045))
+                    } else {
+                        Image(systemName: region.scenery[(seed / 7) % region.scenery.count])
+                            .font(.system(size: size))
+                            .foregroundStyle(region.tint.opacity(0.42))
+                            .rotationEffect(.degrees(Double(seed % 21) - 10))
+                    }
+                }
+                .position(x: x, y: y)
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+
+    private static func hash(_ value: Int) -> Int {
+        var x = UInt32(truncatingIfNeeded: value &* 2_654_435_761)
+        x ^= x >> 13
+        x = x &* 0x5bd1e995
+        x ^= x >> 15
+        return Int(x % 10_000)
+    }
+}
+
+// MARK: - 노드
+
+/// 깬 단계: 양피지 원 위에 별 세 개가 활처럼. 관문은 금빛 테와 왕관
 private struct ClearedNode: View {
     let level: Int
     let stars: Int
+    let gate: Bool
 
     var body: some View {
+        let size: CGFloat = gate ? 64 : 56
         ZStack {
             Circle()
                 .fill(Theme.parchment)
-                .frame(width: 56, height: 56)
-                .shadow(color: .black.opacity(0.35), radius: 4, y: 3)
+                .frame(width: size, height: size)
+                .shadow(color: .black.opacity(0.4), radius: 4, y: 3)
             Circle()
-                .strokeBorder(Theme.gold, lineWidth: stars == 3 ? 3 : 0)
-                .frame(width: 56, height: 56)
+                .strokeBorder(Theme.gold, lineWidth: gate || stars == 3 ? 3 : 0)
+                .frame(width: size, height: size)
             Text(verbatim: "\(level)")
                 .font(.system(size: 20, weight: .bold, design: .rounded))
                 .monospacedDigit()
                 .foregroundStyle(Theme.ink)
                 .minimumScaleFactor(0.6)
-            // 별: 원 위쪽에 -30°, 0°, 30°로
             ForEach(0..<3, id: \.self) { i in
                 Image(systemName: "star.fill")
                     .font(.system(size: i == 1 ? 13 : 11, weight: .bold))
                     .foregroundStyle(i < stars ? Theme.gold : Color.white.opacity(0.16))
                     .shadow(color: .black.opacity(0.5), radius: 1)
-                    .offset(y: -36)
+                    .offset(y: -(size / 2 + 8))
                     .rotationEffect(.degrees(Double(i - 1) * 32))
             }
         }
-        .frame(width: 72, height: 80)
+        .frame(width: 80, height: 88)
     }
 }
 
-/// 지금 도전할 단계: 크고 빛나는 금빛 원, 둘레가 천천히 숨 쉰다
+/// 아직 못 간 단계: 어두운 돌. 관문은 왕관 자리
+private struct LockedNode: View {
+    let level: Int
+    let gate: Bool
+
+    var body: some View {
+        let size: CGFloat = gate ? 60 : 48
+        ZStack {
+            Circle()
+                .fill(Theme.slate)
+                .frame(width: size, height: size)
+            Circle()
+                .strokeBorder(gate ? Theme.gold.opacity(0.35) : Theme.hairline, lineWidth: gate ? 2 : 1.5)
+                .frame(width: size, height: size)
+            if gate {
+                Image(systemName: "crown.fill")
+                    .font(.system(size: 18, weight: .bold))
+                    .foregroundStyle(Theme.gold.opacity(0.45))
+            } else {
+                Text(verbatim: "\(level)")
+                    .font(.system(size: 16, weight: .bold, design: .rounded))
+                    .monospacedDigit()
+                    .foregroundStyle(Theme.textSoft.opacity(0.55))
+            }
+        }
+        .frame(width: 80, height: 88)
+    }
+}
+
+/// 지금 도전할 단계: 빛나는 금빛 원과 꽂힌 깃발
 private struct CurrentNode: View {
     let level: Int
+    let gate: Bool
     @State private var pulse = false
 
     var body: some View {
         ZStack {
             Circle()
-                .fill(Theme.gold.opacity(0.18))
-                .frame(width: 96, height: 96)
-                .scaleEffect(pulse ? 1.08 : 0.86)
-                .opacity(pulse ? 0.4 : 1)
+                .fill(Theme.gold.opacity(0.2))
+                .frame(width: 98, height: 98)
+                .scaleEffect(pulse ? 1.08 : 0.84)
+                .opacity(pulse ? 0.35 : 1)
             Circle()
                 .fill(LinearGradient(colors: [Theme.gold, Theme.gold.opacity(0.78)],
                                      startPoint: .top, endPoint: .bottom))
-                .frame(width: 72, height: 72)
+                .frame(width: 70, height: 70)
                 .shadow(color: Theme.gold.opacity(0.55), radius: 14)
             Circle()
                 .strokeBorder(Theme.parchment.opacity(0.9), lineWidth: 2.5)
-                .frame(width: 64, height: 64)
+                .frame(width: 62, height: 62)
             Text(verbatim: "\(level)")
-                .font(.system(size: 26, weight: .black, design: .rounded))
+                .font(.system(size: 25, weight: .black, design: .rounded))
                 .monospacedDigit()
                 .foregroundStyle(Theme.ink)
                 .minimumScaleFactor(0.6)
+            // 깃발: 위아래로 살짝 들썩인다
+            Image(systemName: gate ? "crown.fill" : "flag.fill")
+                .font(.system(size: 20, weight: .bold))
+                .foregroundStyle(gate ? Theme.gold : Theme.vermilion)
+                .shadow(color: .black.opacity(0.5), radius: 2)
+                .offset(x: 22, y: pulse ? -46 : -42)
         }
-        .frame(width: 96, height: 96)
+        .frame(width: 98, height: 98)
         .onAppear {
-            withAnimation(.easeInOut(duration: 1.4).repeatForever(autoreverses: true)) { pulse = true }
+            withAnimation(.easeInOut(duration: 1.3).repeatForever(autoreverses: true)) { pulse = true }
         }
-    }
-}
-
-/// 구간 이름판의 작은 판 그림
-private struct MiniGrid: View {
-    let n: Int
-
-    var body: some View {
-        let cell: CGFloat = 26 / CGFloat(n)
-        VStack(spacing: 1) {
-            ForEach(0..<n, id: \.self) { r in
-                HStack(spacing: 1) {
-                    ForEach(0..<n, id: \.self) { c in
-                        RoundedRectangle(cornerRadius: 1)
-                            .fill((r + c).isMultiple(of: 2) ? Theme.gold : Theme.parchment.opacity(0.7))
-                            .frame(width: cell, height: cell)
-                    }
-                }
-            }
-        }
-        .padding(4)
-        .background(RoundedRectangle(cornerRadius: 5).fill(Theme.night))
-        .accessibilityHidden(true)
     }
 }

@@ -17,6 +17,7 @@ final class ReviewVideo: XCTestCase {
     }
 
     private func tap(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
+        if app.reveal(id) { return }
         let target = app.buttons[id]
         XCTAssertTrue(target.waitForExistence(timeout: 30), "버튼 없음: \(id)", file: file, line: line)
         target.tap()
@@ -41,9 +42,11 @@ final class ReviewVideo: XCTestCase {
 
     func testWalkthrough() {
         app.launch()
+        app.reveal("menu-stage")
         XCTAssertTrue(app.buttons["menu-stage"].waitForExistence(timeout: 10))
         pause(2.5)
         // 홈: 광고 제거 버튼과 구매 복원
+        app.reveal("remove-ads")
         XCTAssertTrue(app.buttons["remove-ads"].waitForExistence(timeout: 5))
         pause(2)
 

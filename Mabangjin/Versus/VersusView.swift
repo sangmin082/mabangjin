@@ -3,7 +3,6 @@ import SwiftUI
 
 /// 1:1 대전 대기 화면: Game Center 로그인, 상대 찾기, 전적
 struct VersusView: View {
-    @Environment(\.dismiss) private var dismiss
     @ObservedObject private var session = VersusSession.shared
     @State private var tick = 0
 
@@ -11,21 +10,6 @@ struct VersusView: View {
         ZStack {
             Theme.night.ignoresSafeArea()
             VStack(alignment: .leading, spacing: 0) {
-                HStack {
-                    Button {
-                        dismiss()
-                    } label: {
-                        Image(systemName: "chevron.left")
-                            .font(.system(.body, weight: .semibold))
-                            .frame(width: 44, height: 44)
-                    }
-                    .accessibilityLabel(Text("나가기"))
-                    .accessibilityIdentifier("back")
-                    Spacer()
-                }
-                .foregroundStyle(Theme.gold)
-                .padding(.horizontal, 4)
-
                 VStack(alignment: .leading, spacing: 10) {
                     Text("1:1 대전")
                         .font(.system(size: 36, weight: .black, design: .serif))
@@ -36,7 +20,7 @@ struct VersusView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.horizontal, 26)
-                .padding(.top, 12)
+                .padding(.top, 28)
 
                 record
                     .padding(.horizontal, 26)

@@ -21,12 +21,14 @@ final class AdGateTests: XCTestCase {
     }
 
     private func tap(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
+        if app.reveal(id) { return }
         let target = app.buttons[id]
         XCTAssertTrue(target.waitForExistence(timeout: 10), "버튼 없음: \(id)", file: file, line: line)
         target.tap()
     }
 
     func testHintsRunOutThenAd() {
+        app.reveal("remove-ads")
         XCTAssertTrue(app.buttons["remove-ads"].waitForExistence(timeout: 5), "광고 제거 버튼 없음")
         XCTAssertTrue(app.buttons["restore"].exists, "구매 복원 버튼 없음")
         app.swipeUp()

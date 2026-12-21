@@ -26,6 +26,7 @@ final class StoreScreenshots: XCTestCase {
     }
 
     private func tap(_ id: String, times: Int = 1) {
+        if app.reveal(id) { return }
         let target = app.buttons[id]
         XCTAssertTrue(target.waitForExistence(timeout: 30), "버튼 없음: \(id)")
         for _ in 0..<times { target.tap() }
@@ -43,6 +44,7 @@ final class StoreScreenshots: XCTestCase {
     }
 
     func test1_Home() {
+        app.reveal("menu-stage")
         XCTAssertTrue(app.buttons["menu-stage"].waitForExistence(timeout: 5))
         tap("size-5")
         tap("difficulty-1")

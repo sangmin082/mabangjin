@@ -57,6 +57,7 @@ struct GameScreen: View {
         }
         .animation(.spring(response: 0.45, dampingFraction: 0.85), value: model.outcome)
         .toolbar(.hidden, for: .navigationBar)
+        .toolbar(.hidden, for: .tabBar)
         .sheet(isPresented: $showRules) { RulesView() }
         .onReceive(timer) { _ in
             if scenePhase == .active { model.tick() }

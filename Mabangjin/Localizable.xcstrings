@@ -1,22 +1,6 @@
 {
   "sourceLanguage": "ko",
   "strings": {
-    "%lld/%lld단계, 별 %lld개": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld/%lld stages, %lld stars"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld/%lld단계, 별 %lld개"
-          }
-        }
-      }
-    },
     "%lld개 풀이": {
       "localizations": {
         "en": {
@@ -77,22 +61,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld단계 도전"
-          }
-        }
-      }
-    },
-    "%lld단계 도전 중": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On stage %lld"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld단계 도전 중"
           }
         }
       }
@@ -221,22 +189,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "1이 다른 칸에 있을 때 (5×5, 7×7)"
-          }
-        }
-      }
-    },
-    "300단계, 3×3부터 차례로": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "300 stages, starting at 3×3"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "300단계, 3×3부터 차례로"
           }
         }
       }
@@ -385,22 +337,6 @@
         }
       }
     },
-    "같은 퍼즐로 먼저 완성하기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Race to solve the same puzzle"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "같은 퍼즐로 먼저 완성하기"
-          }
-        }
-      }
-    },
     "개인정보 설정": {
       "localizations": {
         "en": {
@@ -445,6 +381,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "결제를 마치지 못했습니다"
+          }
+        }
+      }
+    },
+    "고대 유적": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancient Ruins"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "고대 유적"
           }
         }
       }
@@ -529,6 +481,22 @@
         }
       }
     },
+    "구름 섬": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloud Isle"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "구름 섬"
+          }
+        }
+      }
+    },
     "구매 복원": {
       "localizations": {
         "en": {
@@ -573,6 +541,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "규칙과 작성법"
+          }
+        }
+      }
+    },
+    "기록": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Records"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기록"
+          }
+        }
+      }
+    },
+    "끝에 무엇이 있을까요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What waits at the top?"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "끝에 무엇이 있을까요"
           }
         }
       }
@@ -737,6 +737,22 @@
         }
       }
     },
+    "단계": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stages"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "단계"
+          }
+        }
+      }
+    },
     "닫기": {
       "localizations": {
         "en": {
@@ -781,6 +797,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "답이 하나뿐인 퍼즐입니다. 쉬움은 한 칸 남은 줄을 빼기만 해도 풀리고, 어려워질수록 남은 수를 따져 봐야 합니다."
+          }
+        }
+      }
+    },
+    "대전": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Match"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "대전"
+          }
+        }
+      }
+    },
+    "더보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "더보기"
           }
         }
       }
@@ -833,6 +881,22 @@
         }
       }
     },
+    "마방진의 탑": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tower of Squares"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마방진의 탑"
+          }
+        }
+      }
+    },
     "모두 치우기": {
       "localizations": {
         "en": {
@@ -865,6 +929,54 @@
         }
       }
     },
+    "미지의 땅": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uncharted Land"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "미지의 땅"
+          }
+        }
+      }
+    },
+    "별": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stars"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "별"
+          }
+        }
+      }
+    },
+    "별빛 하늘": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starlit Sky"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "별빛 하늘"
+          }
+        }
+      }
+    },
     "보통": {
       "localizations": {
         "en": {
@@ -893,6 +1005,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "복원할 구매가 없습니다"
+          }
+        }
+      }
+    },
+    "붉은 협곡": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Red Canyon"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "붉은 협곡"
+          }
+        }
+      }
+    },
+    "사막": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desert"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사막"
           }
         }
       }
@@ -993,6 +1137,54 @@
         }
       }
     },
+    "설원": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snowfield"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설원"
+          }
+        }
+      }
+    },
+    "수정 동굴": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crystal Cave"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수정 동굴"
+          }
+        }
+      }
+    },
+    "숲": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forest"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "숲"
+          }
+        }
+      }
+    },
     "쉬움": {
       "localizations": {
         "en": {
@@ -1073,6 +1265,22 @@
         }
       }
     },
+    "시작": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시작"
+          }
+        }
+      }
+    },
     "시험 통과": {
       "localizations": {
         "en": {
@@ -1089,6 +1297,22 @@
         }
       }
     },
+    "안개 늪": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Misty Marsh"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "안개 늪"
+          }
+        }
+      }
+    },
     "어려움": {
       "localizations": {
         "en": {
@@ -1101,6 +1325,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "어려움"
+          }
+        }
+      }
+    },
+    "연속": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day streak"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연속"
           }
         }
       }
@@ -1201,6 +1441,22 @@
         }
       }
     },
+    "정상": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summit"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "정상"
+          }
+        }
+      }
+    },
     "지금 나가면 이번 대전은 패배로 기록됩니다": {
       "localizations": {
         "en": {
@@ -1233,6 +1489,38 @@
         }
       }
     },
+    "지역 %lld/%lld, 별 %lld개": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Region %lld/%lld, %lld stars"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지역 %lld/%lld, 별 %lld개"
+          }
+        }
+      }
+    },
+    "초원": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meadow"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "초원"
+          }
+        }
+      }
+    },
     "최종 시험": {
       "localizations": {
         "en": {
@@ -1245,6 +1533,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "최종 시험"
+          }
+        }
+      }
+    },
+    "출발": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "출발"
           }
         }
       }
@@ -1373,6 +1677,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "패배"
+          }
+        }
+      }
+    },
+    "퍼즐": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzles"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "퍼즐"
           }
         }
       }
@@ -1601,6 +1921,22 @@
         }
       }
     },
+    "호숫가": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lakeside"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "호숫가"
+          }
+        }
+      }
+    },
     "홀수 판 (3×3, 5×5, 7×7)": {
       "localizations": {
         "en": {
@@ -1629,6 +1965,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "홈으로"
+          }
+        }
+      }
+    },
+    "화산": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volcano"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화산"
           }
         }
       }

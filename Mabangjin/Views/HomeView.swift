@@ -1,83 +1,175 @@
 import SwiftUI
 
+/// 앱의 뿌리: 맨 아래 탭 네 개 (스테이지 지도, 퍼즐, 대전, 더보기)
 struct HomeView: View {
-    @AppStorage("size") private var size = 4
-    @AppStorage("difficulty") private var difficulty: Difficulty = .easy
-    @State private var showRules = false
-    /// 게임에서 돌아오면 기록을 다시 읽는다
-    @State private var statsTick = 0
+    @State private var tab = Tab.stages
     @ObservedObject private var ads = Ads.shared
     @ObservedObject private var store = Store.shared
+
+    enum Tab: Hashable { case stages, puzzles, versus, more }
+
+    var body: some View {
+        TabView(selection: $tab) {
+            LevelMapView()
+                .tabBarStyle()
+                .tabItem { Label("스테이지", systemImage: "map.fill") }
+                .tag(Tab.stages)
+            PuzzlesView()
+                .tabBarStyle()
+                .tabItem { Label("퍼즐", systemImage: "square.grid.3x3.fill") }
+                .tag(Tab.puzzles)
+            NavigationStack { VersusView() }
+                .tabBarStyle()
+                .tabItem { Label("대전", systemImage: "person.2.fill") }
+                .tag(Tab.versus)
+            MoreView()
+                .tabBarStyle()
+                .tabItem { Label("더보기", systemImage: "ellipsis.circle.fill") }
+                .tag(Tab.more)
+        }
+        .tint(Theme.gold)
+        .task {
+            store.start()
+            // 추적 허용 창은 앱이 완전히 뜬 뒤에야 나온다
+            try? await Task.sleep(nanoseconds: 1_000_000_000)
+            ads.start()
+        }
+        .alert("결제를 마치지 못했습니다", isPresented: $store.purchaseFailed) {
+            Button("확인", role: .cancel) {}
+        } message: {
+            Text("잠시 뒤에 다시 시도해 주세요")
+        }
+        .alert("복원할 구매가 없습니다", isPresented: $store.nothingToRestore) {
+            Button("확인", role: .cancel) {}
+        }
+    }
+}
+
+private extension View {
+    /// 탭 막대: 밤색 바탕에 금색 선택
+    func tabBarStyle() -> some View {
+        toolbarBackground(Theme.slate, for: .tabBar)
+            .toolbarBackground(.visible, for: .tabBar)
+            .toolbarColorScheme(.dark, for: .tabBar)
+    }
+}
+
+// MARK: - 카드 공통
+
+private struct Card<Content: View>: View {
+    var highlight = false
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        content
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: 20).fill(Theme.slate))
+            .overlay(RoundedRectangle(cornerRadius: 20)
+                .strokeBorder(highlight ? Theme.gold.opacity(0.55) : Theme.hairline, lineWidth: 1))
+    }
+}
+
+/// 카드 머리: 둥근 그림, 제목, 설명
+private struct CardTitle: View {
+    let symbol: String
+    let title: LocalizedStringKey
+    let detail: LocalizedStringKey
+    var chevron = true
+
+    var body: some View {
+        HStack(spacing: 14) {
+            Image(systemName: symbol)
+                .font(.system(size: 18, weight: .semibold))
+                .foregroundStyle(Theme.gold)
+                .frame(width: 42, height: 42)
+                .background(Circle().fill(Theme.gold.opacity(0.13)))
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title)
+                    .font(.system(size: 20, weight: .bold, design: .serif))
+                    .foregroundStyle(Theme.text)
+                Text(detail)
+                    .font(.footnote)
+                    .foregroundStyle(Theme.textSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+            if chevron {
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Theme.textSoft)
+            }
+        }
+        .contentShape(Rectangle())
+    }
+}
+
+/// 3×3 마방진 미니 그림
+private struct MiniSquare: View {
+    var cell: CGFloat = 16
+
+    var body: some View {
+        let sample = [4, 9, 2, 3, 5, 7, 8, 1, 6]
+        VStack(spacing: 2) {
+            ForEach(0..<3, id: \.self) { r in
+                HStack(spacing: 2) {
+                    ForEach(0..<3, id: \.self) { c in
+                        let value = sample[r * 3 + c]
+                        Text(verbatim: "\(value)")
+                            .font(.system(size: cell * 0.56, weight: .bold, design: .rounded))
+                            .foregroundStyle(Theme.ink)
+                            .frame(width: cell, height: cell)
+                            .background(RoundedRectangle(cornerRadius: 3).fill(value == 5 ? Theme.gold : Theme.parchment))
+                    }
+                }
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+// MARK: - 퍼즐 탭
+
+struct PuzzlesView: View {
+    @AppStorage("size") private var size = 4
+    @AppStorage("difficulty") private var difficulty: Difficulty = .easy
+    /// 게임에서 돌아오면 기록을 다시 읽는다
+    @State private var statsTick = 0
 
     var body: some View {
         NavigationStack {
             ZStack {
                 Theme.night.ignoresSafeArea()
-
                 ScrollView(showsIndicators: false) {
-                    VStack(alignment: .leading, spacing: 0) {
-                        wordmark
-                            .padding(.top, 36)
-                            .padding(.bottom, 30)
-
-                        menu
-                            .padding(.bottom, 18)
-
-                        shop
-                            .padding(.bottom, 24)
+                    VStack(alignment: .leading, spacing: 14) {
+                        header
+                            .padding(.top, 20)
+                            .padding(.bottom, 8)
+                        daily
+                        practice
+                        HStack(spacing: 12) {
+                            free
+                            trial
+                        }
+                        // 두 카드를 높은 쪽에 맞춘다
+                        .fixedSize(horizontal: false, vertical: true)
                     }
-                    .padding(.horizontal, 26)
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 24)
                 }
             }
             .toolbar(.hidden, for: .navigationBar)
-            .sheet(isPresented: $showRules) { RulesView() }
             .onAppear { statsTick += 1 }
-            .task {
-                store.start()
-                // 추적 허용 창은 앱이 완전히 뜬 뒤에야 나온다
-                try? await Task.sleep(nanoseconds: 1_000_000_000)
-                ads.start()
-            }
-            .alert("결제를 마치지 못했습니다", isPresented: $store.purchaseFailed) {
-                Button("확인", role: .cancel) {}
-            } message: {
-                Text("잠시 뒤에 다시 시도해 주세요")
-            }
-            .alert("복원할 구매가 없습니다", isPresented: $store.nothingToRestore) {
-                Button("확인", role: .cancel) {}
-            }
         }
-        .tint(Theme.gold)
     }
 
-    // MARK: - 워드마크
-
-    private var wordmark: some View {
-        HStack(alignment: .center, spacing: 18) {
-            // 미니 그림: 3×3 마방진
-            let sample = [4, 9, 2, 3, 5, 7, 8, 1, 6]
-            VStack(spacing: 3) {
-                ForEach(0..<3, id: \.self) { r in
-                    HStack(spacing: 3) {
-                        ForEach(0..<3, id: \.self) { c in
-                            let value = sample[r * 3 + c]
-                            Text(verbatim: "\(value)")
-                                .font(.system(size: 13, weight: .bold, design: .rounded))
-                                .foregroundStyle(Theme.ink)
-                                .frame(width: 24, height: 24)
-                                .background(RoundedRectangle(cornerRadius: 4).fill(value == 5 ? Theme.gold : Theme.parchment))
-                        }
-                    }
-                }
-            }
-            .accessibilityHidden(true)
-
-            VStack(alignment: .leading, spacing: 6) {
+    private var header: some View {
+        HStack(spacing: 14) {
+            MiniSquare(cell: 15)
+            VStack(alignment: .leading, spacing: 2) {
                 Text("마방진")
-                    .font(.system(size: 42, weight: .black, design: .serif))
+                    .font(.system(size: 30, weight: .black, design: .serif))
                     .foregroundStyle(Theme.text)
-                    .minimumScaleFactor(0.7)
-                    .lineLimit(1)
                 Text("가로, 세로, 대각선의 합을 모두 같게")
                     .font(.system(.footnote, design: .serif))
                     .italic()
@@ -86,117 +178,94 @@ struct HomeView: View {
         }
     }
 
-    // MARK: - 메뉴
-
-    private var menu: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            NavigationLink {
-                LevelMapView()
-            } label: {
-                rowLabel(title: "스테이지", detail: levelsDetail)
+    private var daily: some View {
+        NavigationLink {
+            GameScreen(mode: .daily(day: Stats.dayNumber()))
+        } label: {
+            Card(highlight: true) {
+                CardTitle(symbol: "calendar", title: "오늘의 퍼즐", detail: dailyDetail)
             }
-            .accessibilityIdentifier("menu-levels")
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("menu-daily")
+    }
 
-            NavigationLink {
-                GameScreen(mode: .daily(day: Stats.dayNumber()))
-            } label: {
-                rowLabel(title: "오늘의 퍼즐", detail: dailyDetail)
+    private var practice: some View {
+        Card {
+            VStack(alignment: .leading, spacing: 16) {
+                CardTitle(symbol: "square.grid.3x3", title: "퍼즐 풀기", detail: "답이 하나뿐인 퍼즐", chevron: false)
+                    .accessibilityElement(children: .combine)
+
+                chips(Array(Magic.sizes), selected: size, id: { "size-\($0)" },
+                      label: { Text(verbatim: "\($0)×\($0)") }) { size = $0 }
+                chips(Difficulty.allCases, selected: difficulty, id: { "difficulty-\($0.rawValue)" },
+                      label: { Text($0.label) }) { difficulty = $0 }
+
+                HStack(alignment: .center) {
+                    record
+                    Spacer()
+                    NavigationLink {
+                        GameScreen(mode: .stage(n: size, difficulty: difficulty,
+                                                index: Stats.solved(n: size, difficulty: difficulty) + 1))
+                    } label: {
+                        HStack(spacing: 6) {
+                            Image(systemName: "play.fill")
+                            Text("시작")
+                        }
+                        .font(.system(.body, weight: .bold))
+                        .foregroundStyle(Theme.ink)
+                        .padding(.horizontal, 22)
+                        .padding(.vertical, 12)
+                        .background(Capsule().fill(Theme.gold))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("menu-stage")
+                }
             }
-            .accessibilityIdentifier("menu-daily")
-
-            NavigationLink {
-                GameScreen(mode: .stage(n: size, difficulty: difficulty,
-                                        index: Stats.solved(n: size, difficulty: difficulty) + 1))
-            } label: {
-                rowLabel(title: "퍼즐 풀기", detail: "답이 하나뿐인 퍼즐")
-            }
-            .accessibilityIdentifier("menu-stage")
-
-            picker(Array(Magic.sizes), selected: size, id: { "size-\($0)" },
-                   label: { Text(verbatim: "\($0)×\($0)") }) { size = $0 }
-                .padding(.bottom, 2)
-            HStack(spacing: 0) {
-                picker(Difficulty.allCases, selected: difficulty, id: { "difficulty-\($0.rawValue)" },
-                       label: { Text($0.label) }) { difficulty = $0 }
-                Spacer()
-                record
-            }
-            .padding(.bottom, 18)
-
-            NavigationLink {
-                VersusView()
-            } label: {
-                rowLabel(title: "1:1 대전", detail: "같은 퍼즐로 먼저 완성하기")
-            }
-            .accessibilityIdentifier("menu-versus")
-
-            NavigationLink {
-                GameScreen(mode: .free(n: size))
-            } label: {
-                rowLabel(title: "자유 작성", detail: "1만 놓인 \(size)×\(size) 빈 판")
-            }
-            .accessibilityIdentifier("menu-free")
-
-            NavigationLink {
-                GameScreen(mode: .trial)
-            } label: {
-                rowLabel(title: "최종 시험", detail: trialDetail)
-            }
-            .accessibilityIdentifier("menu-trial")
-
-            Button {
-                showRules = true
-            } label: {
-                rowLabel(title: "규칙과 작성법", detail: "놓는 법, 합계 읽는 법")
-            }
-            .accessibilityIdentifier("menu-rules")
-
-            Rectangle().fill(Theme.hairline).frame(height: 1)
         }
     }
 
-    // MARK: - 광고 제거
+    private var free: some View {
+        NavigationLink {
+            GameScreen(mode: .free(n: size))
+        } label: {
+            smallCard(symbol: "pencil.and.outline", title: "자유 작성", detail: "1만 놓인 \(size)×\(size) 빈 판")
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("menu-free")
+    }
 
-    @ViewBuilder
-    private var shop: some View {
-        if ads.enabled {
+    private var trial: some View {
+        NavigationLink {
+            GameScreen(mode: .trial)
+        } label: {
+            smallCard(symbol: "hourglass", title: "최종 시험", detail: trialDetail)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("menu-trial")
+    }
+
+    private func smallCard(symbol: String, title: LocalizedStringKey, detail: LocalizedStringKey) -> some View {
+        Card {
             VStack(alignment: .leading, spacing: 10) {
-                Button {
-                    Task { await store.buy() }
-                } label: {
-                    HStack(spacing: 8) {
-                        Image(systemName: "sparkles")
-                        Text("광고 제거")
-                        if let product = store.product {
-                            Text(verbatim: product.displayPrice)
-                        }
-                        if store.busy {
-                            ProgressView().tint(Theme.gold)
-                        }
-                    }
-                }
-                .buttonStyle(GoldButtonStyle())
-                .disabled(store.busy)
-                .accessibilityIdentifier("remove-ads")
-
-                Text("한 번 구매하면 배너와 전면 광고가 사라지고 힌트를 광고 없이 씁니다")
+                Image(systemName: symbol)
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundStyle(Theme.gold)
+                    .frame(width: 42, height: 42)
+                    .background(Circle().fill(Theme.gold.opacity(0.13)))
+                Text(title)
+                    .font(.system(size: 18, weight: .bold, design: .serif))
+                    .foregroundStyle(Theme.text)
+                Text(detail)
                     .font(.caption)
                     .foregroundStyle(Theme.textSoft)
-
-                HStack(spacing: 18) {
-                    Button("구매 복원") {
-                        Task { await store.restore() }
-                    }
-                    .disabled(store.busy)
-                    .accessibilityIdentifier("restore")
-                    if ads.privacyOptionsRequired {
-                        Button("개인정보 설정") { ads.showPrivacyOptions() }
-                    }
-                }
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(Theme.gold)
+                    .lineLimit(3)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
             }
         }
+        .frame(maxHeight: .infinity)
+        .contentShape(Rectangle())
     }
 
     private var dailyDetail: LocalizedStringKey {
@@ -204,11 +273,6 @@ struct HomeView: View {
         let streak = Stats.streak
         if Stats.lastDaily == Stats.dayNumber() { return "오늘 완료, \(streak)일 연속" }
         return streak > 0 ? "6×6 보통, \(streak)일 연속" : "6×6 보통, 매일 새 퍼즐"
-    }
-
-    private var levelsDetail: LocalizedStringKey {
-        _ = statsTick
-        return Levels.cleared == 0 ? "300단계, 3×3부터 차례로" : "\(Levels.unlocked)단계 도전 중"
     }
 
     private var trialDetail: LocalizedStringKey {
@@ -233,10 +297,11 @@ struct HomeView: View {
         .accessibilityIdentifier("record")
     }
 
-    private func picker<Item: Hashable>(_ items: [Item], selected: Item, id: @escaping (Item) -> String,
-                                        label: @escaping (Item) -> Text,
-                                        choose: @escaping (Item) -> Void) -> some View {
-        HStack(spacing: 8) {
+    /// 고르기 칩: 고른 것은 금색으로 채운다
+    private func chips<Item: Hashable>(_ items: [Item], selected: Item, id: @escaping (Item) -> String,
+                                       label: @escaping (Item) -> Text,
+                                       choose: @escaping (Item) -> Void) -> some View {
+        HStack(spacing: 6) {
             ForEach(items, id: \.self) { item in
                 let isSelected = item == selected
                 Button {
@@ -244,15 +309,10 @@ struct HomeView: View {
                     Haptics.tap()
                 } label: {
                     label(item)
-                        .font(.system(.body, weight: isSelected ? .bold : .medium))
-                        .foregroundStyle(isSelected ? Theme.gold : Theme.textSoft)
-                        .overlay(alignment: .bottom) {
-                            if isSelected {
-                                Rectangle().fill(Theme.gold).frame(height: 2).offset(y: 4)
-                            }
-                        }
-                        // 손가락으로 누르기 쉽게 글자보다 넓은 영역
-                        .frame(minWidth: 52, minHeight: 44, alignment: .leading)
+                        .font(.system(.subheadline, design: .rounded).weight(isSelected ? .bold : .medium))
+                        .foregroundStyle(isSelected ? Theme.ink : Theme.textSoft)
+                        .frame(maxWidth: .infinity, minHeight: 40)
+                        .background(RoundedRectangle(cornerRadius: 11).fill(isSelected ? Theme.gold : Theme.slot))
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -261,25 +321,129 @@ struct HomeView: View {
             }
         }
     }
+}
 
-    private func rowLabel(title: LocalizedStringKey, detail: LocalizedStringKey) -> some View {
-        VStack(spacing: 0) {
-            Rectangle().fill(Theme.hairline).frame(height: 1)
-            HStack(alignment: .firstTextBaseline) {
-                Text(title)
-                    .font(.system(size: 23, weight: .bold, design: .serif))
-                    .foregroundStyle(Theme.text)
-                Spacer()
-                Text(detail)
-                    .font(.footnote)
-                    .foregroundStyle(Theme.textSoft)
-                    .multilineTextAlignment(.trailing)
-                Image(systemName: "chevron.right")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(Theme.textSoft)
+// MARK: - 더보기 탭
+
+struct MoreView: View {
+    @State private var showRules = false
+    @State private var tick = 0
+    @ObservedObject private var ads = Ads.shared
+    @ObservedObject private var store = Store.shared
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                Theme.night.ignoresSafeArea()
+                ScrollView(showsIndicators: false) {
+                    VStack(alignment: .leading, spacing: 14) {
+                        Text("더보기")
+                            .font(.system(size: 30, weight: .black, design: .serif))
+                            .foregroundStyle(Theme.text)
+                            .padding(.top, 20)
+                            .padding(.bottom, 8)
+                        stats
+                        Button {
+                            showRules = true
+                        } label: {
+                            Card {
+                                CardTitle(symbol: "book.closed.fill", title: "규칙과 작성법", detail: "놓는 법, 합계 읽는 법")
+                            }
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("menu-rules")
+                        shop
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 24)
+                }
             }
-            .padding(.vertical, 16)
-            .contentShape(Rectangle())
+            .toolbar(.hidden, for: .navigationBar)
+            .sheet(isPresented: $showRules) { RulesView() }
+            .onAppear { tick += 1 }
+        }
+    }
+
+    private var stats: some View {
+        _ = tick
+        return Card {
+            VStack(alignment: .leading, spacing: 14) {
+                Text("기록")
+                    .font(.system(size: 20, weight: .bold, design: .serif))
+                    .foregroundStyle(Theme.text)
+                Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 14) {
+                    GridRow {
+                        stat("map.fill", "\(Levels.cleared)/\(Levels.count)", "단계")
+                        stat("star.fill", "\(Levels.totalStars)", "별")
+                        stat("flame.fill", "\(Stats.streak)", "연속")
+                    }
+                    GridRow {
+                        stat("hourglass", "\(Stats.trialPasses)", "시험 통과")
+                        stat("trophy.fill", "\(VersusStats.wins)", "승")
+                        stat("xmark.circle", "\(VersusStats.losses)", "패")
+                    }
+                }
+            }
+        }
+        .accessibilityIdentifier("more-stats")
+    }
+
+    private func stat(_ symbol: String, _ value: String, _ label: LocalizedStringKey) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Image(systemName: symbol)
+                .font(.caption)
+                .foregroundStyle(Theme.gold)
+            Text(verbatim: value)
+                .font(.system(size: 20, weight: .bold, design: .rounded))
+                .monospacedDigit()
+                .foregroundStyle(Theme.text)
+                .minimumScaleFactor(0.6)
+                .lineLimit(1)
+            Text(label)
+                .font(.caption2)
+                .foregroundStyle(Theme.textSoft)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder
+    private var shop: some View {
+        if ads.enabled {
+            Card(highlight: true) {
+                VStack(alignment: .leading, spacing: 14) {
+                    CardTitle(symbol: "sparkles", title: "광고 제거",
+                              detail: "한 번 구매하면 배너와 전면 광고가 사라지고 힌트를 광고 없이 씁니다", chevron: false)
+                    Button {
+                        Task { await store.buy() }
+                    } label: {
+                        HStack(spacing: 8) {
+                            Text("광고 제거")
+                            if let product = store.product {
+                                Text(verbatim: product.displayPrice)
+                            }
+                            if store.busy {
+                                ProgressView().tint(Theme.ink)
+                            }
+                        }
+                    }
+                    .buttonStyle(GoldButtonStyle(filled: true))
+                    .disabled(store.busy)
+                    .accessibilityIdentifier("remove-ads")
+
+                    HStack(spacing: 18) {
+                        Button("구매 복원") {
+                            Task { await store.restore() }
+                        }
+                        .disabled(store.busy)
+                        .accessibilityIdentifier("restore")
+                        if ads.privacyOptionsRequired {
+                            Button("개인정보 설정") { ads.showPrivacyOptions() }
+                        }
+                    }
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Theme.gold)
+                }
+            }
         }
     }
 }
