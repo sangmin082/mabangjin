@@ -11,6 +11,8 @@ struct LevelMapView: View {
     @State private var noHearts = false
     /// 게임에서 돌아오면 진행을 다시 읽는다
     @State private var tick = 0
+    /// 지도가 가운데에 둔 단계
+    @State private var focused: Int?
     /// 지금 단계로 옮겨졌는가
     @State private var positioned = false
 
@@ -24,24 +26,28 @@ struct LevelMapView: View {
         NavigationStack {
             ZStack(alignment: .bottom) {
                 Theme.night.ignoresSafeArea()
-                ScrollViewReader { proxy in
-                    ScrollView(showsIndicators: false) {
-                        map
-                            .padding(.bottom, 150)
-                    }
-                    .defaultScrollAnchor(.bottom)
-                    // 처음에는 지금 단계로 옮긴 뒤에 보여 준다 (맨 위가 잠깐 보이지 않게)
-                    .opacity(positioned ? 1 : 0)
-                    .task(id: tick) {
-                        // 지도가 그려진 뒤에 옮겨야 한다. 탭이 막 뜬 때를 위해 한 번 더 맞춘다
-                        for delay in [80, 250] {
-                            try? await Task.sleep(for: .milliseconds(delay))
-                            proxy.scrollTo(Levels.unlocked, anchor: .center)
+                VStack(spacing: 0) {
+                    header
+                    ScrollViewReader { proxy in
+                        ScrollView(showsIndicators: false) {
+                            map
+                                .scrollTargetLayout()
+                                .padding(.bottom, 150)
                         }
-                        positioned = true
+                        .scrollPosition(id: $focused, anchor: .center)
+                        .defaultScrollAnchor(.bottom)
+                        // 처음에는 지금 단계로 옮긴 뒤에 보여 준다 (맨 위가 잠깐 보이지 않게)
+                        .opacity(positioned ? 1 : 0)
+                        .task(id: tick) {
+                            // 지도가 그려진 뒤에 옮겨야 한다. 탭이 막 뜬 때를 위해 한 번 더 맞춘다
+                            try? await Task.sleep(for: .milliseconds(50))
+                            focused = Levels.unlocked
+                            try? await Task.sleep(for: .milliseconds(250))
+                            proxy.scrollTo(Levels.unlocked, anchor: .center)
+                            positioned = true
+                        }
                     }
                 }
-                .safeAreaInset(edge: .top, spacing: 0) { header }
                 playButton
             }
             .toolbar(.hidden, for: .navigationBar)
@@ -94,11 +100,6 @@ struct LevelMapView: View {
         .padding(.horizontal, 18)
         .padding(.top, 6)
         .padding(.bottom, 12)
-        .background(
-            LinearGradient(colors: [Theme.night, Theme.night.opacity(0.92), Theme.night.opacity(0)],
-                           startPoint: .top, endPoint: .bottom)
-                .ignoresSafeArea(edges: .top)
-        )
     }
 
     private var progressBar: some View {
@@ -318,6 +319,12 @@ struct LevelMapView: View {
         }
         .buttonStyle(.plain)
         .disabled(locked)
+        // 잠긴 버튼은 흐려지므로, 뒤에 불투명한 바탕을 깔아 길이 비치지 않게 한다
+        .background {
+            if locked {
+                Circle().fill(Theme.night).frame(width: gate ? 60 : 48, height: gate ? 60 : 48)
+            }
+        }
         .accessibilityIdentifier("level-\(level)")
         .accessibilityLabel(Text(verbatim: "\(level)"))
     }
@@ -440,6 +447,7 @@ private struct Scenery: View {
                     }
                 }
                 .position(x: x, y: y)
+                .accessibilityHidden(true)
             }
         }
         .allowsHitTesting(false)
