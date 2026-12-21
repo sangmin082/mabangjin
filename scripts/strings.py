@@ -13,6 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 APP = ROOT / "Mabangjin"
 
 STRINGS = {
+    "%lld단계 도전": "Play Stage %lld",
     "Game Center 로그인": "Sign In to Game Center",
     "Game Center에 로그인할 수 없습니다. 설정 앱의 Game Center에서 로그인한 뒤 다시 시도해 주세요": "Can't sign in to Game Center. Sign in under Settings > Game Center, then try again",
     "같은 4×4 퍼즐을 먼저 완성하는 사람이 이깁니다. 상대가 얼마나 채웠는지 위쪽 막대로 보입니다.": "You both get the same 4×4 puzzle. Whoever finishes first wins. The bar at the top shows how far your opponent has got.",
