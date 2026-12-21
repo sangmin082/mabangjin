@@ -234,6 +234,20 @@ final class PlaythroughTests: XCTestCase {
         XCTAssertTrue(app.buttons["level-2"].isEnabled)
     }
 
+    /// 진행된 스테이지 지도 (스크린샷용)
+    func testLevelMapProgress() {
+        app.terminate()
+        app.launchArguments += ["-uiTestLevels", "13"]
+        app.launch()
+        tap("menu-levels")
+        XCTAssertTrue(app.buttons["play-current"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["play-current"].label.contains("14"), app.buttons["play-current"].label)
+        sleep(1)
+        shot("18-level-map-progress")
+        app.swipeDown()
+        shot("19-level-map-start")
+    }
+
     /// 1:1 대전 대기 화면이 뜬다 (시뮬레이터에서는 실제 매칭을 하지 않는다)
     func testVersusLobby() {
         tap("menu-versus")
