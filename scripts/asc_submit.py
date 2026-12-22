@@ -9,6 +9,30 @@ import sys
 from asc_metadata import call, editable_version, summary
 
 
+def enable_game_center(app_id, version_id):
+    """1:1 대전이 Game Center를 쓰므로 버전에 Game Center를 켠다 (웹의 버전 페이지 'Game Center' 체크와 같다)."""
+    found = call("GET", f"/v1/apps/{app_id}/gameCenterDetail", soft=True)
+    detail = (found or {}).get("data")
+    if not detail:
+        made = call("POST", "/v1/gameCenterDetails", soft=True, body={"data": {
+            "type": "gameCenterDetails",
+            "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}})
+        detail = (made or {}).get("data")
+        summary(f"- Game Center: 앱에 켬 {'완료' if detail else '**실패**'}")
+    linked = call("GET", f"/v1/appStoreVersions/{version_id}/gameCenterAppVersion", soft=True)
+    if (linked or {}).get("data"):
+        summary("- Game Center: 이 버전에 이미 켜져 있음")
+        return
+    made = call("POST", "/v1/gameCenterAppVersions", soft=True, body={"data": {
+        "type": "gameCenterAppVersions",
+        "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": version_id}}}}})
+    version_gc = (made or {}).get("data")
+    summary(f"- Game Center: 이 버전에 켬 {'완료' if version_gc else '**실패**'}")
+    if detail and version_gc:
+        call("POST", f"/v1/gameCenterDetails/{detail['id']}/relationships/gameCenterAppVersions", soft=True,
+             body={"data": [{"type": "gameCenterAppVersions", "id": version_gc["id"]}]})
+
+
 def main():
     meta = json.load(open("store/metadata.json"))
     apps = call("GET", "/v1/apps", {"filter[bundleId]": meta["bundle_id"]})["data"]
@@ -32,6 +56,8 @@ def main():
                 summary(f"- 인앱결제 제출: {'요청함' if res is not None else '**API로는 안 됨 — 웹의 버전 페이지에서 선택**'}")
             else:
                 summary(f"- 인앱결제 상태: {state}")
+
+    enable_game_center(app_id, version["id"])
 
     # 앱 버전: 열려 있는 제출 건이 있으면 그것을 쓰고, 없으면 새로 만든다
     opened = call("GET", "/v1/reviewSubmissions",
