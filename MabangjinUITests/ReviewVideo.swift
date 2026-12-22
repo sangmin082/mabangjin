@@ -52,6 +52,10 @@ final class ReviewVideo: XCTestCase {
         for _ in 0..<12 where !app.staticTexts["result"].exists { hint() }
         XCTAssertTrue(app.staticTexts["result"].waitForExistence(timeout: 5))
         pause(3)
+        // 다음 단계로 넘어간 뒤 지도로 돌아온다
+        tap("next")
+        _ = board(3)
+        pause(1)
         tap("back")
         XCTAssertTrue(app.buttons["play-current"].waitForExistence(timeout: 10))
         pause(2)
