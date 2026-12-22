@@ -26,7 +26,12 @@ extension XCUIApplication {
         } else {
             return false
         }
-        if !buttons[id].exists && !descendants(matching: .any)[id].exists { selectTab(tab) }
+        // 탭을 누른 순간 스크롤이 아직 멈추지 않았으면 탭이 안 바뀔 때가 있어 한 번 더 누른다
+        for _ in 0..<2 {
+            if buttons[id].exists || descendants(matching: .any)[id].exists { break }
+            selectTab(tab)
+            if buttons[id].waitForExistence(timeout: 3) || descendants(matching: .any)[id].exists { break }
+        }
         return false
     }
 }
