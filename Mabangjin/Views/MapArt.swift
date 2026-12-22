@@ -14,6 +14,7 @@ enum Prop: CaseIterable {
     case crystal, crystals
     case star, moon
     case tower, pennant
+    case cottage, crown, padlock, fog
 
     /// 소품이 차지하는 크기 배율 (나무는 크게, 풀은 작게)
     var scale: CGFloat {
@@ -112,6 +113,10 @@ private enum PropArt {
         case .moon: moon(&c, s)
         case .tower: tower(&c, s)
         case .pennant: pennant(&c, s)
+        case .cottage: cottage(&c, s)
+        case .crown: crown(&c, s)
+        case .padlock: padlock(&c, s)
+        case .fog: fog(&c, s)
         }
     }
 
@@ -539,5 +544,95 @@ private enum PropArt {
         c.fill(flag, with: .color(Color(red: 0.86, green: 0.67, blue: 0.30)))
         c.fill(circle(0.3, 0.08, 0.04, s), with: .color(Palette.starlight))
         c.fill(ellipse(0.3, 0.95, 0.12, 0.03, s), with: .color(Palette.shadow))
+    }
+
+    // MARK: 지도 표지
+
+    private static func cottage(_ c: inout GraphicsContext, _ s: CGFloat) {
+        groundShadow(&c, s, width: 0.4)
+        c.fill(poly([(0.72, 0.3), (0.72, 0.14), (0.8, 0.14), (0.8, 0.38)], s), with: .color(Palette.stoneDark))
+        c.fill(circle(0.8, 0.08, 0.04, s), with: .color(Color.white.opacity(0.25)))
+        c.fill(poly([(0.2, 0.94), (0.2, 0.52), (0.8, 0.52), (0.8, 0.94)], s), with: .color(Palette.marble))
+        c.fill(poly([(0.58, 0.94), (0.58, 0.52), (0.8, 0.52), (0.8, 0.94)], s), with: .color(Palette.marbleShade))
+        c.fill(poly([(0.08, 0.56), (0.5, 0.2), (0.92, 0.56)], s), with: .color(Palette.clay))
+        c.fill(poly([(0.5, 0.2), (0.92, 0.56), (0.5, 0.56)], s), with: .color(Palette.clayDark))
+        c.fill(poly([(0.42, 0.94), (0.42, 0.7), (0.58, 0.7), (0.58, 0.94)], s), with: .color(Palette.barkDark))
+        c.fill(poly([(0.26, 0.74), (0.26, 0.62), (0.36, 0.62), (0.36, 0.74)], s), with: .color(Palette.starlight))
+        c.fill(poly([(0.64, 0.74), (0.64, 0.62), (0.74, 0.62), (0.74, 0.74)], s), with: .color(Palette.starlight.opacity(0.8)))
+    }
+
+    private static func crown(_ c: inout GraphicsContext, _ s: CGFloat) {
+        let gold = Color(red: 0.93, green: 0.74, blue: 0.33)
+        let goldDark = Color(red: 0.76, green: 0.55, blue: 0.20)
+        c.fill(circle(0.5, 0.55, 0.42, s), with: .color(Palette.starlight.opacity(0.12)))
+        c.fill(poly([(0.14, 0.78), (0.1, 0.34), (0.32, 0.54), (0.5, 0.22), (0.68, 0.54), (0.9, 0.34), (0.86, 0.78)], s),
+               with: .color(gold))
+        c.fill(poly([(0.5, 0.22), (0.68, 0.54), (0.9, 0.34), (0.86, 0.78), (0.5, 0.78)], s), with: .color(goldDark))
+        c.fill(poly([(0.14, 0.78), (0.86, 0.78), (0.86, 0.88), (0.14, 0.88)], s), with: .color(goldDark))
+        c.fill(circle(0.1, 0.32, 0.05, s), with: .color(gold))
+        c.fill(circle(0.5, 0.2, 0.06, s), with: .color(gold))
+        c.fill(circle(0.9, 0.32, 0.05, s), with: .color(goldDark))
+        c.fill(circle(0.5, 0.66, 0.06, s), with: .color(Color(red: 0.86, green: 0.30, blue: 0.30)))
+        c.fill(circle(0.3, 0.68, 0.04, s), with: .color(Palette.crystalLight))
+        c.fill(circle(0.7, 0.68, 0.04, s), with: .color(Palette.crystalLight))
+    }
+
+    private static func padlock(_ c: inout GraphicsContext, _ s: CGFloat) {
+        var shackle = Path()
+        shackle.move(to: p(0.32, 0.5, s))
+        shackle.addLine(to: p(0.32, 0.36, s))
+        shackle.addArc(center: p(0.5, 0.36, s), radius: 0.18 * s, startAngle: .degrees(180), endAngle: .degrees(0), clockwise: false)
+        shackle.addLine(to: p(0.68, 0.5, s))
+        c.stroke(shackle, with: .color(Palette.stone), style: StrokeStyle(lineWidth: max(2, s * 0.08), lineCap: .round))
+        c.fill(Path(roundedRect: CGRect(x: 0.2 * s, y: 0.48 * s, width: 0.6 * s, height: 0.44 * s), cornerRadius: 0.08 * s),
+               with: .color(Palette.bark))
+        c.fill(Path(roundedRect: CGRect(x: 0.5 * s, y: 0.48 * s, width: 0.3 * s, height: 0.44 * s), cornerRadius: 0.08 * s),
+               with: .color(Palette.barkDark))
+        c.fill(circle(0.5, 0.66, 0.06, s), with: .color(Palette.basalt))
+        c.fill(poly([(0.47, 0.68), (0.53, 0.68), (0.54, 0.8), (0.46, 0.8)], s), with: .color(Palette.basalt))
+    }
+
+    private static func fog(_ c: inout GraphicsContext, _ s: CGFloat) {
+        let mist = Palette.cloudShade
+        c.fill(circle(0.36, 0.42, 0.16, s), with: .color(mist.opacity(0.7)))
+        c.fill(circle(0.58, 0.36, 0.2, s), with: .color(mist.opacity(0.8)))
+        c.fill(ellipse(0.5, 0.5, 0.36, 0.1, s), with: .color(mist.opacity(0.8)))
+        for (y, w, a) in [(0.66, 0.34, 0.6), (0.78, 0.26, 0.45)] as [(CGFloat, CGFloat, Double)] {
+            c.fill(Path(roundedRect: CGRect(x: (0.5 - w) * s, y: (y - 0.035) * s, width: 2 * w * s, height: 0.07 * s),
+                        cornerRadius: 0.035 * s),
+                   with: .color(mist.opacity(a)))
+        }
+    }
+}
+
+/// 지역을 대표하는 둥근 그림: 하늘, 땅, 그리고 그 지역의 소품 하나
+struct RegionEmblem: View {
+    let region: Region
+    var hidden = false
+    var size: CGFloat = 46
+
+    var body: some View {
+        ZStack {
+            Circle().fill(Theme.night)
+            if hidden {
+                Circle().fill(Theme.slot)
+                PropView(prop: .padlock)
+                    .frame(width: size * 0.5, height: size * 0.5)
+            } else {
+                Circle().fill(LinearGradient(colors: [region.tint.opacity(0.5), region.tint.opacity(0.18)],
+                                             startPoint: .top, endPoint: .bottom))
+                Ellipse()
+                    .fill(region.tint.opacity(0.55))
+                    .frame(width: size * 1.3, height: size * 0.5)
+                    .offset(y: size * 0.42)
+                PropView(prop: region.emblem)
+                    .frame(width: size * 0.74, height: size * 0.74)
+                    .offset(y: size * 0.02)
+            }
+        }
+        .frame(width: size, height: size)
+        .clipShape(Circle())
+        .overlay(Circle().strokeBorder(hidden ? Theme.hairline : region.tint, lineWidth: max(1.5, size * 0.05)))
+        .accessibilityHidden(true)
     }
 }

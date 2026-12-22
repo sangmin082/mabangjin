@@ -85,11 +85,7 @@ struct LevelMapView: View {
         let segment = Levels.segment(level)
         return VStack(spacing: 10) {
             HStack(alignment: .center, spacing: 12) {
-                Image(systemName: region.symbol)
-                    .font(.system(size: 18, weight: .semibold))
-                    .foregroundStyle(Theme.night)
-                    .frame(width: 40, height: 40)
-                    .background(Circle().fill(region.tint))
+                RegionEmblem(region: region, size: 44)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(region.name)
                         .font(.system(size: 22, weight: .black, design: .serif))
@@ -277,9 +273,9 @@ struct LevelMapView: View {
     /// 지도 맨 위: 마방진의 탑 꼭대기, 또는 아직 그려지지 않은 너머
     private func summit(revealed: Bool, last: Bool) -> some View {
         VStack(spacing: 6) {
-            Image(systemName: revealed ? "crown.fill" : last ? "questionmark" : "cloud.fog.fill")
-                .font(.system(size: 30, weight: .bold))
-                .foregroundStyle(revealed ? Theme.gold : Theme.textSoft.opacity(0.5))
+            PropView(prop: revealed ? .crown : .fog)
+                .frame(width: 52, height: 52)
+                .opacity(revealed ? 1 : 0.6)
             Text(revealed ? "정상" : last ? "끝에 무엇이 있을까요" : "이 너머는 아직 지도에 없습니다")
                 .font(.system(.footnote, design: .serif).weight(.semibold))
                 .foregroundStyle(Theme.textSoft)
@@ -292,9 +288,8 @@ struct LevelMapView: View {
     /// 지도 맨 아래: 출발점
     private var trailhead: some View {
         VStack(spacing: 4) {
-            Image(systemName: "house.fill")
-                .font(.system(size: 18))
-                .foregroundStyle(Theme.parchment.opacity(0.7))
+            PropView(prop: .cottage)
+                .frame(width: 40, height: 40)
             Text("출발")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Theme.textSoft)
@@ -391,13 +386,8 @@ private struct RegionSign: View {
         let spec = Levels.spec(range.lowerBound)
         VStack(spacing: 6) {
             ZStack {
-                Circle()
-                    .fill(hidden ? Theme.slot : region.tint)
-                    .frame(width: 46, height: 46)
-                    .shadow(color: (hidden ? Color.clear : region.tint).opacity(0.6), radius: 10)
-                Image(systemName: hidden ? "lock.fill" : region.symbol)
-                    .font(.system(size: hidden ? 16 : 20, weight: .bold))
-                    .foregroundStyle(hidden ? Theme.textSoft : Theme.night)
+                RegionEmblem(region: region, hidden: hidden, size: 58)
+                    .shadow(color: (hidden ? Color.clear : region.tint).opacity(0.5), radius: 10)
             }
             Group {
                 if hidden {
