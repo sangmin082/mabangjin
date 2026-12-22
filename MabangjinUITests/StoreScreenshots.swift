@@ -12,8 +12,8 @@ final class StoreScreenshots: XCTestCase {
         continueAfterFailure = false
         app = XCUIApplication()
         let language = isEnglish ? ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"] : ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
-        // 홈 화면만 광고가 켜진 모습으로(광고 제거 버튼이 보이게) 찍는다
-        app.launchArguments = language + ["-uiTestReset"] + (name.contains("test1_Home") ? ["-uiTestAds"] : [])
+        // 지도는 13단계까지 깬 모습으로 찍는다
+        app.launchArguments = language + ["-uiTestReset"] + (name.contains("test1_Map") ? ["-uiTestLevels", "13"] : [])
         app.launch()
     }
 
@@ -43,12 +43,10 @@ final class StoreScreenshots: XCTestCase {
         (0..<(n * n)).map { Int(app.buttons["cell-\($0)"].label) ?? -1 }
     }
 
-    func test1_Home() {
-        app.reveal("menu-stage")
-        XCTAssertTrue(app.buttons["menu-stage"].waitForExistence(timeout: 5))
-        tap("size-5")
-        tap("difficulty-1")
-        shot("1 홈")
+    func test1_Map() {
+        XCTAssertTrue(app.buttons["play-current"].waitForExistence(timeout: 10))
+        sleep(3) // 지도가 지금 단계로 옮겨 간 뒤 찍는다
+        shot("1 지도")
     }
 
     func test2_Puzzle() {
@@ -74,7 +72,15 @@ final class StoreScreenshots: XCTestCase {
         shot("4 완성")
     }
 
-    func test5_Trial() {
+    func test5_Puzzles() {
+        app.reveal("menu-stage")
+        XCTAssertTrue(app.buttons["menu-stage"].waitForExistence(timeout: 5))
+        tap("size-5")
+        tap("difficulty-1")
+        shot("5 퍼즐 메뉴")
+    }
+
+    func test6_Trial() {
         tap("menu-trial")
         XCTAssertTrue(app.buttons["cell-0"].waitForExistence(timeout: 30))
         // 건너뛰기 방식으로 앞의 몇 수를 놓은 모습
@@ -91,13 +97,6 @@ final class StoreScreenshots: XCTestCase {
             tap("tile-\(value)")
             tap("cell-\(r * n + c)")
         }
-        shot("5 최종 시험")
-    }
-
-    func test6_Methods() {
-        tap("menu-rules")
-        XCTAssertTrue(app.navigationBars.firstMatch.waitForExistence(timeout: 5))
-        app.swipeUp()
-        shot("6 작성법")
+        shot("6 최종 시험")
     }
 }

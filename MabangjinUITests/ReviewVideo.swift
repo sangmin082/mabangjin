@@ -42,12 +42,27 @@ final class ReviewVideo: XCTestCase {
 
     func testWalkthrough() {
         app.launch()
+        // 스테이지 탭: 지도와 하트
+        XCTAssertTrue(app.buttons["play-current"].waitForExistence(timeout: 10))
+        pause(3)
+        // 1단계: 힌트로 끝까지 풀어 별을 받는다
+        tap("play-current")
+        _ = board(3)
+        pause(1.5)
+        for _ in 0..<12 where !app.staticTexts["result"].exists { hint() }
+        XCTAssertTrue(app.staticTexts["result"].waitForExistence(timeout: 5))
+        pause(3)
+        tap("back")
+        XCTAssertTrue(app.buttons["play-current"].waitForExistence(timeout: 10))
+        pause(2)
+
+        // 대전 탭: Game Center 매칭 화면
+        app.reveal("menu-versus")
+        pause(3)
+
+        // 퍼즐 탭
         app.reveal("menu-stage")
         XCTAssertTrue(app.buttons["menu-stage"].waitForExistence(timeout: 10))
-        pause(2.5)
-        // 홈: 광고 제거 버튼과 구매 복원
-        app.reveal("remove-ads")
-        XCTAssertTrue(app.buttons["remove-ads"].waitForExistence(timeout: 5))
         pause(2)
 
         // 퍼즐 풀기 4×4 쉬움: 타일 놓기, 되돌리기, 힌트(다 쓰면 광고 확인), 완성
@@ -97,12 +112,18 @@ final class ReviewVideo: XCTestCase {
         tap("back")
         pause(1.5)
 
-        // 규칙과 작성법
+        // 더보기 탭: 기록, 규칙과 작성법
         tap("menu-rules")
         pause(2.5)
         app.swipeUp()
         pause(2.5)
         app.swipeUp()
         pause(2.5)
+        let back = app.navigationBars.buttons.firstMatch
+        if back.exists { back.tap() }
+        // 광고 제거 구매와 구매 복원
+        XCTAssertTrue(app.buttons["remove-ads"].waitForExistence(timeout: 10))
+        app.swipeUp()
+        pause(3)
     }
 }
