@@ -28,9 +28,6 @@ def enable_game_center(app_id, version_id):
         "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": version_id}}}}})
     version_gc = (made or {}).get("data")
     summary(f"- Game Center: 이 버전에 켬 {'완료' if version_gc else '**실패**'}")
-    if detail and version_gc:
-        call("POST", f"/v1/gameCenterDetails/{detail['id']}/relationships/gameCenterAppVersions", soft=True,
-             body={"data": [{"type": "gameCenterAppVersions", "id": version_gc["id"]}]})
 
 
 def main():
