@@ -72,18 +72,14 @@ private struct Card<Content: View>: View {
 
 /// 카드 머리: 둥근 그림, 제목, 설명
 private struct CardTitle: View {
-    let symbol: String
+    let icon: MenuIcon
     let title: LocalizedStringKey
     let detail: LocalizedStringKey
     var chevron = true
 
     var body: some View {
         HStack(spacing: 14) {
-            Image(systemName: symbol)
-                .font(.system(size: 18, weight: .semibold))
-                .foregroundStyle(Theme.gold)
-                .frame(width: 42, height: 42)
-                .background(Circle().fill(Theme.gold.opacity(0.13)))
+            MenuIconView(icon: icon)
             VStack(alignment: .leading, spacing: 3) {
                 Text(title)
                     .font(.system(size: 20, weight: .bold, design: .serif))
@@ -183,7 +179,7 @@ struct PuzzlesView: View {
             GameScreen(mode: .daily(day: Stats.dayNumber()))
         } label: {
             Card(highlight: true) {
-                CardTitle(symbol: "calendar", title: "오늘의 퍼즐", detail: dailyDetail)
+                CardTitle(icon: .daily, title: "오늘의 퍼즐", detail: dailyDetail)
             }
         }
         .buttonStyle(.plain)
@@ -193,7 +189,7 @@ struct PuzzlesView: View {
     private var practice: some View {
         Card {
             VStack(alignment: .leading, spacing: 16) {
-                CardTitle(symbol: "square.grid.3x3", title: "퍼즐 풀기", detail: "답이 하나뿐인 퍼즐", chevron: false)
+                CardTitle(icon: .puzzle, title: "퍼즐 풀기", detail: "답이 하나뿐인 퍼즐", chevron: false)
                     .accessibilityElement(children: .combine)
 
                 chips(Array(Magic.sizes), selected: size, id: { "size-\($0)" },
@@ -229,7 +225,7 @@ struct PuzzlesView: View {
         NavigationLink {
             GameScreen(mode: .free(n: size))
         } label: {
-            smallCard(symbol: "pencil.and.outline", title: "자유 작성", detail: "1만 놓인 \(size)×\(size) 빈 판")
+            smallCard(icon: .free, title: "자유 작성", detail: "1만 놓인 \(size)×\(size) 빈 판")
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("menu-free")
@@ -239,20 +235,16 @@ struct PuzzlesView: View {
         NavigationLink {
             GameScreen(mode: .trial)
         } label: {
-            smallCard(symbol: "hourglass", title: "최종 시험", detail: trialDetail)
+            smallCard(icon: .trial, title: "최종 시험", detail: trialDetail)
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("menu-trial")
     }
 
-    private func smallCard(symbol: String, title: LocalizedStringKey, detail: LocalizedStringKey) -> some View {
+    private func smallCard(icon: MenuIcon, title: LocalizedStringKey, detail: LocalizedStringKey) -> some View {
         Card {
             VStack(alignment: .leading, spacing: 10) {
-                Image(systemName: symbol)
-                    .font(.system(size: 18, weight: .semibold))
-                    .foregroundStyle(Theme.gold)
-                    .frame(width: 42, height: 42)
-                    .background(Circle().fill(Theme.gold.opacity(0.13)))
+                MenuIconView(icon: icon)
                 Text(title)
                     .font(.system(size: 18, weight: .bold, design: .serif))
                     .foregroundStyle(Theme.text)
@@ -347,7 +339,7 @@ struct MoreView: View {
                             showRules = true
                         } label: {
                             Card {
-                                CardTitle(symbol: "book.closed.fill", title: "규칙과 작성법", detail: "놓는 법, 합계 읽는 법")
+                                CardTitle(icon: .rules, title: "규칙과 작성법", detail: "놓는 법, 합계 읽는 법")
                             }
                         }
                         .buttonStyle(.plain)
@@ -411,7 +403,7 @@ struct MoreView: View {
         if ads.enabled {
             Card(highlight: true) {
                 VStack(alignment: .leading, spacing: 14) {
-                    CardTitle(symbol: "sparkles", title: "광고 제거",
+                    CardTitle(icon: .removeAds, title: "광고 제거",
                               detail: "한 번 구매하면 배너와 전면 광고가 사라지고 힌트를 광고 없이 씁니다", chevron: false)
                     Button {
                         Task { await store.buy() }
