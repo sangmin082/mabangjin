@@ -289,7 +289,7 @@ struct LevelMapView: View {
     private var trailhead: some View {
         VStack(spacing: 4) {
             PropView(prop: .cottage)
-                .frame(width: 40, height: 40)
+                .frame(width: 26, height: 26)
             Text("출발")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Theme.textSoft)

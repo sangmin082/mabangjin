@@ -619,10 +619,12 @@ struct RegionEmblem: View {
                 PropView(prop: .padlock)
                     .frame(width: size * 0.5, height: size * 0.5)
             } else {
-                Circle().fill(LinearGradient(colors: [region.tint.opacity(0.5), region.tint.opacity(0.18)],
+                // 밝은 하늘에 어두운 땅을 깔아 소품이 또렷하게 보이게 한다
+                Circle().fill(region.tint.opacity(0.6))
+                Circle().fill(LinearGradient(colors: [Color.white.opacity(0.32), Color.white.opacity(0.06)],
                                              startPoint: .top, endPoint: .bottom))
                 Ellipse()
-                    .fill(region.tint.opacity(0.55))
+                    .fill(Color.black.opacity(0.32))
                     .frame(width: size * 1.3, height: size * 0.5)
                     .offset(y: size * 0.42)
                 PropView(prop: region.emblem)
