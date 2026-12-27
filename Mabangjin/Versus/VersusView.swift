@@ -43,7 +43,11 @@ struct VersusView: View {
         .toolbar(.hidden, for: .navigationBar)
         .onAppear {
             tick += 1
-            if session.phase == .signedOut { session.signIn() }
+            if ProcessInfo.processInfo.arguments.contains("-uiTestVersus") {
+                session.showSignedInForScreenshot()
+            } else if session.phase == .signedOut {
+                session.signIn()
+            }
         }
         .fullScreenCover(item: $session.current, onDismiss: {
             session.finish()

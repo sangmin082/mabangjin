@@ -103,6 +103,7 @@ final class StoreScreenshots: XCTestCase {
     func test7_Versus() {
         app.selectTab(2)
         XCTAssertTrue(app.descendants(matching: .any)["versus-tier"].firstMatch.waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["versus-find"].waitForExistence(timeout: 10))
         sleep(2)
         shot("7 대전")
     }

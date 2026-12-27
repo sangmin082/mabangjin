@@ -89,6 +89,11 @@ final class VersusSession: NSObject, ObservableObject {
         }
     }
 
+    /// 스토어 스크린샷용(-uiTestVersus): 로그인한 사용자가 보는 대기 화면
+    func showSignedInForScreenshot() {
+        phase = .ready
+    }
+
     // MARK: - 상대 찾기
 
     /// 상대를 찾기 시작한 때 (대기 화면의 경과 시간)
