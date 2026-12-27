@@ -1185,6 +1185,22 @@
         }
       }
     },
+    "빠른 매칭": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick Match"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "빠른 매칭"
+          }
+        }
+      }
+    },
     "사막": {
       "localizations": {
         "en": {
@@ -1213,22 +1229,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "상대"
-          }
-        }
-      }
-    },
-    "상대 찾기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Find an Opponent"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "상대 찾기"
           }
         }
       }
@@ -1949,6 +1949,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "취소"
+          }
+        }
+      }
+    },
+    "친구 초대": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invite a Friend"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "친구 초대"
           }
         }
       }

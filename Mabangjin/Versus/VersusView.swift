@@ -244,6 +244,14 @@ struct VersusView: View {
                 Text("상대를 기다리는 중…")
                     .font(.footnote)
                     .foregroundStyle(Theme.textSoft)
+                if let started = session.searchStartedAt {
+                    TimelineView(.periodic(from: started, by: 1)) { context in
+                        let seconds = max(0, Int(context.date.timeIntervalSince(started)))
+                        Text(verbatim: String(format: "%d:%02d", seconds / 60, seconds % 60))
+                            .font(.footnote.monospacedDigit())
+                            .foregroundStyle(Theme.gold)
+                    }
+                }
             }
             .frame(maxWidth: .infinity)
         default:
@@ -254,19 +262,36 @@ struct VersusView: View {
     @ViewBuilder
     private var actionButton: some View {
         switch session.phase {
-        case .ready, .searching, .playing:
-            Button {
-                session.findOpponent()
-            } label: {
-                HStack(spacing: 10) {
-                    MenuArtView(icon: .tabVersus)
-                        .frame(width: 24, height: 24)
-                    Text("상대 찾기")
+        case .ready, .playing:
+            VStack(spacing: 10) {
+                Button {
+                    session.findOpponent()
+                } label: {
+                    HStack(spacing: 10) {
+                        MenuArtView(icon: .tabVersus)
+                            .frame(width: 24, height: 24)
+                        Text("빠른 매칭")
+                    }
                 }
+                .buttonStyle(GoldButtonStyle(filled: true))
+                .disabled(session.phase != .ready)
+                .accessibilityIdentifier("versus-find")
+                Button {
+                    session.inviteFriend()
+                } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "person.2.fill")
+                        Text("친구 초대")
+                    }
+                }
+                .buttonStyle(GoldButtonStyle())
+                .disabled(session.phase != .ready)
+                .accessibilityIdentifier("versus-invite")
             }
-            .buttonStyle(GoldButtonStyle(filled: true))
-            .disabled(session.phase != .ready)
-            .accessibilityIdentifier("versus-find")
+        case .searching:
+            Button("취소") { session.cancelSearch() }
+                .buttonStyle(GoldButtonStyle())
+                .accessibilityIdentifier("versus-cancel")
         case .signingIn:
             ProgressView().tint(Theme.gold).frame(maxWidth: .infinity)
         case .signedOut, .unavailable:

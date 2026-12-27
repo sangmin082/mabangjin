@@ -56,6 +56,7 @@ final class VersusSession: NSObject, ObservableObject {
     func signIn(interactive: Bool = true) {
         guard !GKLocalPlayer.local.isAuthenticated else {
             phase = .ready
+            listenForInvites()
             GameCenter.sync()
             return
         }
@@ -79,6 +80,7 @@ final class VersusSession: NSObject, ObservableObject {
                     }
                 } else if GKLocalPlayer.local.isAuthenticated {
                     self.phase = .ready
+                    self.listenForInvites()
                     GameCenter.sync()
                 } else {
                     self.phase = error == nil ? .signedOut : .unavailable
@@ -89,18 +91,87 @@ final class VersusSession: NSObject, ObservableObject {
 
     // MARK: - 상대 찾기
 
+    /// 상대를 찾기 시작한 때 (대기 화면의 경과 시간)
+    @Published private(set) var searchStartedAt: Date?
+
+    private static func request() -> GKMatchRequest {
+        let request = GKMatchRequest()
+        request.minPlayers = 2
+        request.maxPlayers = 2
+        return request
+    }
+
+    /// 빠른 매칭: 애플 기본 창 없이 우리 화면에서 무작위 상대를 찾는다
     func findOpponent() {
         guard GKLocalPlayer.local.isAuthenticated else {
             signIn()
             return
         }
-        let request = GKMatchRequest()
-        request.minPlayers = 2
-        request.maxPlayers = 2
-        guard let controller = GKMatchmakerViewController(matchRequest: request) else { return }
+        guard phase == .ready else { return }
+        phase = .searching
+        searchStartedAt = Date()
+        Task {
+            do {
+                let match = try await GKMatchmaker.shared().findMatch(for: Self.request())
+                guard phase == .searching else {
+                    match.disconnect()
+                    return
+                }
+                searchStartedAt = nil
+                matched(match)
+            } catch {
+                // 취소했거나 찾지 못함
+                if phase == .searching { phase = .ready }
+                searchStartedAt = nil
+            }
+        }
+    }
+
+    /// 상대 찾기를 그만둔다
+    func cancelSearch() {
+        GKMatchmaker.shared().cancel()
+        searchStartedAt = nil
+        if phase == .searching { phase = .ready }
+    }
+
+    /// 친구 초대: 초대 보내기는 애플 화면으로만 할 수 있어, 초대 화면으로 바로 연다
+    func inviteFriend() {
+        guard GKLocalPlayer.local.isAuthenticated else {
+            signIn()
+            return
+        }
+        guard phase == .ready, let controller = GKMatchmakerViewController(matchRequest: Self.request()) else { return }
+        controller.matchmakingMode = .inviteOnly
         controller.matchmakerDelegate = self
         phase = .searching
         Self.topController()?.present(controller, animated: true)
+    }
+
+    /// 받은 초대를 열면 바로 그 대전에 들어간다
+    fileprivate func accept(_ invite: GKInvite) {
+        guard current == nil else { return }
+        if phase == .searching { GKMatchmaker.shared().cancel() }
+        phase = .searching
+        searchStartedAt = Date()
+        Task {
+            do {
+                let match = try await GKMatchmaker.shared().match(for: invite)
+                searchStartedAt = nil
+                matched(match)
+            } catch {
+                searchStartedAt = nil
+                phase = .ready
+            }
+        }
+    }
+
+    private var listening = false
+
+    /// 로그인한 뒤 초대를 받을 수 있게 한다
+    private func listenForInvites() {
+        guard !listening else { return }
+        listening = true
+        GKLocalPlayer.local.register(self)
     }
 
     private func matched(_ match: GKMatch) {
@@ -231,6 +302,12 @@ extension VersusSession: GKMatchmakerViewControllerDelegate {
             viewController.dismiss(animated: true)
             self.matched(match)
         }
+    }
+}
+
+extension VersusSession: GKLocalPlayerListener {
+    nonisolated func player(_ player: GKPlayer, didAccept invite: GKInvite) {
+        Task { @MainActor in self.accept(invite) }
     }
 }
 

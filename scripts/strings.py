@@ -19,6 +19,8 @@ STRINGS = {
     "같은 퍼즐을 먼저 완성하는 사람이 이깁니다": "Whoever finishes the same puzzle first wins",
     # 1.2: 대전 등급, Game Center, 알림, 별점
     "나": "You",
+    "빠른 매칭": "Quick Match",
+    "친구 초대": "Invite a Friend",
     "찾는 중": "Searching",
     "먼저 완성하면 승리": "First to finish wins",
     "진행 공개": "Live progress",
@@ -44,7 +46,6 @@ STRINGS = {
     "새로운 6×6 퍼즐이 열렸어요": "A new 6×6 puzzle is ready",
     "지도의 다음 길이 열려 있어요. %lld단계에 도전해 보세요": "The next path on the map is open. Try stage %lld",
     "상대": "Opponent",
-    "상대 찾기": "Find an Opponent",
     "상대를 기다리는 중…": "Waiting for an opponent…",
     "승": "Wins",
     "패": "Losses",
