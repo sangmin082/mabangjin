@@ -1,0 +1,31 @@
+name: Game Center items
+
+# store/gamecenter.json의 순위표와 업적을 App Store Connect에 만든다 (이미 있는 것은 건너뛴다).
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "true면 바꾸지 않고 보기만"
+        required: false
+        default: "false"
+
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create leaderboards and achievements
+        run: |
+          key_path="$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"
+          printf '%s\n' "$ASC_KEY_P8" > "$key_path"
+          export ASC_KEY_PATH="$key_path"
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography pillow
+          "$RUNNER_TEMP/venv/bin/python" scripts/gc_images.py
+          "$RUNNER_TEMP/venv/bin/python" scripts/asc_gamecenter.py
