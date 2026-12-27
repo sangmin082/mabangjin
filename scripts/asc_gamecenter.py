@@ -109,6 +109,19 @@ def achievements(detail, items):
             summary(f"  - {locale} 그림: {'올림' if ok else '**실패**'}")
 
 
+def review_states(detail):
+    """심사에 낼 Game Center 항목(버전)의 상태를 보고한다. v2 API가 없으면 그렇다고 적는다."""
+    summary("## 심사 상태")
+    for kind, label in (("gameCenterLeaderboards", "순위표"), ("gameCenterAchievements", "업적")):
+        for vendor, item_id in sorted(existing(detail, kind).items()):
+            found = call("GET", f"/v2/{kind}/{item_id}/versions", {"limit": 10}, soft=True)
+            if found is None:
+                summary(f"- {label} {vendor}: 버전 정보 없음")
+                continue
+            states = ", ".join(f"{v['id'][:8]} {v['attributes'].get('state')}" for v in found.get("data", []))
+            summary(f"- {label} {vendor}: {states or '버전 없음'}")
+
+
 def main():
     meta = json.load(open("store/metadata.json"))
     data = json.load(open("store/gamecenter.json"))
@@ -120,6 +133,7 @@ def main():
     leaderboards(detail, data["leaderboards"])
     summary("## Game Center 업적")
     achievements(detail, data["achievements"])
+    review_states(detail)
 
 
 if __name__ == "__main__":
