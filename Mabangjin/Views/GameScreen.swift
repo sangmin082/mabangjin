@@ -1,9 +1,11 @@
+import StoreKit
 import SwiftUI
 
 struct GameScreen: View {
     @StateObject private var model: GameModel
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.requestReview) private var requestReview
     @State private var showRules = false
     @State private var confirmReset = false
     @State private var confirmHintAd = false
@@ -73,11 +75,22 @@ struct GameScreen: View {
                 switch outcome {
                 case .solved:
                     earnedStars = Levels.record(level: level, seconds: model.elapsed, hints: model.game?.hints ?? 0)
+                    if ReviewPrompt.shouldAsk(level: level, stars: earnedStars) {
+                        Task {
+                            // 결과 카드를 본 뒤에 묻는다
+                            try? await Task.sleep(for: .seconds(1.5))
+                            requestReview()
+                        }
+                    }
                 case .timeUp, .wrongBoard:
                     hearts.lose()
                 default:
                     break
                 }
+            }
+            if outcome == .solved {
+                GameCenter.sync()
+                Reminders.askOnceAfterSuccess()
             }
         }
         .confirmationDialog("지금 나가면 이번 대전은 패배로 기록됩니다", isPresented: $confirmResign,

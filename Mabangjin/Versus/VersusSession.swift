@@ -48,19 +48,38 @@ final class VersusSession: NSObject, ObservableObject {
 
     // MARK: - 로그인
 
-    func signIn() {
+    /// 로그인 화면이 필요하지만 아직 보여 주지 않은 것 (앱을 켤 때 조용히 로그인하다 받은 것)
+    private var pendingLogin: UIViewController?
+    private var wantsLoginUI = false
+
+    /// Game Center에 로그인한다. interactive가 false면 로그인 화면을 띄우지 않고 미뤄 둔다(앱을 켤 때).
+    func signIn(interactive: Bool = true) {
         guard !GKLocalPlayer.local.isAuthenticated else {
             phase = .ready
+            GameCenter.sync()
             return
         }
+        if interactive, let controller = pendingLogin {
+            pendingLogin = nil
+            phase = .signingIn
+            Self.topController()?.present(controller, animated: true)
+            return
+        }
+        wantsLoginUI = interactive
         phase = .signingIn
         GKLocalPlayer.local.authenticateHandler = { [weak self] controller, error in
             Task { @MainActor in
                 guard let self else { return }
                 if let controller {
-                    Self.topController()?.present(controller, animated: true)
+                    if self.wantsLoginUI {
+                        Self.topController()?.present(controller, animated: true)
+                    } else {
+                        self.pendingLogin = controller
+                        self.phase = .signedOut
+                    }
                 } else if GKLocalPlayer.local.isAuthenticated {
                     self.phase = .ready
+                    GameCenter.sync()
                 } else {
                     self.phase = error == nil ? .signedOut : .unavailable
                 }
@@ -235,37 +254,28 @@ extension VersusSession: GKMatchDelegate {
     }
 }
 
-/// 대전 판 위에 붙는 상대 진행 막대. 내 진행과 완성을 상대에게 알린다.
+/// 대전 판 위에 붙는 진행 막대: 나와 상대가 정답 자리에 놓은 칸. 내 진행과 완성을 상대에게 알린다.
 struct VersusBar: View {
     @ObservedObject var session: VersusSession
     @ObservedObject var model: GameModel
 
     var body: some View {
         let total = max(session.opponentTotal, model.blankCount, 1)
-        HStack(spacing: 10) {
-            Image(systemName: "person.fill")
-                .font(.caption)
-                .foregroundStyle(Theme.vermilion)
-            Text(session.opponentName.isEmpty ? String(localized: "상대") : session.opponentName)
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(Theme.text)
-                .lineLimit(1)
-            GeometryReader { geo in
-                ZStack(alignment: .leading) {
-                    Capsule().fill(Theme.slot)
-                    Capsule()
-                        .fill(Theme.vermilion)
-                        .frame(width: geo.size.width * CGFloat(session.opponentProgress) / CGFloat(total))
-                }
-            }
-            .frame(height: 8)
-            Text(verbatim: "\(session.opponentProgress)/\(total)")
-                .font(.caption.monospacedDigit())
-                .foregroundStyle(Theme.textSoft)
+        VStack(spacing: 6) {
+            row(name: Text("나"), initial: "나", color: Theme.gold, value: model.correctCount, total: total)
+            row(name: session.opponentName.isEmpty ? Text("상대") : Text(verbatim: session.opponentName),
+                initial: String(session.opponentName.prefix(1)).uppercased(), color: Theme.vermilion,
+                value: session.opponentProgress, total: total)
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 6)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .background(RoundedRectangle(cornerRadius: 16).fill(Theme.slate))
+        .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Theme.hairline, lineWidth: 1))
+        .padding(.horizontal, 14)
+        .padding(.vertical, 4)
         .animation(.easeOut(duration: 0.3), value: session.opponentProgress)
+        .animation(.easeOut(duration: 0.3), value: model.correctCount)
+        .accessibilityElement(children: .combine)
         .accessibilityIdentifier("opponent")
         .onAppear {
             session.model = model
@@ -279,6 +289,7 @@ struct VersusBar: View {
             case .won:
                 if !session.opponentLeft { session.reportSolved() }
                 VersusStats.record(won: true)
+                GameCenter.sync()
             case .lost:
                 // 거의 같이 끝나 승리가 패배로 바뀌면 승리 기록을 되돌린다
                 if old == .won { VersusStats.undoWin() }
@@ -288,19 +299,85 @@ struct VersusBar: View {
             }
         }
     }
+
+    private func row(name: Text, initial: String, color: Color, value: Int, total: Int) -> some View {
+        HStack(spacing: 10) {
+            Text(verbatim: initial.isEmpty ? "?" : initial)
+                .font(.system(size: 12, weight: .black, design: .rounded))
+                .foregroundStyle(Theme.ink)
+                .frame(width: 24, height: 24)
+                .background(Circle().fill(color))
+            name
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(Theme.text)
+                .lineLimit(1)
+                .frame(width: 70, alignment: .leading)
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Theme.slot)
+                    Capsule()
+                        .fill(LinearGradient(colors: [color.opacity(0.7), color], startPoint: .leading, endPoint: .trailing))
+                        .frame(width: max(8, geo.size.width * CGFloat(min(value, total)) / CGFloat(total)))
+                }
+            }
+            .frame(height: 10)
+            Text(verbatim: "\(value)/\(total)")
+                .font(.caption.monospacedDigit())
+                .foregroundStyle(Theme.textSoft)
+                .frame(width: 40, alignment: .trailing)
+        }
+    }
 }
 
-/// 대전 전적
+/// 대전 전적과 등급
 enum VersusStats {
-    static var wins: Int { UserDefaults.standard.integer(forKey: "versus.wins") }
-    static var losses: Int { UserDefaults.standard.integer(forKey: "versus.losses") }
+    private static var defaults: UserDefaults { .standard }
+
+    static var wins: Int { defaults.integer(forKey: "versus.wins") }
+    static var losses: Int { defaults.integer(forKey: "versus.losses") }
+    /// 지금 이어지는 연승
+    static var streak: Int { defaults.integer(forKey: "versus.streak") }
+    static var bestStreak: Int { defaults.integer(forKey: "versus.bestStreak") }
+
+    /// 승률(%). 한 판도 안 했으면 nil
+    static var winRate: Int? {
+        let games = wins + losses
+        return games > 0 ? Int((Double(wins) * 100 / Double(games)).rounded()) : nil
+    }
 
     static func undoWin() {
-        UserDefaults.standard.set(max(0, wins - 1), forKey: "versus.wins")
+        defaults.set(max(0, wins - 1), forKey: "versus.wins")
+        defaults.set(max(0, streak - 1), forKey: "versus.streak")
     }
 
     static func record(won: Bool) {
         let key = won ? "versus.wins" : "versus.losses"
-        UserDefaults.standard.set(UserDefaults.standard.integer(forKey: key) + 1, forKey: key)
+        defaults.set(defaults.integer(forKey: key) + 1, forKey: key)
+        let next = won ? streak + 1 : 0
+        defaults.set(next, forKey: "versus.streak")
+        if next > bestStreak { defaults.set(next, forKey: "versus.bestStreak") }
+    }
+
+    /// 승수로 오르는 등급
+    enum Tier: Int, CaseIterable {
+        case bronze, silver, gold, crystal
+
+        /// 이 등급이 되는 승수
+        var wins: Int { [0, 5, 15, 30][rawValue] }
+
+        var name: LocalizedStringKey {
+            switch self {
+            case .bronze: "청동 등급"
+            case .silver: "은 등급"
+            case .gold: "금 등급"
+            case .crystal: "수정 등급"
+            }
+        }
+
+        var next: Tier? { Tier(rawValue: rawValue + 1) }
+    }
+
+    static var tier: Tier {
+        Tier.allCases.last { wins >= $0.wins } ?? .bronze
     }
 }

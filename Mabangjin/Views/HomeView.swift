@@ -1,8 +1,10 @@
+import GameKit
 import SwiftUI
 
 /// 앱의 뿌리: 맨 아래 탭 네 개 (스테이지 지도, 퍼즐, 대전, 더보기)
 struct HomeView: View {
     @State private var router = TabRouter()
+    @Environment(\.scenePhase) private var scenePhase
     @ObservedObject private var ads = Ads.shared
     @ObservedObject private var store = Store.shared
 
@@ -22,9 +24,17 @@ struct HomeView: View {
                 .tag(Tab.more)
         }
         .environment(router)
+        .onChange(of: scenePhase) { _, phase in
+            // 앱이 뒤로 갈 때 알림을 지금 상태(하트, 오늘의 퍼즐)에 맞춰 다시 잡는다
+            if phase == .background { Reminders.reschedule() }
+        }
         .tint(Theme.gold)
         .task {
             store.start()
+            // Game Center는 조용히 로그인해 둔다 (로그인 화면은 대전 탭이나 순위표를 열 때 띄운다)
+            if !ProcessInfo.processInfo.arguments.contains("-uiTestReset") {
+                VersusSession.shared.signIn(interactive: false)
+            }
             // 추적 허용 창은 앱이 완전히 뜬 뒤에야 나온다
             try? await Task.sleep(nanoseconds: 1_000_000_000)
             ads.start()
@@ -307,6 +317,8 @@ struct PuzzlesView: View {
 struct MoreView: View {
     @State private var showRules = false
     @State private var tick = 0
+    @State private var remindersOn = Reminders.enabled
+    @Environment(\.openURL) private var openURL
     @ObservedObject private var ads = Ads.shared
     @ObservedObject private var store = Store.shared
 
@@ -331,7 +343,26 @@ struct MoreView: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("menu-rules")
+                        Button {
+                            GameCenter.show(.dashboard)
+                        } label: {
+                            Card {
+                                CardTitle(icon: .trophy, title: "순위표와 업적", detail: "Game Center에서 별, 단계, 대전 순위 보기")
+                            }
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("menu-gamecenter")
                         shop
+                        reminders
+                        Button {
+                            openURL(ReviewPrompt.writeReviewURL)
+                        } label: {
+                            Card {
+                                CardTitle(icon: .star, title: "별점 남기기", detail: "마방진이 마음에 드셨다면 App Store에서 응원해 주세요")
+                            }
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("menu-rate")
                     }
                     .padding(.horizontal, 20)
                     .padding(.bottom, 24)
@@ -342,6 +373,29 @@ struct MoreView: View {
             .sheet(isPresented: $showRules) { RulesView() }
             .onAppear { tick += 1 }
         }
+    }
+
+    private var reminders: some View {
+        Card {
+            HStack(spacing: 14) {
+                MenuIconView(icon: .bell)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("알림")
+                        .font(.system(size: 20, weight: .bold, design: .serif))
+                        .foregroundStyle(Theme.text)
+                    Text("하트가 다 찼을 때, 오늘의 퍼즐이 열렸을 때")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.textSoft)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
+                Toggle(isOn: $remindersOn) { Text("알림") }
+                    .labelsHidden()
+                    .tint(Theme.gold)
+                    .accessibilityIdentifier("reminders-toggle")
+            }
+        }
+        .onChange(of: remindersOn) { _, on in Reminders.enabled = on }
     }
 
     private var stats: some View {
