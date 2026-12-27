@@ -13,7 +13,7 @@ final class StoreScreenshots: XCTestCase {
         app = XCUIApplication()
         let language = isEnglish ? ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"] : ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
         // 지도는 13단계까지 깬 모습으로 찍는다
-        app.launchArguments = language + ["-uiTestReset"] + (name.contains("test1_Map") ? ["-uiTestLevels", "13"] : [])
+        app.launchArguments = language + ["-uiTestReset"] + (name.contains("test1_Map") ? ["-uiTestLevels", "13"] : []) + (name.contains("test7_Versus") ? ["-uiTestVersus"] : [])
         app.launch()
     }
 
@@ -98,5 +98,12 @@ final class StoreScreenshots: XCTestCase {
             tap("cell-\(r * n + c)")
         }
         shot("6 최종 시험")
+    }
+
+    func test7_Versus() {
+        app.selectTab(2)
+        XCTAssertTrue(app.descendants(matching: .any)["versus-tier"].firstMatch.waitForExistence(timeout: 15))
+        sleep(2)
+        shot("7 대전")
     }
 }

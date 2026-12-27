@@ -15,6 +15,11 @@ struct MabangjinApp: App {
             }
             UserDefaults.standard.set(cleared, forKey: "levels.cleared")
         }
+        // 스크린샷용: -uiTestVersus 이면 대전 전적을 채운다 (금 등급)
+        if args.contains("-uiTestVersus") {
+            let record = ["versus.wins": 18, "versus.losses": 7, "versus.streak": 3, "versus.bestStreak": 6]
+            for (key, value) in record { UserDefaults.standard.set(value, forKey: key) }
+        }
     }
 
     var body: some Scene {
