@@ -41,8 +41,8 @@ struct HomeTabBar: View {
                 .fill(Theme.slate)
                 .overlay(alignment: .top) {
                     UnevenRoundedRectangle(topLeadingRadius: 26, topTrailingRadius: 26)
-                        .strokeBorder(LinearGradient(colors: [Theme.gold.opacity(0.45), Theme.hairline.opacity(0)],
-                                                     startPoint: .top, endPoint: .bottom), lineWidth: 1)
+                        .stroke(LinearGradient(colors: [Theme.gold.opacity(0.45), Theme.hairline.opacity(0)],
+                                               startPoint: .top, endPoint: .bottom), lineWidth: 1)
                 }
                 .shadow(color: .black.opacity(0.35), radius: 14, y: -4)
                 .ignoresSafeArea(edges: .bottom)
