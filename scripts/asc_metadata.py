@@ -218,7 +218,7 @@ def upload_screenshots(localization_id, files, display_type="APP_IPHONE_67"):
             continue
         committed = call("PATCH", f"/v1/appScreenshots/{shot['id']}", soft=True, body={"data": {
             "type": "appScreenshots", "id": shot["id"],
-            "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(blob).hexdigest()},
+            "attributes": {"uploaded": True, **({"sourceFileChecksum": hashlib.md5(blob).hexdigest()} if checksum else {})},
         }})
         if committed is not None:
             done += 1
@@ -226,7 +226,7 @@ def upload_screenshots(localization_id, files, display_type="APP_IPHONE_67"):
     return done
 
 
-def upload_asset(kind, parent_relationship, parent_type, parent_id, path):
+def upload_asset(kind, parent_relationship, parent_type, parent_id, path, checksum=True):
     """파일 하나를 예약 → 조각 업로드 → 확정 순서로 올린다."""
     blob = open(path, "rb").read()
     reserved = call("POST", f"/v1/{kind}", soft=True, body={"data": {
@@ -248,7 +248,7 @@ def upload_asset(kind, parent_relationship, parent_type, parent_id, path):
             return False
     return call("PATCH", f"/v1/{kind}/{asset['id']}", soft=True, body={"data": {
         "type": kind, "id": asset["id"],
-        "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(blob).hexdigest()},
+        "attributes": {"uploaded": True, **({"sourceFileChecksum": hashlib.md5(blob).hexdigest()} if checksum else {})},
     }}) is not None
 
 

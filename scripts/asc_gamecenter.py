@@ -96,10 +96,16 @@ def achievements(detail, items):
                 if not loc:
                     continue
             image = call("GET", f"/v1/gameCenterAchievementLocalizations/{loc['id']}/gameCenterAchievementImage", soft=True)
-            if (image or {}).get("data"):
-                continue
+            current = (image or {}).get("data")
+            if current:
+                state = ((current["attributes"].get("assetDeliveryState") or {}).get("state")) or ""
+                if state in ("COMPLETE", "UPLOAD_COMPLETE"):
+                    continue
+                # 올리다 만 그림은 지우고 다시 올린다
+                call("DELETE", f"/v1/gameCenterAchievementImages/{current['id']}", soft=True)
             ok = upload_asset("gameCenterAchievementImages", "gameCenterAchievementLocalization",
-                              "gameCenterAchievementLocalizations", loc["id"], f"store/gamecenter/{item['art']}.png")
+                              "gameCenterAchievementLocalizations", loc["id"], f"store/gamecenter/{item['art']}.png",
+                              checksum=False)
             summary(f"  - {locale} 그림: {'올림' if ok else '**실패**'}")
 
 
