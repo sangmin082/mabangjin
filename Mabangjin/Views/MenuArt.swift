@@ -3,6 +3,22 @@ import SwiftUI
 /// 메뉴 카드에 쓰는 손으로 그린 아이콘들. 지도 그림과 같은 방식(그림자, 어두운 면, 밝은 면)으로 그린다.
 enum MenuIcon {
     case daily, puzzle, free, trial, rules, removeAds
+    // 아래 탭
+    case tabMap, tabVersus, tabChest
+    // 더보기
+    case trophy, bell, star
+}
+
+/// 배경 없이 그림만
+struct MenuArtView: View {
+    let icon: MenuIcon
+
+    var body: some View {
+        Canvas { context, canvas in
+            MenuArt.draw(icon, in: &context, s: min(canvas.width, canvas.height))
+        }
+        .accessibilityHidden(true)
+    }
 }
 
 /// 금빛 원 안에 그린 메뉴 아이콘
@@ -44,6 +60,12 @@ private enum MenuArt {
         case .trial: trial(&c, s)
         case .rules: rules(&c, s)
         case .removeAds: gem(&c, s)
+        case .tabMap: map(&c, s)
+        case .tabVersus: versus(&c, s)
+        case .tabChest: chest(&c, s)
+        case .trophy: trophy(&c, s)
+        case .bell: bell(&c, s)
+        case .star: bigStar(&c, s)
         }
     }
 
@@ -215,6 +237,153 @@ private enum MenuArt {
         c.fill(poly([(0.12, girdle), (0.4, girdle), (0.5, 0.92)], s), with: .color(Color(red: 0.93, green: 0.74, blue: 0.36)))
         sparkle(&c, s, x: 0.86, y: 0.14, r: 0.12)
         sparkle(&c, s, x: 0.12, y: 0.16, r: 0.07)
+    }
+
+    // MARK: 탭: 접힌 지도와 길, 깃발
+
+    private static func map(_ c: inout GraphicsContext, _ s: CGFloat) {
+        let panels: [[(CGFloat, CGFloat)]] = [
+            [(0.06, 0.24), (0.36, 0.14), (0.36, 0.86), (0.06, 0.94)],
+            [(0.36, 0.14), (0.64, 0.24), (0.64, 0.94), (0.36, 0.86)],
+            [(0.64, 0.24), (0.94, 0.14), (0.94, 0.86), (0.64, 0.94)],
+        ]
+        c.fill(poly([(0.08, 0.3), (0.96, 0.2), (0.96, 0.92), (0.08, 1.0)], s), with: .color(shadow))
+        for (i, panel) in panels.enumerated() {
+            c.fill(poly(panel, s), with: .color(i == 1 ? paperShade : paper))
+        }
+        // 초록 땅 두 군데
+        c.fill(circle(0.22, 0.4, 0.09, s), with: .color(Color(red: 0.42, green: 0.66, blue: 0.40).opacity(0.8)))
+        c.fill(circle(0.78, 0.66, 0.1, s), with: .color(Color(red: 0.42, green: 0.66, blue: 0.40).opacity(0.7)))
+        // 점선 길
+        var path = Path()
+        path.move(to: p(0.16, 0.8, s))
+        path.addCurve(to: p(0.78, 0.36, s), control1: p(0.42, 0.86, s), control2: p(0.48, 0.32, s))
+        c.stroke(path, with: .color(red), style: StrokeStyle(lineWidth: max(1.5, s * 0.06), lineCap: .round, dash: [s * 0.01, s * 0.1]))
+        // 깃발
+        var pole = Path()
+        pole.move(to: p(0.78, 0.38, s))
+        pole.addLine(to: p(0.78, 0.08, s))
+        c.stroke(pole, with: .color(woodDark), style: StrokeStyle(lineWidth: max(1, s * 0.045), lineCap: .round))
+        c.fill(poly([(0.79, 0.08), (0.98, 0.15), (0.79, 0.23)], s), with: .color(gold))
+    }
+
+    // MARK: 탭: 맞부딪히는 두 타일과 번개
+
+    private static func versus(_ c: inout GraphicsContext, _ s: CGFloat) {
+        var left = c
+        left.translateBy(x: 0.3 * s, y: 0.56 * s)
+        left.rotate(by: .degrees(-12))
+        left.fill(rect(-0.22, -0.2, 0.44, 0.44, 0.08, s), with: .color(shadow))
+        left.fill(rect(-0.24, -0.26, 0.44, 0.44, 0.08, s), with: .color(paperShade))
+        left.fill(rect(-0.24, -0.26, 0.44, 0.39, 0.08, s), with: .color(paper))
+        left.draw(left.resolve(Text(verbatim: "1").font(.system(size: s * 0.3, weight: .black, design: .rounded)).foregroundStyle(ink)),
+                  at: p(-0.02, -0.07, s), anchor: .center)
+        var right = c
+        right.translateBy(x: 0.7 * s, y: 0.56 * s)
+        right.rotate(by: .degrees(12))
+        right.fill(rect(-0.2, -0.2, 0.44, 0.44, 0.08, s), with: .color(shadow))
+        right.fill(rect(-0.2, -0.26, 0.44, 0.44, 0.08, s), with: .color(redDark))
+        right.fill(rect(-0.2, -0.26, 0.44, 0.39, 0.08, s), with: .color(red))
+        right.draw(right.resolve(Text(verbatim: "2").font(.system(size: s * 0.3, weight: .black, design: .rounded)).foregroundStyle(paper)),
+                   at: p(0.02, -0.07, s), anchor: .center)
+        // 번개
+        let bolt: [(CGFloat, CGFloat)] = [(0.56, 0.02), (0.38, 0.42), (0.52, 0.42), (0.42, 0.8), (0.66, 0.34), (0.52, 0.34), (0.62, 0.02)]
+        c.fill(poly(bolt.map { ($0.0 + 0.015, $0.1 + 0.02) }, s), with: .color(shadow))
+        c.fill(poly(bolt, s), with: .color(goldLight))
+        c.fill(poly([(0.56, 0.02), (0.38, 0.42), (0.47, 0.42), (0.6, 0.02)], s), with: .color(Color.white.opacity(0.7)))
+    }
+
+    // MARK: 탭: 금테 보물 상자
+
+    private static func chest(_ c: inout GraphicsContext, _ s: CGFloat) {
+        c.fill(rect(0.1, 0.46, 0.84, 0.48, 0.06, s), with: .color(shadow))
+        // 몸통
+        c.fill(rect(0.06, 0.44, 0.88, 0.46, 0.06, s), with: .color(wood))
+        c.fill(rect(0.06, 0.74, 0.88, 0.16, 0.06, s), with: .color(woodDark))
+        // 뚜껑
+        var lid = Path()
+        lid.move(to: p(0.06, 0.46, s))
+        lid.addLine(to: p(0.06, 0.32, s))
+        lid.addQuadCurve(to: p(0.94, 0.32, s), control: p(0.5, 0.0, s))
+        lid.addLine(to: p(0.94, 0.46, s))
+        lid.closeSubpath()
+        c.fill(lid, with: .color(wood))
+        c.fill(rect(0.06, 0.4, 0.88, 0.07, 0.02, s), with: .color(woodDark))
+        // 금테
+        for x in [0.18, 0.74] as [CGFloat] {
+            c.fill(Path(CGRect(x: x * s, y: 0.14 * s, width: 0.08 * s, height: 0.76 * s)), with: .color(gold))
+            c.fill(Path(CGRect(x: (x + 0.05) * s, y: 0.14 * s, width: 0.03 * s, height: 0.76 * s)), with: .color(goldDark))
+        }
+        // 자물쇠
+        c.fill(rect(0.4, 0.38, 0.2, 0.22, 0.05, s), with: .color(gold))
+        c.fill(rect(0.4, 0.5, 0.2, 0.1, 0.03, s), with: .color(goldDark))
+        c.fill(circle(0.5, 0.47, 0.035, s), with: .color(woodDark))
+        sparkle(&c, s, x: 0.9, y: 0.12, r: 0.1)
+    }
+
+    // MARK: 더보기: 트로피
+
+    private static func trophy(_ c: inout GraphicsContext, _ s: CGFloat) {
+        // 손잡이
+        for flip in [false, true] {
+            var handle = Path()
+            let x0: CGFloat = flip ? 0.74 : 0.26
+            let x1: CGFloat = flip ? 0.94 : 0.06
+            handle.move(to: p(x0, 0.22, s))
+            handle.addCurve(to: p(x0, 0.5, s), control1: p(x1, 0.18, s), control2: p(x1, 0.48, s))
+            c.stroke(handle, with: .color(goldDark), style: StrokeStyle(lineWidth: max(1.5, s * 0.07), lineCap: .round))
+        }
+        // 잔
+        var cup = Path()
+        cup.move(to: p(0.22, 0.14, s))
+        cup.addLine(to: p(0.78, 0.14, s))
+        cup.addCurve(to: p(0.5, 0.62, s), control1: p(0.78, 0.46, s), control2: p(0.66, 0.6, s))
+        cup.addCurve(to: p(0.22, 0.14, s), control1: p(0.34, 0.6, s), control2: p(0.22, 0.46, s))
+        c.fill(cup, with: .color(gold))
+        c.fill(poly([(0.5, 0.14), (0.78, 0.14), (0.7, 0.44), (0.5, 0.62)], s), with: .color(goldDark.opacity(0.6)))
+        c.fill(rect(0.3, 0.2, 0.08, 0.26, 0.04, s), with: .color(goldLight.opacity(0.8)))
+        // 받침
+        c.fill(rect(0.44, 0.6, 0.12, 0.16, 0.02, s), with: .color(goldDark))
+        c.fill(rect(0.28, 0.76, 0.44, 0.08, 0.03, s), with: .color(gold))
+        c.fill(rect(0.22, 0.84, 0.56, 0.1, 0.04, s), with: .color(woodDark))
+        sparkle(&c, s, x: 0.5, y: 0.34, r: 0.1)
+    }
+
+    // MARK: 더보기: 종
+
+    private static func bell(_ c: inout GraphicsContext, _ s: CGFloat) {
+        var body = Path()
+        body.move(to: p(0.12, 0.76, s))
+        body.addQuadCurve(to: p(0.26, 0.6, s), control: p(0.24, 0.72, s))
+        body.addLine(to: p(0.26, 0.42, s))
+        body.addCurve(to: p(0.74, 0.42, s), control1: p(0.26, 0.1, s), control2: p(0.74, 0.1, s))
+        body.addLine(to: p(0.74, 0.6, s))
+        body.addQuadCurve(to: p(0.88, 0.76, s), control: p(0.76, 0.72, s))
+        body.closeSubpath()
+        c.fill(body, with: .color(gold))
+        c.fill(poly([(0.5, 0.2), (0.74, 0.42), (0.74, 0.6), (0.88, 0.76), (0.5, 0.76)], s), with: .color(goldDark.opacity(0.55)))
+        c.fill(rect(0.34, 0.3, 0.07, 0.3, 0.035, s), with: .color(goldLight.opacity(0.8)))
+        c.fill(rect(0.1, 0.74, 0.8, 0.08, 0.04, s), with: .color(goldDark))
+        c.fill(circle(0.5, 0.88, 0.08, s), with: .color(woodDark))
+        c.fill(circle(0.5, 0.12, 0.06, s), with: .color(goldDark))
+    }
+
+    // MARK: 더보기: 별
+
+    private static func bigStar(_ c: inout GraphicsContext, _ s: CGFloat) {
+        var points: [(CGFloat, CGFloat)] = []
+        for k in 0..<10 {
+            let angle = Double(k) * .pi / 5 - .pi / 2
+            let r: CGFloat = k % 2 == 0 ? 0.46 : 0.2
+            points.append((0.5 + r * CGFloat(cos(angle)), 0.54 + r * CGFloat(sin(angle))))
+        }
+        c.fill(poly(points.map { ($0.0 + 0.02, $0.1 + 0.03) }, s), with: .color(shadow))
+        c.fill(poly(points, s), with: .color(gold))
+        // 오른쪽 아래 그늘
+        var half: [(CGFloat, CGFloat)] = [(0.5, 0.54)]
+        half.append(contentsOf: points[2...6])
+        c.fill(poly(half, s), with: .color(goldDark.opacity(0.55)))
+        c.fill(poly([(0.5, 0.54), points[0], points[9], points[8]], s), with: .color(goldLight.opacity(0.7)))
     }
 
     private static func sparkle(_ c: inout GraphicsContext, _ s: CGFloat, x: CGFloat, y: CGFloat, r: CGFloat) {

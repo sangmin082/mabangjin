@@ -57,6 +57,7 @@ struct LevelMapView: View {
                 playButton
             }
             .toolbar(.hidden, for: .navigationBar)
+            .homeTabBar()
             .navigationDestination(item: $playing) { level in
                 GameScreen(mode: .level(level))
             }

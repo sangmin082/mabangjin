@@ -2,31 +2,26 @@ import SwiftUI
 
 /// 앱의 뿌리: 맨 아래 탭 네 개 (스테이지 지도, 퍼즐, 대전, 더보기)
 struct HomeView: View {
-    @State private var tab = Tab.stages
+    @State private var router = TabRouter()
     @ObservedObject private var ads = Ads.shared
     @ObservedObject private var store = Store.shared
 
     enum Tab: Hashable { case stages, puzzles, versus, more }
 
     var body: some View {
-        TabView(selection: $tab) {
+        @Bindable var router = router
+        // 시스템 탭 막대는 숨기고, 각 탭 첫 화면에 직접 그린 탭 막대(HomeTabBar)를 붙인다
+        TabView(selection: $router.tab) {
             LevelMapView()
-                .tabBarStyle()
-                .tabItem { Label("스테이지", systemImage: "map.fill") }
                 .tag(Tab.stages)
             PuzzlesView()
-                .tabBarStyle()
-                .tabItem { Label("퍼즐", systemImage: "square.grid.3x3.fill") }
                 .tag(Tab.puzzles)
-            NavigationStack { VersusView() }
-                .tabBarStyle()
-                .tabItem { Label("대전", systemImage: "person.2.fill") }
+            NavigationStack { VersusView().homeTabBar() }
                 .tag(Tab.versus)
             MoreView()
-                .tabBarStyle()
-                .tabItem { Label("더보기", systemImage: "ellipsis.circle.fill") }
                 .tag(Tab.more)
         }
+        .environment(router)
         .tint(Theme.gold)
         .task {
             store.start()
@@ -42,15 +37,6 @@ struct HomeView: View {
         .alert("복원할 구매가 없습니다", isPresented: $store.nothingToRestore) {
             Button("확인", role: .cancel) {}
         }
-    }
-}
-
-private extension View {
-    /// 탭 막대: 밤색 바탕에 금색 선택
-    func tabBarStyle() -> some View {
-        toolbarBackground(Theme.slate, for: .tabBar)
-            .toolbarBackground(.visible, for: .tabBar)
-            .toolbarColorScheme(.dark, for: .tabBar)
     }
 }
 
@@ -155,6 +141,7 @@ struct PuzzlesView: View {
                 }
             }
             .toolbar(.hidden, for: .navigationBar)
+            .homeTabBar()
             .onAppear { statsTick += 1 }
         }
     }
@@ -351,6 +338,7 @@ struct MoreView: View {
                 }
             }
             .toolbar(.hidden, for: .navigationBar)
+            .homeTabBar()
             .sheet(isPresented: $showRules) { RulesView() }
             .onAppear { tick += 1 }
         }

@@ -1,11 +1,14 @@
 import XCTest
 
 /// 홈은 맨 아래 탭 네 개로 나뉜다: 0 스테이지, 1 퍼즐, 2 대전, 3 더보기.
-/// 탭 이름은 언어마다 다르므로 순서로 고른다.
+/// 탭 막대는 직접 그린 것이라 tab-0 ~ tab-3 식별자로 고른다.
 extension XCUIApplication {
     func selectTab(_ index: Int) {
-        let button = tabBars.buttons.element(boundBy: index)
-        if button.waitForExistence(timeout: 10) { button.tap() }
+        let query = buttons.matching(identifier: "tab-\(index)")
+        guard query.firstMatch.waitForExistence(timeout: 10) else { return }
+        // 탭마다 막대가 하나씩 있으므로 화면에 보이는 것을 누른다
+        let button = query.allElementsBoundByIndex.first { $0.isHittable } ?? query.firstMatch
+        button.tap()
     }
 
     /// 버튼이 다른 탭에 있으면 그 탭으로 옮긴다.
