@@ -218,7 +218,7 @@ def upload_screenshots(localization_id, files, display_type="APP_IPHONE_67"):
             continue
         committed = call("PATCH", f"/v1/appScreenshots/{shot['id']}", soft=True, body={"data": {
             "type": "appScreenshots", "id": shot["id"],
-            "attributes": {"uploaded": True, **({"sourceFileChecksum": hashlib.md5(blob).hexdigest()} if checksum else {})},
+            "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(blob).hexdigest()},
         }})
         if committed is not None:
             done += 1
