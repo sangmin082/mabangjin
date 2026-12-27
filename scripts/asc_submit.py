@@ -30,6 +30,33 @@ def enable_game_center(app_id, version_id):
     summary(f"- Game Center: 이 버전에 켬 {'완료' if version_gc else '**실패**'}")
 
 
+def add_game_center_items(app_id, submission_id):
+    """심사를 기다리는 순위표와 업적 버전을 같은 제출 건에 넣는다."""
+    detail = ((call("GET", f"/v1/apps/{app_id}/gameCenterDetail", soft=True) or {}).get("data") or {}).get("id")
+    if not detail:
+        return
+    for kind, label in (("gameCenterLeaderboards", "순위표"), ("gameCenterAchievements", "업적")):
+        listed = call("GET", f"/v1/gameCenterDetails/{detail}/{kind}", {"limit": 200}, soft=True) or {}
+        added = failed = 0
+        for item in listed.get("data", []):
+            versions = call("GET", f"/v2/{kind}/{item['id']}/versions", {"limit": 10}, soft=True) or {}
+            for version in versions.get("data", []):
+                if version["attributes"].get("state") != "PREPARE_FOR_SUBMISSION":
+                    continue
+                relation = "gameCenterLeaderboardVersion" if kind == "gameCenterLeaderboards" else "gameCenterAchievementVersion"
+                ok = call("POST", "/v1/reviewSubmissionItems", soft=True, body={"data": {
+                    "type": "reviewSubmissionItems",
+                    "relationships": {
+                        "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": submission_id}},
+                        relation: {"data": {"type": version["type"], "id": version["id"]}},
+                    }}})
+                if ok is None:
+                    failed += 1
+                else:
+                    added += 1
+        summary(f"- Game Center {label}: {added}개 제출 건에 넣음" + (f", **{failed}개 실패**" if failed else ""))
+
+
 def main():
     meta = json.load(open("store/metadata.json"))
     apps = call("GET", "/v1/apps", {"filter[bundleId]": meta["bundle_id"]})["data"]
@@ -80,6 +107,7 @@ def main():
         if added is None:
             summary("- 앱 제출: **버전을 제출 건에 넣지 못함 — 위 로그의 이유를 확인** (대개 앱 개인정보 보호 미신고)")
             sys.exit(1)
+    add_game_center_items(app_id, submission_id)
     done = call("PATCH", f"/v1/reviewSubmissions/{submission_id}", soft=True, body={"data": {
         "type": "reviewSubmissions", "id": submission_id, "attributes": {"submitted": True}}})
     if done is None:
