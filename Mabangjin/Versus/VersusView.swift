@@ -65,15 +65,12 @@ struct VersusView: View {
                 PlayerBadge(initial: myName.isEmpty ? String(localized: "나") : String(myName.prefix(1)).uppercased(),
                             color: Theme.gold, searching: false)
                     .frame(maxWidth: .infinity)
-                ZStack {
-                    MenuArtView(icon: .tabVersus)
-                        .frame(width: 64, height: 64)
-                        .opacity(0.35)
-                    Text(verbatim: "VS")
-                        .font(.system(size: 30, weight: .black, design: .serif))
-                        .foregroundStyle(Theme.gold)
-                        .shadow(color: Theme.gold.opacity(0.6), radius: 10)
-                }
+                Text(verbatim: "VS")
+                    .font(.system(size: 32, weight: .black, design: .serif))
+                    .italic()
+                    .foregroundStyle(LinearGradient(colors: [Theme.gold, Theme.vermilion], startPoint: .leading, endPoint: .trailing))
+                    .shadow(color: Theme.gold.opacity(0.5), radius: 10)
+                    .frame(width: 64)
                 PlayerBadge(initial: "?", color: Theme.vermilion, searching: session.phase == .searching)
                     .frame(maxWidth: .infinity)
             }
@@ -136,7 +133,7 @@ struct VersusView: View {
                             Capsule().fill(Theme.slot)
                             Capsule()
                                 .fill(RankMedal.color(next))
-                                .frame(width: max(8, geo.size.width * CGFloat(wins - tier.wins) / CGFloat(next.wins - tier.wins)))
+                                .frame(width: geo.size.width * CGFloat(wins - tier.wins) / CGFloat(next.wins - tier.wins))
                         }
                     }
                     .frame(height: 8)
