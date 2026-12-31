@@ -214,8 +214,10 @@ final class PlaythroughTests: XCTestCase {
         XCTAssertTrue(element("result").waitForExistence(timeout: 5), "힌트로 끝나지 않음")
         XCTAssertTrue(element("share-result").waitForExistence(timeout: 5), "공유 버튼 없음")
         shot("26-daily-share")
-        element("share-result").tap()
-        sleep(2)
+        let share = app.buttons.matching(identifier: "share-result").firstMatch
+        share.tap()
+        // 공유 시트는 다른 프로세스라 앱 요소로 찾지 못할 수 있어, 화면만 남긴다
+        sleep(3)
         shot("27-share-sheet")
     }
 
