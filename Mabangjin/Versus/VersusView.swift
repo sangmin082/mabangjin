@@ -331,7 +331,7 @@ private struct PlayerBadge: View {
                 .font(.system(size: 30, weight: .black, design: .rounded))
                 .lineLimit(1)
                 .minimumScaleFactor(0.45)
-                .padding(.horizontal, 8)
+                .frame(width: 60)
                 .foregroundStyle(color)
         }
         .frame(height: 88)
