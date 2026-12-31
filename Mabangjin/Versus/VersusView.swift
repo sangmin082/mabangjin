@@ -329,6 +329,9 @@ private struct PlayerBadge: View {
                 .shadow(color: color.opacity(0.4), radius: 10)
             Text(verbatim: initial)
                 .font(.system(size: 30, weight: .black, design: .rounded))
+                .lineLimit(1)
+                .minimumScaleFactor(0.45)
+                .padding(.horizontal, 8)
                 .foregroundStyle(color)
         }
         .frame(height: 88)

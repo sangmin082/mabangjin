@@ -2350,13 +2350,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Siguiente puzle"
+            "value": "Siguiente"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nächstes Rätsel"
+            "value": "Weiter"
           }
         }
       }

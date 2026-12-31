@@ -156,7 +156,7 @@
   "걸린 시간 %@": "Tiempo: %@",
   "한 시간이 모두 흘렀습니다. 판은 사라집니다": "Se acabó la hora. El tablero desaparece",
   "힌트 %lld번": "%lld pistas",
-  "다음 퍼즐": "Siguiente puzle",
+  "다음 퍼즐": "Siguiente",
   "새 판": "Nuevo tablero",
   "다시 도전": "Reintentar",
   "홈으로": "Inicio",
@@ -190,30 +190,108 @@
  },
  "gamecenter": {
   "leaderboards": {
-   "com.mabangjin.game.stars": {"name": "Estrellas conseguidas", "suffix": " estrellas", "suffix_one": " estrella"},
-   "com.mabangjin.game.stages": {"name": "Niveles superados", "suffix": " niveles", "suffix_one": " nivel"},
-   "com.mabangjin.game.wins": {"name": "Victorias en duelos", "suffix": " victorias", "suffix_one": " victoria"},
-   "com.mabangjin.game.weekly": {"name": "Reto semanal", "suffix": "", "suffix_one": ""}
+   "com.mabangjin.game.stars": {
+    "name": "Estrellas conseguidas",
+    "suffix": " estrellas",
+    "suffix_one": " estrella"
+   },
+   "com.mabangjin.game.stages": {
+    "name": "Niveles superados",
+    "suffix": " niveles",
+    "suffix_one": " nivel"
+   },
+   "com.mabangjin.game.wins": {
+    "name": "Victorias en duelos",
+    "suffix": " victorias",
+    "suffix_one": " victoria"
+   },
+   "com.mabangjin.game.weekly": {
+    "name": "Reto semanal",
+    "suffix": "",
+    "suffix_one": ""
+   }
   },
   "achievements": {
-   "com.mabangjin.game.ach.stage1": ["Primeros pasos", "Supera tu primer nivel", "Superaste tu primer nivel"],
-   "com.mabangjin.game.ach.stages10": ["Más allá de la pradera", "Supera 10 niveles", "Superaste 10 niveles"],
-   "com.mabangjin.game.ach.stages50": ["Explorador veterano", "Supera 50 niveles", "Superaste 50 niveles"],
-   "com.mabangjin.game.ach.stages100": ["Cien pasos", "Supera 100 niveles", "Superaste 100 niveles"],
-   "com.mabangjin.game.ach.stages300": ["En lo alto de la torre", "Supera los 300 niveles", "Superaste los 300 niveles"],
-   "com.mabangjin.game.ach.stars100": ["Coleccionista de estrellas", "Consigue 100 estrellas", "Conseguiste 100 estrellas"],
-   "com.mabangjin.game.ach.stars450": ["Constelación", "Consigue 450 estrellas", "Conseguiste 450 estrellas"],
-   "com.mabangjin.game.ach.stars900": ["Dueño del cielo nocturno", "Consigue las 900 estrellas", "Conseguiste las 900 estrellas"],
-   "com.mabangjin.game.ach.streak7": ["Toda la semana", "Resuelve el puzle del día 7 días seguidos", "Resolviste el puzle del día 7 días seguidos"],
-   "com.mabangjin.game.ach.streak30": ["Un mes de hábito", "Resuelve el puzle del día 30 días seguidos", "Resolviste el puzle del día 30 días seguidos"],
-   "com.mabangjin.game.ach.trial": ["Prueba superada", "Supera la Prueba", "Superaste la Prueba"],
-   "com.mabangjin.game.ach.win1": ["Primera victoria", "Gana un duelo 1:1", "Ganaste tu primer duelo 1:1"],
-   "com.mabangjin.game.ach.win10": ["Maestro del duelo", "Gana 10 duelos 1:1", "Ganaste 10 duelos 1:1"],
-   "com.mabangjin.game.ach.weekly1": ["Retador de la semana", "Resuelve los cinco puzles del Reto semanal", "Resolviste los cinco puzles del Reto semanal"]
+   "com.mabangjin.game.ach.stage1": [
+    "Primeros pasos",
+    "Supera tu primer nivel",
+    "Superaste tu primer nivel"
+   ],
+   "com.mabangjin.game.ach.stages10": [
+    "Más allá de la pradera",
+    "Supera 10 niveles",
+    "Superaste 10 niveles"
+   ],
+   "com.mabangjin.game.ach.stages50": [
+    "Explorador veterano",
+    "Supera 50 niveles",
+    "Superaste 50 niveles"
+   ],
+   "com.mabangjin.game.ach.stages100": [
+    "Cien pasos",
+    "Supera 100 niveles",
+    "Superaste 100 niveles"
+   ],
+   "com.mabangjin.game.ach.stages300": [
+    "En lo alto de la torre",
+    "Supera los 300 niveles",
+    "Superaste los 300 niveles"
+   ],
+   "com.mabangjin.game.ach.stars100": [
+    "Coleccionista de estrellas",
+    "Consigue 100 estrellas",
+    "Conseguiste 100 estrellas"
+   ],
+   "com.mabangjin.game.ach.stars450": [
+    "Constelación",
+    "Consigue 450 estrellas",
+    "Conseguiste 450 estrellas"
+   ],
+   "com.mabangjin.game.ach.stars900": [
+    "Dueño del cielo nocturno",
+    "Consigue las 900 estrellas",
+    "Conseguiste las 900 estrellas"
+   ],
+   "com.mabangjin.game.ach.streak7": [
+    "Toda la semana",
+    "Resuelve el puzle del día 7 días seguidos",
+    "Resolviste el puzle del día 7 días seguidos"
+   ],
+   "com.mabangjin.game.ach.streak30": [
+    "Un mes de hábito",
+    "Resuelve el puzle del día 30 días seguidos",
+    "Resolviste el puzle del día 30 días seguidos"
+   ],
+   "com.mabangjin.game.ach.trial": [
+    "Prueba superada",
+    "Supera la Prueba",
+    "Superaste la Prueba"
+   ],
+   "com.mabangjin.game.ach.win1": [
+    "Primera victoria",
+    "Gana un duelo 1:1",
+    "Ganaste tu primer duelo 1:1"
+   ],
+   "com.mabangjin.game.ach.win10": [
+    "Maestro del duelo",
+    "Gana 10 duelos 1:1",
+    "Ganaste 10 duelos 1:1"
+   ],
+   "com.mabangjin.game.ach.weekly1": [
+    "Retador de la semana",
+    "Resuelve los cinco puzles del Reto semanal",
+    "Resolviste los cinco puzles del Reto semanal"
+   ]
   }
  },
  "iap": {
-  "com.mabangjin.game.removeads": {"name": "Quitar anuncios", "description": "Quita todos los anuncios; pistas sin anuncios"},
-  "com.mabangjin.game.hints20": {"name": "Paquete de pistas", "description": "Recibe 20 pistas al instante"}
+  "com.mabangjin.game.removeads": {
+   "name": "Quitar anuncios",
+   "description": "Quita todos los anuncios; pistas sin anuncios"
+  },
+  "com.mabangjin.game.hints20": {
+   "name": "Paquete de pistas",
+   "description": "Recibe 20 pistas al instante"
+  }
  }
 }

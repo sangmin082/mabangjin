@@ -156,7 +156,7 @@
   "걸린 시간 %@": "Zeit %@",
   "한 시간이 모두 흘렀습니다. 판은 사라집니다": "Die Stunde ist um. Das Brett verschwindet",
   "힌트 %lld번": "%lld Hinweise",
-  "다음 퍼즐": "Nächstes Rätsel",
+  "다음 퍼즐": "Weiter",
   "새 판": "Neues Brett",
   "다시 도전": "Nochmal",
   "홈으로": "Zum Start",
@@ -190,30 +190,108 @@
  },
  "gamecenter": {
   "leaderboards": {
-   "com.mabangjin.game.stars": {"name": "Gesammelte Sterne", "suffix": " Sterne", "suffix_one": " Stern"},
-   "com.mabangjin.game.stages": {"name": "Geschaffte Stufen", "suffix": " Stufen", "suffix_one": " Stufe"},
-   "com.mabangjin.game.wins": {"name": "Duell-Siege", "suffix": " Siege", "suffix_one": " Sieg"},
-   "com.mabangjin.game.weekly": {"name": "Wochen-Challenge", "suffix": "", "suffix_one": ""}
+   "com.mabangjin.game.stars": {
+    "name": "Gesammelte Sterne",
+    "suffix": " Sterne",
+    "suffix_one": " Stern"
+   },
+   "com.mabangjin.game.stages": {
+    "name": "Geschaffte Stufen",
+    "suffix": " Stufen",
+    "suffix_one": " Stufe"
+   },
+   "com.mabangjin.game.wins": {
+    "name": "Duell-Siege",
+    "suffix": " Siege",
+    "suffix_one": " Sieg"
+   },
+   "com.mabangjin.game.weekly": {
+    "name": "Wochen-Challenge",
+    "suffix": "",
+    "suffix_one": ""
+   }
   },
   "achievements": {
-   "com.mabangjin.game.ach.stage1": ["Erste Schritte", "Schaffe deine erste Stufe", "Du hast deine erste Stufe geschafft"],
-   "com.mabangjin.game.ach.stages10": ["Über die Wiese", "Schaffe 10 Stufen", "Du hast 10 Stufen geschafft"],
-   "com.mabangjin.game.ach.stages50": ["Alter Hase", "Schaffe 50 Stufen", "Du hast 50 Stufen geschafft"],
-   "com.mabangjin.game.ach.stages100": ["Hundert Schritte", "Schaffe 100 Stufen", "Du hast 100 Stufen geschafft"],
-   "com.mabangjin.game.ach.stages300": ["Spitze des Turms", "Schaffe alle 300 Stufen", "Du hast alle 300 Stufen geschafft"],
-   "com.mabangjin.game.ach.stars100": ["Sternensammler", "Sammle 100 Sterne", "Du hast 100 Sterne gesammelt"],
-   "com.mabangjin.game.ach.stars450": ["Sternbild", "Sammle 450 Sterne", "Du hast 450 Sterne gesammelt"],
-   "com.mabangjin.game.ach.stars900": ["Herr des Nachthimmels", "Sammle alle 900 Sterne", "Du hast alle 900 Sterne gesammelt"],
-   "com.mabangjin.game.ach.streak7": ["Die ganze Woche", "Löse das Tagesrätsel 7 Tage in Folge", "Du hast das Tagesrätsel 7 Tage in Folge gelöst"],
-   "com.mabangjin.game.ach.streak30": ["Ein Monat voller Routine", "Löse das Tagesrätsel 30 Tage in Folge", "Du hast das Tagesrätsel 30 Tage in Folge gelöst"],
-   "com.mabangjin.game.ach.trial": ["Prüfung bestanden", "Bestehe die Prüfung", "Du hast die Prüfung bestanden"],
-   "com.mabangjin.game.ach.win1": ["Erster Sieg", "Gewinne ein 1:1-Duell", "Du hast dein erstes 1:1-Duell gewonnen"],
-   "com.mabangjin.game.ach.win10": ["Duell-Meister", "Gewinne 10 1:1-Duelle", "Du hast 10 1:1-Duelle gewonnen"],
-   "com.mabangjin.game.ach.weekly1": ["Herausforderung der Woche", "Löse alle fünf Rätsel der Wochen-Challenge", "Du hast alle fünf Rätsel der Wochen-Challenge gelöst"]
+   "com.mabangjin.game.ach.stage1": [
+    "Erste Schritte",
+    "Schaffe deine erste Stufe",
+    "Du hast deine erste Stufe geschafft"
+   ],
+   "com.mabangjin.game.ach.stages10": [
+    "Über die Wiese",
+    "Schaffe 10 Stufen",
+    "Du hast 10 Stufen geschafft"
+   ],
+   "com.mabangjin.game.ach.stages50": [
+    "Alter Hase",
+    "Schaffe 50 Stufen",
+    "Du hast 50 Stufen geschafft"
+   ],
+   "com.mabangjin.game.ach.stages100": [
+    "Hundert Schritte",
+    "Schaffe 100 Stufen",
+    "Du hast 100 Stufen geschafft"
+   ],
+   "com.mabangjin.game.ach.stages300": [
+    "Spitze des Turms",
+    "Schaffe alle 300 Stufen",
+    "Du hast alle 300 Stufen geschafft"
+   ],
+   "com.mabangjin.game.ach.stars100": [
+    "Sternensammler",
+    "Sammle 100 Sterne",
+    "Du hast 100 Sterne gesammelt"
+   ],
+   "com.mabangjin.game.ach.stars450": [
+    "Sternbild",
+    "Sammle 450 Sterne",
+    "Du hast 450 Sterne gesammelt"
+   ],
+   "com.mabangjin.game.ach.stars900": [
+    "Herr des Nachthimmels",
+    "Sammle alle 900 Sterne",
+    "Du hast alle 900 Sterne gesammelt"
+   ],
+   "com.mabangjin.game.ach.streak7": [
+    "Die ganze Woche",
+    "Löse das Tagesrätsel 7 Tage in Folge",
+    "Du hast das Tagesrätsel 7 Tage in Folge gelöst"
+   ],
+   "com.mabangjin.game.ach.streak30": [
+    "Ein Monat voller Routine",
+    "Löse das Tagesrätsel 30 Tage in Folge",
+    "Du hast das Tagesrätsel 30 Tage in Folge gelöst"
+   ],
+   "com.mabangjin.game.ach.trial": [
+    "Prüfung bestanden",
+    "Bestehe die Prüfung",
+    "Du hast die Prüfung bestanden"
+   ],
+   "com.mabangjin.game.ach.win1": [
+    "Erster Sieg",
+    "Gewinne ein 1:1-Duell",
+    "Du hast dein erstes 1:1-Duell gewonnen"
+   ],
+   "com.mabangjin.game.ach.win10": [
+    "Duell-Meister",
+    "Gewinne 10 1:1-Duelle",
+    "Du hast 10 1:1-Duelle gewonnen"
+   ],
+   "com.mabangjin.game.ach.weekly1": [
+    "Herausforderung der Woche",
+    "Löse alle fünf Rätsel der Wochen-Challenge",
+    "Du hast alle fünf Rätsel der Wochen-Challenge gelöst"
+   ]
   }
  },
  "iap": {
-  "com.mabangjin.game.removeads": {"name": "Werbung entfernen", "description": "Keine Werbung mehr, Hinweise ohne Werbung"},
-  "com.mabangjin.game.hints20": {"name": "Hinweispaket", "description": "Sofort 20 Hinweise erhalten"}
+  "com.mabangjin.game.removeads": {
+   "name": "Werbung entfernen",
+   "description": "Keine Werbung mehr, Hinweise ohne Werbung"
+  },
+  "com.mabangjin.game.hints20": {
+   "name": "Hinweispaket",
+   "description": "Sofort 20 Hinweise erhalten"
+  }
  }
 }
