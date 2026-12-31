@@ -21,10 +21,10 @@ extension XCUIApplication {
         default: break
         }
         let tab: Int
-        if ["menu-daily", "menu-stage", "menu-free", "menu-trial", "record"].contains(id)
+        if ["menu-daily", "menu-weekly", "weekly-leaderboard", "menu-stage", "menu-free", "menu-trial", "record"].contains(id)
             || id.hasPrefix("size-") || id.hasPrefix("difficulty-") {
             tab = 1
-        } else if ["menu-rules", "remove-ads", "restore"].contains(id) {
+        } else if ["menu-rules", "remove-ads", "restore", "buy-hints"].contains(id) {
             tab = 3
         } else {
             return false

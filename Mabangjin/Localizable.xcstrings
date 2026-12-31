@@ -1,6 +1,22 @@
 {
   "sourceLanguage": "ko",
   "strings": {
+    "%lld/%lld 완료": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/%lld done"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/%lld 완료"
+          }
+        }
+      }
+    },
     "%lld개 풀이": {
       "localizations": {
         "en": {
@@ -93,6 +109,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld단계가 기다리고 있어요"
+          }
+        }
+      }
+    },
+    "%lld일 남음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld days left"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld일 남음"
+          }
+        }
+      }
+    },
+    "%lld초 더 하기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld more seconds"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld초 더 하기"
           }
         }
       }
@@ -401,6 +449,22 @@
         }
       }
     },
+    "걸린 시간": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "걸린 시간"
+          }
+        }
+      }
+    },
     "걸린 시간 %@": {
       "localizations": {
         "en": {
@@ -413,6 +477,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "걸린 시간 %@"
+          }
+        }
+      }
+    },
+    "결과 공유": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share Result"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "결과 공유"
           }
         }
       }
@@ -445,6 +525,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "고대 유적"
+          }
+        }
+      }
+    },
+    "광고 보고 %lld초 더": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch an ad for %lld more seconds"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "광고 보고 %lld초 더"
           }
         }
       }
@@ -513,18 +609,18 @@
         }
       }
     },
-    "광고를 보고 힌트 %lld개를 받을까요?": {
+    "광고를 보면 힌트 %lld개, 힌트 묶음을 사면 %lld개를 받습니다": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Watch an ad to get %lld hints?"
+            "value": "Watch an ad for %lld hints, or buy a hint pack for %lld"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "광고를 보고 힌트 %lld개를 받을까요?"
+            "value": "광고를 보면 힌트 %lld개, 힌트 묶음을 사면 %lld개를 받습니다"
           }
         }
       }
@@ -753,6 +849,22 @@
         }
       }
     },
+    "다섯 판 합계 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Five-puzzle total %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다섯 판 합계 %@"
+          }
+        }
+      }
+    },
     "다시 도전": {
       "localizations": {
         "en": {
@@ -977,6 +1089,22 @@
         }
       }
     },
+    "마방진 오늘의 퍼즐 #%lld: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mabangjin Daily Puzzle #%lld: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마방진 오늘의 퍼즐 #%lld: %@"
+          }
+        }
+      }
+    },
     "마방진 완성": {
       "localizations": {
         "en": {
@@ -989,6 +1117,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "마방진 완성"
+          }
+        }
+      }
+    },
+    "마방진 주간 챌린지 다섯 판: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mabangjin Weekly Challenge, five puzzles: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마방진 주간 챌린지 다섯 판: %@"
           }
         }
       }
@@ -1037,6 +1181,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "먼저 완성하면 승리"
+          }
+        }
+      }
+    },
+    "모두 같은 퍼즐 다섯 판, 합계 시간으로 순위": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The same five puzzles for everyone, ranked by total time"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모두 같은 퍼즐 다섯 판, 합계 시간으로 순위"
           }
         }
       }
@@ -1697,6 +1857,38 @@
         }
       }
     },
+    "이번 주 완료, 합계 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done this week, total %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이번 주 완료, 합계 %@"
+          }
+        }
+      }
+    },
+    "이어 풀기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이어 풀기"
+          }
+        }
+      }
+    },
     "자유 작성": {
       "localizations": {
         "en": {
@@ -1757,6 +1949,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "정상"
+          }
+        }
+      }
+    },
+    "주간 챌린지": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly Challenge"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "주간 챌린지"
+          }
+        }
+      }
+    },
+    "주간 챌린지 완료": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly Challenge Complete"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "주간 챌린지 완료"
           }
         }
       }
@@ -2321,6 +2545,22 @@
         }
       }
     },
+    "합계 시간": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total time"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "합계 시간"
+          }
+        }
+      }
+    },
     "합계 읽기": {
       "localizations": {
         "en": {
@@ -2465,6 +2705,38 @@
         }
       }
     },
+    "힌트 %lld개 구매": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buy %lld Hints"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "힌트 %lld개 구매"
+          }
+        }
+      }
+    },
+    "힌트 %lld개를 바로 받습니다. 지금 %lld개 남음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get %lld hints right away. You have %lld left"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "힌트 %lld개를 바로 받습니다. 지금 %lld개 남음"
+          }
+        }
+      }
+    },
     "힌트 %lld번": {
       "localizations": {
         "en": {
@@ -2493,6 +2765,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "힌트 +%lld"
+          }
+        }
+      }
+    },
+    "힌트 묶음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hint Pack"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "힌트 묶음"
+          }
+        }
+      }
+    },
+    "힌트를 다 썼습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're out of hints"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "힌트를 다 썼습니다"
           }
         }
       }

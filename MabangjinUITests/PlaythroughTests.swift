@@ -203,6 +203,42 @@ final class PlaythroughTests: XCTestCase {
         shot("13-daily")
     }
 
+    /// 오늘의 퍼즐을 힌트로 끝내면 결과 공유 버튼이 나온다
+    func testDailyShare() {
+        tap("menu-daily")
+        let board = readBoard(6)
+        for _ in 0...(board.filter { $0 == 0 }.count + 1) {
+            if element("result").exists { break }
+            tap("hint")
+        }
+        XCTAssertTrue(element("result").waitForExistence(timeout: 5), "힌트로 끝나지 않음")
+        XCTAssertTrue(element("share-result").waitForExistence(timeout: 5), "공유 버튼 없음")
+        shot("26-daily-share")
+        element("share-result").tap()
+        sleep(2)
+        shot("27-share-sheet")
+    }
+
+    /// 주간 챌린지: 첫 판(4×4)을 힌트로 끝내면 다음 판으로 넘어가고, 카드에 1/5가 남는다
+    func testWeeklyChallenge() {
+        tap("menu-weekly")
+        let board = readBoard(4)
+        XCTAssertTrue(element("title").label.contains("1/5"), element("title").label)
+        let blanks = board.filter { $0 == 0 }.count
+        for _ in 0...(blanks + 1) {
+            if element("result").exists { break }
+            tap("hint")
+        }
+        XCTAssertTrue(element("result").waitForExistence(timeout: 5), "힌트로 끝나지 않음")
+        shot("24-weekly-solved")
+        tap("next")
+        _ = readBoard(5)
+        XCTAssertTrue(element("title").label.contains("2/5"), element("title").label)
+        tap("back")
+        XCTAssertTrue(app.buttons["menu-weekly"].waitForExistence(timeout: 5))
+        shot("25-weekly-card")
+    }
+
     /// 스테이지: 1단계를 일부러 틀려 하트를 잃고, 다시 도전해 별을 받은 뒤 2단계로
     func testStagesHeartsAndStars() {
         tap("menu-levels")

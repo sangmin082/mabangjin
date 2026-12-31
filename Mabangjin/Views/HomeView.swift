@@ -97,7 +97,7 @@ private struct CardTitle: View {
 }
 
 /// 3×3 마방진 미니 그림
-private struct MiniSquare: View {
+struct MiniSquare: View {
     var cell: CGFloat = 16
 
     var body: some View {
@@ -138,6 +138,7 @@ struct PuzzlesView: View {
                             .padding(.top, 20)
                             .padding(.bottom, 8)
                         daily
+                        weekly
                         practice
                         HStack(spacing: 12) {
                             free
@@ -181,6 +182,84 @@ struct PuzzlesView: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("menu-daily")
+    }
+
+    // MARK: 주간 챌린지
+
+    private var weekly: some View {
+        _ = statsTick
+        let week = Weekly.week()
+        let total = Weekly.total(week: week)
+        let next = Weekly.nextIndex(week: week)
+        return Card {
+            VStack(alignment: .leading, spacing: 14) {
+                CardTitle(icon: .weekly, title: "주간 챌린지", detail: weeklyDetail(total: total), chevron: false)
+                    .accessibilityElement(children: .combine)
+                HStack(spacing: 6) {
+                    ForEach(0..<Weekly.count, id: \.self) { index in
+                        let spec = Weekly.spec(index)
+                        let done = Weekly.seconds(week: week, index: index) != nil
+                        Text(verbatim: "\(spec.n)×\(spec.n)")
+                            .font(.caption.weight(.semibold))
+                            .monospacedDigit()
+                            .foregroundStyle(done ? Theme.ink : (index == next ? Theme.gold : Theme.textSoft))
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 7)
+                            .background(
+                                Capsule().fill(done ? Theme.gold : Theme.slot)
+                            )
+                            .overlay(Capsule().strokeBorder(index == next ? Theme.gold : .clear, lineWidth: 1))
+                    }
+                }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text("\(Weekly.solvedCount(week: week))/\(Weekly.count) 완료"))
+                HStack(alignment: .center) {
+                    Text("\(daysLeft)일 남음")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.textSoft)
+                    Spacer()
+                    Button {
+                        GameCenter.showWeekly()
+                    } label: {
+                        Image(systemName: "list.number")
+                            .font(.system(.body, weight: .bold))
+                            .foregroundStyle(Theme.gold)
+                            .frame(width: 44, height: 44)
+                            .background(Circle().fill(Theme.slot))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(Text("순위표"))
+                    .accessibilityIdentifier("weekly-leaderboard")
+                    if let next {
+                        NavigationLink {
+                            GameScreen(mode: .weekly(week: week, index: next))
+                        } label: {
+                            HStack(spacing: 6) {
+                                Image(systemName: "play.fill")
+                                Text(next == 0 ? "시작" : "이어 풀기")
+                            }
+                            .font(.system(.body, weight: .bold))
+                            .foregroundStyle(Theme.ink)
+                            .padding(.horizontal, 22)
+                            .padding(.vertical, 12)
+                            .background(Capsule().fill(Theme.gold))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("menu-weekly")
+                    }
+                }
+            }
+        }
+    }
+
+    private func weeklyDetail(total: Int?) -> LocalizedStringKey {
+        if let total { return "이번 주 완료, 합계 \(clock(total))" }
+        return "모두 같은 퍼즐 다섯 판, 합계 시간으로 순위"
+    }
+
+    private var daysLeft: Int {
+        let seconds = Weekly.weekEnd().timeIntervalSinceNow
+        return max(1, Int((seconds / 86_400).rounded(.up)))
     }
 
     private var practice: some View {
@@ -477,6 +556,31 @@ struct MoreView: View {
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Theme.gold)
                 }
+            }
+            hintPack
+        }
+    }
+
+    /// 힌트 묶음 (소모성): 광고를 보지 않고 힌트를 바로 받는다
+    private var hintPack: some View {
+        _ = store.hintsAdded
+        return Card {
+            VStack(alignment: .leading, spacing: 14) {
+                CardTitle(icon: .hintPack, title: "힌트 묶음",
+                          detail: "힌트 \(Store.hintPackAmount)개를 바로 받습니다. 지금 \(HintBank.credits)개 남음", chevron: false)
+                Button {
+                    Task { await store.buyHints() }
+                } label: {
+                    HStack(spacing: 8) {
+                        Text("힌트 \(Store.hintPackAmount)개 구매")
+                        if let product = store.hintPack {
+                            Text(verbatim: product.displayPrice)
+                        }
+                    }
+                }
+                .buttonStyle(GoldButtonStyle())
+                .disabled(store.busy)
+                .accessibilityIdentifier("buy-hints")
             }
         }
     }

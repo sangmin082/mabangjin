@@ -91,6 +91,9 @@ struct GameScreen: View {
             if outcome == .solved {
                 GameCenter.sync()
                 Reminders.askOnceAfterSuccess()
+                if case let .weekly(week, _) = model.mode, let total = Weekly.total(week: week) {
+                    GameCenter.submitWeekly(seconds: total)
+                }
             }
         }
         .confirmationDialog("지금 나가면 이번 대전은 패배로 기록됩니다", isPresented: $confirmResign,
@@ -101,10 +104,24 @@ struct GameScreen: View {
             }
             Button("취소", role: .cancel) {}
         }
-        .confirmationDialog("광고를 보고 힌트 \(HintBank.reward)개를 받을까요?", isPresented: $confirmHintAd,
-                            titleVisibility: .visible) {
+        .confirmationDialog("힌트를 다 썼습니다", isPresented: $confirmHintAd, titleVisibility: .visible) {
             Button("광고 보기") { watchAdForHints() }
+            Button {
+                Task { await store.buyHints() }
+            } label: {
+                if let price = store.hintPack?.displayPrice {
+                    Text("힌트 \(Store.hintPackAmount)개 구매") + Text(verbatim: " (\(price))")
+                } else {
+                    Text("힌트 \(Store.hintPackAmount)개 구매")
+                }
+            }
+            .accessibilityIdentifier("buy-hints")
             Button("취소", role: .cancel) {}
+        } message: {
+            Text("광고를 보면 힌트 \(HintBank.reward)개, 힌트 묶음을 사면 \(Store.hintPackAmount)개를 받습니다")
+        }
+        .onReceive(store.$hintsAdded.dropFirst()) { _ in
+            hintCredits = HintBank.credits
         }
         .confirmationDialog("놓은 타일을 모두 치울까요?", isPresented: $confirmReset, titleVisibility: .visible) {
             Button("모두 치우기", role: .destructive) { model.reset() }
@@ -174,6 +191,8 @@ struct GameScreen: View {
                 + Text(Levels.spec(level).difficulty.label)
         case .versus:
             Text("1:1 대전")
+        case let .weekly(_, index):
+            Text("주간 챌린지") + Text(verbatim: "  \(index + 1)/\(Weekly.count)")
         }
     }
 
@@ -381,6 +400,13 @@ struct GameScreen: View {
                 .font(.subheadline)
                 .foregroundStyle(Theme.textSoft)
                 .multilineTextAlignment(.center)
+                if outcome == .timeUp, model.mode.level != nil, !model.extended {
+                    extendButton
+                }
+                if let card = shareCard(outcome) {
+                    ShareResultButton(card: card)
+                        .padding(.top, 6)
+                }
                 HStack(spacing: 10) {
                     Button(homeLabel) {
                         ads.interstitialIfDue { dismiss() }
@@ -404,10 +430,55 @@ struct GameScreen: View {
         }
     }
 
+    /// 스테이지 시간 초과: 광고를 보고(광고 제거면 그냥) 30초 더. 잃은 하트는 돌려준다
+    private var extendButton: some View {
+        Button {
+            if ads.enabled {
+                ads.showRewarded { earned in
+                    guard earned else { return }
+                    extendTime()
+                }
+            } else {
+                extendTime()
+            }
+        } label: {
+            HStack(spacing: 8) {
+                Image(systemName: ads.enabled ? "play.rectangle.fill" : "clock.arrow.circlepath")
+                Text(ads.enabled ? "광고 보고 \(GameModel.extraSeconds)초 더" : "\(GameModel.extraSeconds)초 더 하기")
+            }
+        }
+        .buttonStyle(GoldButtonStyle(filled: true))
+        .padding(.top, 8)
+        .accessibilityIdentifier("extend-time")
+    }
+
+    private func extendTime() {
+        hearts.gain()
+        model.extendTime()
+    }
+
+    /// 공유할 결과: 오늘의 퍼즐과 주간 챌린지를 끝냈을 때
+    private func shareCard(_ outcome: Outcome) -> ShareCard? {
+        guard outcome == .solved, let game = model.game else { return nil }
+        switch model.mode {
+        case let .daily(day):
+            return ShareCard(kind: .daily(day: day), seconds: model.elapsed, hints: game.hints,
+                             givens: game.puzzle.givens.map { $0 != 0 }, n: game.n, streak: Stats.streak)
+        case let .weekly(week, _):
+            guard let total = Weekly.total(week: week) else { return nil }
+            return ShareCard(kind: .weekly(week: week), seconds: total, hints: nil,
+                             givens: game.puzzle.givens.map { $0 != 0 }, n: game.n, streak: nil)
+        default:
+            return nil
+        }
+    }
+
     @ViewBuilder
     private func nextButton(_ outcome: Outcome) -> some View {
         switch model.mode {
         case .daily, .versus:
+            EmptyView()
+        case let .weekly(week, _) where outcome == .solved && Weekly.nextIndex(week: week) == nil:
             EmptyView()
         case .trial where outcome == .solved:
             EmptyView()
@@ -461,6 +532,7 @@ struct GameScreen: View {
         case .lost: return "패배"
         case .solved:
             if let level = model.mode.level { return "\(level)단계 완료" }
+            if case let .weekly(week, _) = model.mode, Weekly.total(week: week) != nil { return "주간 챌린지 완료" }
             return model.mode.isTrial ? "시험 통과" : "마방진 완성"
         }
     }
@@ -476,6 +548,11 @@ struct GameScreen: View {
             return versus?.opponentLeft == true ? "상대가 나갔습니다" : "상대가 먼저 완성했습니다"
         case .won where versus?.opponentLeft == true:
             return "상대가 나갔습니다"
+        case .solved where model.mode.isWeekly:
+            if case let .weekly(week, _) = model.mode, let total = Weekly.total(week: week) {
+                return "다섯 판 합계 \(clock(total))"
+            }
+            return "걸린 시간 \(clock(model.elapsed))"
         case .solved, .won:
             return "걸린 시간 \(clock(model.elapsed))"
         }
@@ -485,6 +562,7 @@ struct GameScreen: View {
         if case .level = model.mode { return outcome == .solved ? "다음 단계" : "다시 도전" }
         if outcome == .timeUp { return "다시 도전" }
         if case .stage = model.mode { return "다음 퍼즐" }
+        if model.mode.isWeekly { return "다음 퍼즐" }
         return "새 판"
     }
 }

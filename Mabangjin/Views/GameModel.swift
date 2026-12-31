@@ -15,6 +15,8 @@ enum GameMode: Hashable, Sendable {
     case level(Int)
     /// 1:1 대전. 두 기기가 같은 seed로 같은 퍼즐을 만든다
     case versus(seed: UInt64, n: Int, difficulty: Difficulty)
+    /// 주간 챌린지. `week`는 202652 같은 주 번호, `index`는 0~4
+    case weekly(week: Int, index: Int)
 
     static let dailySize = 6
     static let dailyDifficulty = Difficulty.normal
@@ -28,10 +30,16 @@ enum GameMode: Hashable, Sendable {
         case .trial: "save.trial"
         case let .level(level): "save.level.\(level)"
         case .versus: "save.versus"
+        case let .weekly(week, index): "save.weekly.\(week).\(index)"
         }
     }
 
     var isTrial: Bool { self == .trial }
+
+    var isWeekly: Bool {
+        if case .weekly = self { return true }
+        return false
+    }
 
     var isVersus: Bool {
         if case .versus = self { return true }
@@ -55,6 +63,8 @@ private struct SavedGame: Codable {
     var game: GameState
     var elapsed: Int
     var deadline: Date?
+    /// 스테이지에서 광고로 늘린 시간(초)
+    var bonus: Int?
 }
 
 enum Selection: Equatable {
@@ -92,7 +102,16 @@ final class GameModel: ObservableObject {
     /// 힌트로 방금 채운 칸
     @Published private(set) var flashedCell: Int?
 
+    /// 스테이지 시간 초과 뒤 "30초 더"로 늘린 시간
+    @Published private(set) var bonusSeconds = 0
+    /// 이번 판에서 이미 시간을 늘렸는가 (한 판에 한 번)
+    var extended: Bool { bonusSeconds > 0 }
+    static let extraSeconds = 30
+
     private var deadline: Date?
+
+    /// 스테이지 제한 시간 (늘린 시간 포함)
+    private var limit: Int? { mode.timeLimit.map { $0 + bonusSeconds } }
 
     init(mode: GameMode) {
         self.mode = mode
@@ -106,8 +125,10 @@ final class GameModel: ObservableObject {
         outcome = nil
         notice = nil
         flashedCell = nil
+        bonusSeconds = 0
         if !mode.isVersus, let data = UserDefaults.standard.data(forKey: mode.saveKey),
            let saved = try? JSONDecoder().decode(SavedGame.self, from: data) {
+            bonusSeconds = saved.bonus ?? 0
             begin(saved.game, elapsed: saved.elapsed, deadline: saved.deadline)
             return
         }
@@ -138,6 +159,9 @@ final class GameModel: ObservableObject {
             return Generator.puzzle(n: spec.n, difficulty: spec.difficulty, seed: SeededRandom.seed(3, level))
         case let .versus(seed, n, difficulty):
             return Generator.puzzle(n: n, difficulty: difficulty, seed: seed)
+        case let .weekly(week, index):
+            let spec = Weekly.spec(index)
+            return Generator.puzzle(n: spec.n, difficulty: spec.difficulty, seed: SeededRandom.seed(4, week, index))
         }
     }
 
@@ -151,7 +175,7 @@ final class GameModel: ObservableObject {
 
     private func save() {
         guard let game, outcome == nil, !mode.isVersus else { return }
-        let saved = SavedGame(game: game, elapsed: elapsed, deadline: deadline)
+        let saved = SavedGame(game: game, elapsed: elapsed, deadline: deadline, bonus: bonusSeconds)
         if let data = try? JSONEncoder().encode(saved) {
             UserDefaults.standard.set(data, forKey: mode.saveKey)
         }
@@ -169,7 +193,7 @@ final class GameModel: ObservableObject {
     /// 최종 시험에서 남은 시간(초). 다른 모드에서는 nil
     var remaining: Int? {
         if deadline != nil { return max(0, GameMode.trialSeconds - elapsed) }
-        if let limit = mode.timeLimit { return max(0, limit - elapsed) }
+        if let limit { return max(0, limit - elapsed) }
         return nil
     }
 
@@ -187,7 +211,7 @@ final class GameModel: ObservableObject {
             }
         } else {
             elapsed += 1
-            if let limit = mode.timeLimit, elapsed >= limit {
+            if let limit, elapsed >= limit {
                 fail(.timeUp)
                 return
             }
@@ -312,6 +336,14 @@ final class GameModel: ObservableObject {
         Haptics.failure()
     }
 
+    /// 스테이지 시간 초과 뒤 한 번, 시간을 늘려 이어 푼다
+    func extendTime() {
+        guard outcome == .timeUp, mode.level != nil, !extended, game != nil else { return }
+        bonusSeconds = GameModel.extraSeconds
+        outcome = nil
+        save()
+    }
+
     /// 대전에서 상대가 먼저 끝냈거나 나갔을 때
     func endVersus(won: Bool) {
         guard mode.isVersus, outcome == nil || outcome == .won else { return }
@@ -338,6 +370,9 @@ final class GameModel: ObservableObject {
         case .level, .versus:
             // 별과 하트, 승패는 화면 쪽에서 기록한다
             break
+        case let .weekly(week, index):
+            // 힌트 한 번에 30초를 더한다
+            Stats.recordWeekly(week: week, index: index, seconds: elapsed + game.hints * Weekly.hintPenalty)
         }
     }
 
@@ -351,6 +386,10 @@ final class GameModel: ObservableObject {
         // 스테이지는 깼으면 다음 번호, 실패했으면 같은 번호를 다시
         if case let .level(level) = mode, outcome == .solved {
             mode = .level(min(Levels.count, level + 1))
+        }
+        // 주간 챌린지는 아직 안 푼 다음 퍼즐로
+        if case let .weekly(week, _) = mode, outcome == .solved, let index = Weekly.nextIndex(week: week) {
+            mode = .weekly(week: week, index: index)
         }
         clearSave()
         load()

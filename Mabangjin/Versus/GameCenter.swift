@@ -7,6 +7,8 @@ enum GameCenter {
     static let starsBoard = "com.mabangjin.game.stars"
     static let stagesBoard = "com.mabangjin.game.stages"
     static let winsBoard = "com.mabangjin.game.wins"
+    /// 매주 월요일에 새로 시작하는 순위표: 주간 챌린지 다섯 판 합계 시간(짧을수록 위)
+    static let weeklyBoard = "com.mabangjin.game.weekly"
 
     struct Achievement {
         let id: String
@@ -29,6 +31,7 @@ enum GameCenter {
         Achievement(id: "com.mabangjin.game.ach.trial", target: 1) { Stats.trialPasses },
         Achievement(id: "com.mabangjin.game.ach.win1", target: 1) { VersusStats.wins },
         Achievement(id: "com.mabangjin.game.ach.win10", target: 10) { VersusStats.wins },
+        Achievement(id: "com.mabangjin.game.ach.weekly1", target: 1) { Weekly.completedWeeks },
     ]
 
     static var available: Bool { GKLocalPlayer.local.isAuthenticated }
@@ -64,6 +67,24 @@ enum GameCenter {
                 // 다음 기회에 다시 보낸다
             }
         }
+    }
+
+    /// 주간 챌린지 합계 시간(초)을 이번 주 순위표에 보낸다
+    static func submitWeekly(seconds: Int) {
+        guard available, seconds > 0 else { return }
+        Task {
+            try? await GKLeaderboard.submitScore(seconds, context: 0, player: GKLocalPlayer.local,
+                                                 leaderboardIDs: [weeklyBoard])
+        }
+    }
+
+    /// 이번 주 순위표를 연다
+    static func showWeekly() {
+        guard available else {
+            VersusSession.shared.signIn()
+            return
+        }
+        GKAccessPoint.shared.trigger(leaderboardID: weeklyBoard, playerScope: .global, timeScope: .week) {}
     }
 
     /// 순위표나 업적 화면을 연다. 로그인이 안 되어 있으면 로그인부터

@@ -7,6 +7,8 @@ enum MenuIcon {
     case tabMap, tabVersus, tabChest
     // 더보기
     case trophy, bell, star
+    // 1.3
+    case weekly, hintPack
 }
 
 /// 배경 없이 그림만
@@ -66,6 +68,8 @@ private enum MenuArt {
         case .trophy: trophy(&c, s)
         case .bell: bell(&c, s)
         case .star: bigStar(&c, s)
+        case .weekly: weekly(&c, s)
+        case .hintPack: hintPack(&c, s)
         }
     }
 
@@ -384,6 +388,54 @@ private enum MenuArt {
         half.append(contentsOf: points[2...6])
         c.fill(poly(half, s), with: .color(goldDark.opacity(0.55)))
         c.fill(poly([(0.5, 0.54), points[0], points[9], points[8]], s), with: .color(goldLight.opacity(0.7)))
+    }
+
+    // MARK: 주간 챌린지: 다섯 칸 판과 깃발
+
+    private static func weekly(_ c: inout GraphicsContext, _ s: CGFloat) {
+        // 깃대와 깃발
+        var pole = Path()
+        pole.move(to: p(0.5, 0.5, s))
+        pole.addLine(to: p(0.5, 0.04, s))
+        c.stroke(pole, with: .color(woodDark), style: StrokeStyle(lineWidth: max(1, s * 0.05), lineCap: .round))
+        c.fill(poly([(0.52, 0.04), (0.86, 0.13), (0.52, 0.24)], s), with: .color(red))
+        c.fill(poly([(0.52, 0.04), (0.86, 0.13), (0.7, 0.13), (0.52, 0.09)], s), with: .color(Color.white.opacity(0.25)))
+        // 나무판
+        c.fill(rect(0.02, 0.52, 0.96, 0.4, 0.08, s), with: .color(shadow))
+        c.fill(rect(0.0, 0.48, 0.96, 0.4, 0.08, s), with: .color(wood))
+        c.fill(rect(0.0, 0.76, 0.96, 0.12, 0.06, s), with: .color(woodDark))
+        // 다섯 칸: 앞의 셋은 금빛(푼 판)
+        for i in 0..<5 {
+            let x = 0.06 + CGFloat(i) * 0.178
+            let done = i < 3
+            c.fill(rect(x, 0.56, 0.15, 0.2, 0.03, s), with: .color(done ? gold : paper.opacity(0.9)))
+            if done {
+                c.fill(rect(x, 0.56, 0.15, 0.06, 0.03, s), with: .color(goldLight.opacity(0.7)))
+            }
+        }
+    }
+
+    // MARK: 힌트 묶음: 전구 세 개
+
+    private static func hintPack(_ c: inout GraphicsContext, _ s: CGFloat) {
+        bulb(&c, s, x: 0.26, y: 0.46, r: 0.17, glow: false)
+        bulb(&c, s, x: 0.74, y: 0.46, r: 0.17, glow: false)
+        bulb(&c, s, x: 0.5, y: 0.36, r: 0.24, glow: true)
+    }
+
+    private static func bulb(_ c: inout GraphicsContext, _ s: CGFloat, x: CGFloat, y: CGFloat, r: CGFloat, glow: Bool) {
+        if glow {
+            c.fill(circle(x, y, r * 1.45, s), with: .color(goldLight.opacity(0.25)))
+        }
+        // 유리
+        c.fill(circle(x, y, r, s), with: .color(glow ? goldLight : gold))
+        c.fill(poly([(x - r * 0.55, y + r * 0.6), (x + r * 0.55, y + r * 0.6), (x + r * 0.4, y + r * 1.15), (x - r * 0.4, y + r * 1.15)], s),
+               with: .color(glow ? goldLight : gold))
+        c.fill(circle(x - r * 0.35, y - r * 0.35, r * 0.25, s), with: .color(Color.white.opacity(0.7)))
+        // 받침
+        c.fill(rect(x - r * 0.42, y + r * 1.12, r * 0.84, r * 0.5, r * 0.12, s), with: .color(Color(white: 0.62)))
+        c.fill(rect(x - r * 0.42, y + r * 1.3, r * 0.84, r * 0.1, 0, s), with: .color(Color(white: 0.45)))
+        c.fill(rect(x - r * 0.2, y + r * 1.6, r * 0.4, r * 0.18, r * 0.08, s), with: .color(Color(white: 0.4)))
     }
 
     private static func sparkle(_ c: inout GraphicsContext, _ s: CGFloat, x: CGFloat, y: CGFloat, r: CGFloat) {

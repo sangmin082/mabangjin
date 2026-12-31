@@ -13,6 +13,27 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 APP = ROOT / "Mabangjin"
 
 STRINGS = {
+    # 1.3: 주간 챌린지, 결과 공유, 힌트 묶음, 시간 연장
+    "주간 챌린지": "Weekly Challenge",
+    "주간 챌린지 완료": "Weekly Challenge Complete",
+    "모두 같은 퍼즐 다섯 판, 합계 시간으로 순위": "The same five puzzles for everyone, ranked by total time",
+    "이번 주 완료, 합계 %@": "Done this week, total %@",
+    "%lld/%lld 완료": "%lld/%lld done",
+    "%lld일 남음": "%lld days left",
+    "이어 풀기": "Continue",
+    "다섯 판 합계 %@": "Five-puzzle total %@",
+    "결과 공유": "Share Result",
+    "걸린 시간": "Time",
+    "합계 시간": "Total time",
+    "마방진 오늘의 퍼즐 #%lld: %@": "Mabangjin Daily Puzzle #%lld: %@",
+    "마방진 주간 챌린지 다섯 판: %@": "Mabangjin Weekly Challenge, five puzzles: %@",
+    "힌트를 다 썼습니다": "You're out of hints",
+    "광고를 보면 힌트 %lld개, 힌트 묶음을 사면 %lld개를 받습니다": "Watch an ad for %lld hints, or buy a hint pack for %lld",
+    "힌트 %lld개 구매": "Buy %lld Hints",
+    "힌트 묶음": "Hint Pack",
+    "힌트 %lld개를 바로 받습니다. 지금 %lld개 남음": "Get %lld hints right away. You have %lld left",
+    "광고 보고 %lld초 더": "Watch an ad for %lld more seconds",
+    "%lld초 더 하기": "%lld more seconds",
     "%lld단계 도전": "Play Stage %lld",
     "Game Center 로그인": "Sign In to Game Center",
     "Game Center에 로그인할 수 없습니다. 설정 앱의 Game Center에서 로그인한 뒤 다시 시도해 주세요": "Can't sign in to Game Center. Sign in under Settings > Game Center, then try again",
@@ -146,7 +167,6 @@ STRINGS = {
     "힌트": "Hint",
     "힌트 %lld": "Hint %lld",
     "힌트 +%lld": "Hint +%lld",
-    "광고를 보고 힌트 %lld개를 받을까요?": "Watch an ad to get %lld hints?",
     "광고 보기": "Watch ad",
     "모두 치우기": "Clear all",
     "놓은 타일을 모두 치울까요?": "Take back every tile you placed?",
@@ -189,7 +209,7 @@ STRINGS = {
 
 
 # 문구에 끼워 넣는 변수 중 문자열인 것
-STRING_VARIABLES = {"clock(model.elapsed)", "clock(best)"}
+STRING_VARIABLES = {"clock(model.elapsed)", "clock(best)", "clock(total)", "clock(seconds)", "price"}
 
 
 # Info.plist 키의 한국어 값 (나머지 문구는 한국어가 곧 키)
