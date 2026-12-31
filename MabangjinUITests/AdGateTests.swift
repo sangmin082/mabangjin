@@ -32,6 +32,7 @@ final class AdGateTests: XCTestCase {
         XCTAssertTrue(app.buttons["remove-ads"].waitForExistence(timeout: 5), "광고 제거 버튼 없음")
         XCTAssertTrue(app.buttons["restore"].exists, "구매 복원 버튼 없음")
         app.swipeUp()
+        XCTAssertTrue(app.buttons["buy-hints"].waitForExistence(timeout: 5), "힌트 묶음 버튼 없음")
         shot("20-home-remove-ads")
 
         tap("size-6")

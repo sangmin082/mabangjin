@@ -39,7 +39,7 @@ final class Store: ObservableObject {
         }
         Task {
             // 앱이 꺼진 사이에 끝난 힌트 묶음 결제
-            for await result in Transaction.unfinished {
+            for await result in StoreKit.Transaction.unfinished {
                 if case let .verified(transaction) = result {
                     credit(transaction)
                     await transaction.finish()
@@ -58,7 +58,7 @@ final class Store: ObservableObject {
     }
 
     /// 힌트 묶음 거래면 힌트를 넣는다 (한 거래에 한 번)
-    private func credit(_ transaction: Transaction) {
+    private func credit(_ transaction: StoreKit.Transaction) {
         guard transaction.productID == Store.hintPackID, transaction.revocationDate == nil else { return }
         var credited = Set(UserDefaults.standard.array(forKey: Store.creditedKey) as? [String] ?? [])
         let id = String(transaction.id)
