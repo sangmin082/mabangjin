@@ -84,7 +84,11 @@ enum GameCenter {
             VersusSession.shared.signIn()
             return
         }
-        GKAccessPoint.shared.trigger(leaderboardID: weeklyBoard, playerScope: .global, timeScope: .week) {}
+        if #available(iOS 18.0, *) {
+            GKAccessPoint.shared.trigger(leaderboardID: weeklyBoard, playerScope: .global, timeScope: .week) {}
+        } else {
+            show(.leaderboards)
+        }
     }
 
     /// 순위표나 업적 화면을 연다. 로그인이 안 되어 있으면 로그인부터
