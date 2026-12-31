@@ -1,6 +1,6 @@
 {
   "bundle_id": "com.mabangjin.game",
-  "version": "1.2",
+  "version": "1.3",
   "app_info": {
     "ko": {
       "name": "마방진",
@@ -9,20 +9,70 @@
     "en-US": {
       "name": "Mabangjin: Magic Squares",
       "subtitle": "Make every line add up"
+    },
+    "ja": {
+      "name": "魔方陣: 数字タイルパズル",
+      "subtitle": "縦横斜めの合計をそろえよう"
+    },
+    "zh-Hant": {
+      "name": "魔方陣：數字幻方謎題",
+      "subtitle": "讓每條線總和相等的數字方塊謎題"
+    },
+    "es-ES": {
+      "name": "Mabangjin: Cuadrados Mágicos",
+      "subtitle": "Todas las líneas suman igual"
+    },
+    "es-MX": {
+      "name": "Mabangjin: Cuadrados Mágicos",
+      "subtitle": "Todas las líneas suman igual"
+    },
+    "de-DE": {
+      "name": "Mabangjin: Magische Quadrate",
+      "subtitle": "Jede Linie mit gleicher Summe"
     }
   },
   "version_localizations": {
     "ko": {
-      "description": "1부터 차례로 적힌 숫자 타일을 놓아, 가로, 세로, 대각선 모든 줄의 합을 똑같이 만드는 퍼즐입니다. 3×3부터 7×7까지, 스도쿠처럼 혼자 조용히 푸는 마방진.\n\n■ 스테이지\n3×3 쉬움부터 7×7 어려움까지 300단계를 차례로 깹니다. 제한 시간 안에, 힌트 없이 빨리 풀수록 별을 더 받습니다. 실패하면 하트가 하나 줄고, 하트는 30분마다 다시 찹니다.\n\n■ 1:1 대전\nGame Center로 상대를 찾아 같은 퍼즐을 동시에 풉니다. 상대가 얼마나 채웠는지 보면서 먼저 완성하면 승리. 이길수록 등급이 오르고, Game Center 순위표와 업적으로 다른 사람들과 겨룰 수 있습니다.\n\n■ 퍼즐 풀기\n답이 하나뿐인 퍼즐이 크기와 난이도마다 끝없이 나옵니다. 쉬움은 한 칸 남은 줄을 빼기만 해도 풀리고, 보통은 두 줄을 엮어 생각해야 하며, 어려움은 남은 수를 끝까지 따져야 합니다. 난이도는 빈칸 수가 아니라 필요한 추론으로 정했습니다.\n\n■ 오늘의 퍼즐\n매일 새로운 6×6 퍼즐 하나. 모두가 같은 판을 풉니다. 연속 기록을 이어 가세요.\n\n■ 자유 작성\n1 하나만 놓인 빈 판을 처음부터 채웁니다. 합만 맞으면 어떤 배치든 정답입니다.\n\n■ 최종 시험\n7×7 빈 판, 제한 시간 1시간. 들어가는 순간 시간이 흐르고 나가도 멈추지 않습니다. 줄이 맞았는지 틀렸는지만 알려 줍니다.\n\n■ 편하게 푸는 도구\n- 줄마다 목표까지 남은 합을 판 가장자리에 표시\n- 되돌리기, 다시 하기, 힌트\n- 하던 판은 자동 저장되어 언제든 이어서\n- 홀수 마방진 작성법과, 1이 어디에 있든 통하는 건너뛰기 방식 설명\n\n■ 이런 분께\n- 스도쿠, 네모로직 같은 숫자 퍼즐을 좋아하는 분\n- 암산과 논리로 머리를 풀고 싶은 분\n- 마방진을 직접 만들어 보고 싶은 분\n\n■ 광고와 광고 제거\n무료로 즐길 수 있고 광고가 표시됩니다. 힌트를 다 쓰면 광고를 보고 더 받을 수 있습니다. '광고 제거'를 한 번 구매하면 광고가 모두 사라지고 힌트를 광고 없이 씁니다.\n\n계정이나 로그인 없이, 인터넷 없이도 플레이할 수 있습니다.",
+      "description": "1부터 차례로 적힌 숫자 타일을 놓아, 가로, 세로, 대각선 모든 줄의 합을 똑같이 만드는 퍼즐입니다. 3×3부터 7×7까지, 스도쿠처럼 혼자 조용히 푸는 마방진.\n\n■ 스테이지\n3×3 쉬움부터 7×7 어려움까지 300단계를 차례로 깹니다. 제한 시간 안에, 힌트 없이 빨리 풀수록 별을 더 받습니다. 실패하면 하트가 하나 줄고, 하트는 30분마다 다시 찹니다.\n\n■ 1:1 대전\nGame Center로 상대를 찾아 같은 퍼즐을 동시에 풉니다. 상대가 얼마나 채웠는지 보면서 먼저 완성하면 승리. 이길수록 등급이 오르고, Game Center 순위표와 업적으로 다른 사람들과 겨룰 수 있습니다.\n\n■ 퍼즐 풀기\n답이 하나뿐인 퍼즐이 크기와 난이도마다 끝없이 나옵니다. 쉬움은 한 칸 남은 줄을 빼기만 해도 풀리고, 보통은 두 줄을 엮어 생각해야 하며, 어려움은 남은 수를 끝까지 따져야 합니다. 난이도는 빈칸 수가 아니라 필요한 추론으로 정했습니다.\n\n■ 오늘의 퍼즐\n매일 새로운 6×6 퍼즐 하나. 모두가 같은 판을 풉니다. 연속 기록을 이어 가세요.\n\n■ 주간 챌린지\n매주 월요일, 모두에게 같은 퍼즐 다섯 판이 열립니다. 다섯 판의 합계 시간으로 이번 주 순위를 겨루고, 결과를 이미지로 공유하세요.\n\n■ 자유 작성\n1 하나만 놓인 빈 판을 처음부터 채웁니다. 합만 맞으면 어떤 배치든 정답입니다.\n\n■ 최종 시험\n7×7 빈 판, 제한 시간 1시간. 들어가는 순간 시간이 흐르고 나가도 멈추지 않습니다. 줄이 맞았는지 틀렸는지만 알려 줍니다.\n\n■ 편하게 푸는 도구\n- 줄마다 목표까지 남은 합을 판 가장자리에 표시\n- 되돌리기, 다시 하기, 힌트\n- 하던 판은 자동 저장되어 언제든 이어서\n- 홀수 마방진 작성법과, 1이 어디에 있든 통하는 건너뛰기 방식 설명\n\n■ 이런 분께\n- 스도쿠, 네모로직 같은 숫자 퍼즐을 좋아하는 분\n- 암산과 논리로 머리를 풀고 싶은 분\n- 마방진을 직접 만들어 보고 싶은 분\n\n■ 광고와 광고 제거\n무료로 즐길 수 있고 광고가 표시됩니다. 힌트를 다 쓰면 광고를 보고 더 받을 수 있습니다. '광고 제거'를 한 번 구매하면 광고가 모두 사라지고 힌트를 광고 없이 씁니다.\n\n계정이나 로그인 없이, 인터넷 없이도 플레이할 수 있습니다.",
       "keywords": "마방진,매직스퀘어,스도쿠,숫자퍼즐,두뇌게임,논리,암산,수학,퍼즐,네모로직,넘버,두뇌훈련,혼자,오프라인,magic square",
       "promotionalText": "숫자 타일을 놓아 가로, 세로, 대각선의 합을 모두 같게. 3×3부터 7×7까지, 답이 하나뿐인 퍼즐과 매일 새로운 오늘의 퍼즐, 그리고 1시간 제한의 최종 시험.",
-      "whatsNew": "- 새 탭 막대: 아래 탭을 직접 그린 지도, 타일, 대전, 보물 상자 그림으로 바꿨습니다\n- 1:1 대전 새 단장: 청동부터 수정까지 등급, 승률과 최고 연승, 나와 상대의 진행 막대\n- Game Center 순위표와 업적: 모은 별, 깬 단계, 대전 승리로 순위를 겨루고 업적 13개를 모아 보세요\n- 알림: 하트가 가득 찼을 때와 오늘의 퍼즐이 열렸을 때 알려 드립니다 (더보기에서 끌 수 있어요)"
+      "whatsNew": "- 주간 챌린지: 매주 모두가 같은 퍼즐 다섯 판을 풀고, 합계 시간으로 이번 주 순위를 겨룹니다\n- 결과 공유: 오늘의 퍼즐과 주간 챌린지 기록을 이미지로 친구에게 보내 보세요 (답은 보이지 않아요)\n- 힌트 묶음: 광고 없이 힌트 20개를 바로 받을 수 있습니다\n- 스테이지에서 시간이 다 되면 한 번 30초를 더 받아 이어 풀 수 있습니다\n- 일본어, 중국어(번체), 스페인어, 독일어를 지원합니다"
     },
     "en-US": {
-      "description": "Place number tiles so that every row, every column and both diagonals add up to the same sum. Magic squares from 3×3 to 7×7, played solo and at your own pace, like sudoku.\n\n■ Stages\nClear 300 stages in order, from 3×3 Easy to 7×7 Hard. Solve within the time limit, and earn more stars for solving fast without hints. Fail and you lose a heart. Hearts refill every 30 minutes.\n\n■ 1:1 Match\nFind an opponent through Game Center and solve the same puzzle at the same time. Watch their progress, and finish first to win. Climb the ranks as you win, and compete on Game Center leaderboards and achievements.\n\n■ Puzzles\nAn endless supply of puzzles with exactly one answer, for every size and difficulty. Easy ones fall to subtracting along lines with one gap, Normal makes you combine two lines, and Hard has you reason about every number that's left. Difficulty is set by the reasoning a puzzle needs, not by how many cells are empty.\n\n■ Daily Puzzle\nOne new 6×6 puzzle every day, the same for everyone. Keep your streak going.\n\n■ Free Build\nFill an empty board that starts with only the 1. Any arrangement whose sums work is correct.\n\n■ The Trial\nAn empty 7×7 board and one hour. The clock starts the moment you enter and doesn't stop if you leave. Lines only tell you right or wrong.\n\n■ Helpful tools\n- What each line still needs, shown along the edge of the board\n- Undo, redo and hints\n- Boards are saved automatically, so you can pick up where you left off\n- How to build odd magic squares, and a jump method that works wherever the 1 is\n\n■ Ads and Remove Ads\nFree to play with ads. When you run out of hints, watch an ad to get more. Buy Remove Ads once to remove every ad and use hints without watching ads.\n\nNo account or sign-in needed, and puzzles play offline.",
+      "description": "Place number tiles so that every row, every column and both diagonals add up to the same sum. Magic squares from 3×3 to 7×7, played solo and at your own pace, like sudoku.\n\n■ Stages\nClear 300 stages in order, from 3×3 Easy to 7×7 Hard. Solve within the time limit, and earn more stars for solving fast without hints. Fail and you lose a heart. Hearts refill every 30 minutes.\n\n■ 1:1 Match\nFind an opponent through Game Center and solve the same puzzle at the same time. Watch their progress, and finish first to win. Climb the ranks as you win, and compete on Game Center leaderboards and achievements.\n\n■ Puzzles\nAn endless supply of puzzles with exactly one answer, for every size and difficulty. Easy ones fall to subtracting along lines with one gap, Normal makes you combine two lines, and Hard has you reason about every number that's left. Difficulty is set by the reasoning a puzzle needs, not by how many cells are empty.\n\n■ Daily Puzzle\nOne new 6×6 puzzle every day, the same for everyone. Keep your streak going.\n\n■ Weekly Challenge\nEvery Monday, the same five puzzles open for everyone. Compete on your total time for the week, and share your result as an image.\n\n■ Free Build\nFill an empty board that starts with only the 1. Any arrangement whose sums work is correct.\n\n■ The Trial\nAn empty 7×7 board and one hour. The clock starts the moment you enter and doesn't stop if you leave. Lines only tell you right or wrong.\n\n■ Helpful tools\n- What each line still needs, shown along the edge of the board\n- Undo, redo and hints\n- Boards are saved automatically, so you can pick up where you left off\n- How to build odd magic squares, and a jump method that works wherever the 1 is\n\n■ Ads and Remove Ads\nFree to play with ads. When you run out of hints, watch an ad to get more. Buy Remove Ads once to remove every ad and use hints without watching ads.\n\nNo account or sign-in needed, and puzzles play offline.",
       "keywords": "magic square,sudoku,number puzzle,logic,math,brain,kakuro,arithmetic,sum,offline,daily puzzle",
       "promotionalText": "Place number tiles so every row, column and diagonal adds up. Puzzles with one answer from 3×3 to 7×7, a new daily puzzle, and a one-hour trial.",
-      "whatsNew": "- New tab bar: the bottom tabs now use hand-drawn map, tile, match and treasure chest icons\n- Refreshed 1:1 Match: Bronze to Crystal ranks, win rate and best streak, and side-by-side progress bars\n- Game Center leaderboards and achievements: compete on stars, stages and match wins, and collect 13 achievements\n- Notifications: get a heads-up when your hearts are full and when the daily puzzle opens (turn them off in More)"
+      "whatsNew": "- Weekly Challenge: everyone solves the same five puzzles each week and competes on total time\n- Share your result: send your Daily Puzzle and Weekly Challenge times as an image (no spoilers)\n- Hint Pack: get 20 hints right away, no ads\n- When time runs out in a stage, take 30 more seconds once and keep going\n- Now in Japanese, Traditional Chinese, Spanish and German"
+    },
+    "ja": {
+      "description": "1から順番に書かれた数字タイルを置いて、縦、横、斜めのすべての列の合計を同じにするパズルです。3×3から7×7まで、数独のようにひとりでじっくり解ける魔方陣。\n\n■ ステージ\n3×3のかんたんから7×7のむずかしいまで、300ステージを順番にクリアしていきます。制限時間内に、ヒントなしで速く解くほど星がたくさんもらえます。失敗するとハートが1個減り、ハートは30分ごとに回復します。\n\n■ 1対1対戦\nGame Centerで相手を見つけて、同じパズルを同時に解きます。相手の進み具合を見ながら、先に完成させたら勝ち。勝つほどランクが上がり、Game Centerのランキングと実績でほかのプレイヤーと競えます。\n\n■ パズル\n答えがひとつだけのパズルが、サイズと難易度ごとに無限に登場します。かんたんは残り1マスの列を引き算するだけで解け、ふつうは2つの列を組み合わせて考え、むずかしいは残りの数字を最後まで突き詰める必要があります。難易度は空きマスの数ではなく、必要な推理の深さで決めています。\n\n■ 今日のパズル\n毎日新しい6×6パズルがひとつ。全員が同じ盤面に挑戦します。連続記録を伸ばしましょう。\n\n■ 週間チャレンジ\n毎週月曜日、全員に同じ5問のパズルが登場します。5問の合計タイムで今週のランキングを競い、結果を画像でシェアしましょう。\n\n■ フリー作成\n1だけが置かれた空の盤面を最初から埋めていきます。合計さえ合えば、どんな並べ方でも正解です。\n\n■ 最終試験\n7×7の空の盤面、制限時間は1時間。入った瞬間から時間が進み、途中で出ても止まりません。列が合っているかどうかだけを教えてくれます。\n\n■ 快適に解くための機能\n- 各列の目標まで残りの合計を盤面の端に表示\n- 元に戻す、やり直す、ヒント\n- 途中の盤面は自動保存され、いつでも続きから\n- 奇数の魔方陣の作り方と、1がどこにあっても使える跳び方の解説\n\n■ こんな方におすすめ\n- 数独やお絵かきロジックなどの数字パズルが好きな方\n- 暗算と論理で頭の体操をしたい方\n- 魔方陣を自分で作ってみたい方\n\n■ 広告と広告の削除\n無料で遊べて、広告が表示されます。ヒントを使い切ったら、広告を見て追加でもらえます。「広告を削除」を一度購入すると、すべての広告が消え、広告なしでヒントを使えます。\n\nアカウントやサインインは不要で、インターネットがなくても遊べます。",
+      "keywords": "マジックスクエア,数独,ナンプレ,脳トレ,計算,算数,数学,論理,ロジック,暗算,カックロ,足し算,頭の体操,オフライン,ひとり,今日のパズル,magic square",
+      "promotionalText": "数字タイルを置いて、縦、横、斜めの合計をすべて同じに。3×3から7×7まで、答えがひとつだけのパズルと毎日届く今日のパズル、そして1時間制限の最終試験。",
+      "whatsNew": "- 週間チャレンジ: 毎週全員が同じ5問のパズルを解き、合計タイムで今週のランキングを競います\n- 結果をシェア: 今日のパズルと週間チャレンジの記録を画像で友だちに送れます（答えは表示されません）\n- ヒントパック: 広告なしでヒント20個をすぐにもらえます\n- ステージで時間切れになったとき、1回だけ30秒追加して続けられます\n- 日本語、中国語（繁体字）、スペイン語、ドイツ語に対応しました"
+    },
+    "zh-Hant": {
+      "description": "依序放置寫著數字的方塊，讓橫列、直行、對角線每一條線的總和完全相同。從 3×3 到 7×7，像數獨一樣能獨自靜靜享受的魔方陣謎題。\n\n■ 關卡\n從 3×3 簡單到 7×7 困難，依序挑戰 300 個關卡。在限制時間內、不用提示且越快解開，就能獲得越多星星。失敗會失去 1 顆愛心，愛心每 30 分鐘恢復 1 顆。\n\n■ 1:1 對戰\n透過 Game Center 尋找對手，同時解同一道謎題。一邊看著對手填了多少，一邊搶先完成就能獲勝。贏得越多段位越高，還能透過 Game Center 排行榜與成就和其他玩家一較高下。\n\n■ 解謎\n每種尺寸與難度都有源源不絕的唯一解謎題。簡單難度只要用減法算出只剩一格的線就能解開，普通難度需要結合兩條線思考，困難難度則必須推敲到最後剩下的每個數字。難度不是依空格數量，而是依所需的推理來設定。\n\n■ 每日謎題\n每天一道新的 6×6 謎題，所有人都解同一個盤面。持續保持你的連續紀錄吧。\n\n■ 每週挑戰\n每週一，所有人都會開放同樣的五道謎題。以五道謎題的總時間爭奪本週排名，還能把結果做成圖片分享。\n\n■ 自由排列\n從只放了 1 的空白盤面開始填滿。只要總和正確，任何排列都是正確答案。\n\n■ 最終試煉\n7×7 空白盤面，限時 1 小時。進入的瞬間開始計時，離開也不會暫停。只會告訴你每條線是對是錯。\n\n■ 輕鬆解題的工具\n- 在盤面邊緣顯示每條線距離目標還差多少\n- 復原、重做、提示\n- 進行中的盤面自動儲存，隨時都能接著玩\n- 奇數魔方陣的解法，以及無論 1 在哪裡都適用的跳格法說明\n\n■ 推薦給這樣的你\n- 喜歡數獨、數織等數字謎題的人\n- 想用心算和邏輯活化大腦的人\n- 想親手做出魔方陣的人\n\n■ 廣告與移除廣告\n可免費遊玩，會顯示廣告。提示用完時，可以看廣告獲得更多。只要購買一次「移除廣告」，所有廣告都會消失，使用提示也不必看廣告。\n\n不需要帳號或登入，沒有網路也能遊玩。",
+      "keywords": "魔方陣,幻方,魔術方陣,數獨,數字謎題,益智遊戲,邏輯,心算,數學,解謎,數織,腦力訓練,單機,離線,每日謎題,magic square",
+      "promotionalText": "放置數字方塊，讓橫列、直行、對角線的總和全部相等。從 3×3 到 7×7 的唯一解謎題、每天更新的每日謎題，還有限時一小時的最終試煉。",
+      "whatsNew": "- 每週挑戰：每週所有人解同樣的五道謎題，以總時間爭奪本週排名\n- 分享結果：把每日謎題與每週挑戰的紀錄做成圖片傳給朋友（不會顯示答案）\n- 提示包：不必看廣告，立即獲得 20 個提示\n- 關卡時間到時，可以獲得一次額外 30 秒繼續解題\n- 新增日文、繁體中文、西班牙文、德文"
+    },
+    "es-ES": {
+      "description": "Coloca fichas numeradas para que todas las filas, todas las columnas y las dos diagonales sumen lo mismo. Cuadrados mágicos de 3×3 a 7×7, para jugar en solitario y a tu ritmo, como un sudoku.\n\n■ Niveles\nSupera 300 niveles en orden, desde 3×3 Fácil hasta 7×7 Difícil. Resuelve dentro del tiempo límite y gana más estrellas si lo haces rápido y sin pistas. Si fallas, pierdes un corazón. Los corazones se recuperan cada 30 minutos.\n\n■ Duelo 1:1\nEncuentra un rival en Game Center y resuelve el mismo puzle a la vez. Sigue su progreso y termina primero para ganar. Sube de rango con cada victoria y compite en las clasificaciones y logros de Game Center.\n\n■ Puzles\nPuzles infinitos con una única solución, para cada tamaño y dificultad. Los fáciles se resuelven restando en líneas con un solo hueco, los normales te hacen combinar dos líneas y los difíciles te obligan a razonar cada número que queda. La dificultad depende del razonamiento que pide el puzle, no de cuántas casillas están vacías.\n\n■ Puzle del día\nUn nuevo puzle de 6×6 cada día, el mismo para todos. Mantén tu racha.\n\n■ Reto semanal\nCada lunes se abren los mismos cinco puzles para todos. Compite con tu tiempo total de la semana y comparte tu resultado como imagen.\n\n■ Modo libre\nRellena un tablero vacío que empieza solo con el 1. Cualquier disposición cuyas sumas cuadren es correcta.\n\n■ La Prueba\nUn tablero vacío de 7×7 y una hora. El reloj arranca en cuanto entras y no se detiene aunque salgas. Las líneas solo te dicen si están bien o mal.\n\n■ Herramientas útiles\n- Lo que le falta a cada línea, indicado en el borde del tablero\n- Deshacer, rehacer y pistas\n- Las partidas se guardan solas para que sigas donde lo dejaste\n- Cómo construir cuadrados mágicos impares, y un método de saltos que funciona esté donde esté el 1\n\n■ Para ti si\n- Te encantan los puzles numéricos como el sudoku o los nonogramas\n- Quieres ejercitar la mente con cálculo mental y lógica\n- Te apetece construir tus propios cuadrados mágicos\n\n■ Anuncios y Quitar anuncios\nGratis con anuncios. Si te quedas sin pistas, mira un anuncio para conseguir más. Compra Quitar anuncios una sola vez para eliminar todos los anuncios y usar pistas sin verlos.\n\nSin cuenta ni registro, y los puzles se juegan sin conexión.",
+      "keywords": "cuadrado mágico,sudoku,puzle numérico,lógica,matemáticas,cálculo mental,kakuro,sumas,offline,cerebro",
+      "promotionalText": "Coloca fichas numeradas para que filas, columnas y diagonales sumen igual. Puzles de solución única de 3×3 a 7×7, un puzle nuevo cada día y una prueba de una hora.",
+      "whatsNew": "- Reto semanal: cada semana todos resuelven los mismos cinco puzles y compiten por el tiempo total\n- Comparte tu resultado: envía tus tiempos del Puzle del día y del Reto semanal como imagen (sin spoilers)\n- Paquete de pistas: consigue 20 pistas al instante, sin anuncios\n- Si se acaba el tiempo en un nivel, puedes sumar 30 segundos una vez y seguir jugando\n- Ahora en japonés, chino tradicional, español y alemán"
+    },
+    "es-MX": {
+      "description": "Coloca fichas numeradas para que todas las filas, todas las columnas y las dos diagonales sumen lo mismo. Cuadrados mágicos de 3×3 a 7×7, para jugar en solitario y a tu ritmo, como un sudoku.\n\n■ Niveles\nSupera 300 niveles en orden, desde 3×3 Fácil hasta 7×7 Difícil. Resuelve dentro del tiempo límite y gana más estrellas si lo haces rápido y sin pistas. Si fallas, pierdes un corazón. Los corazones se recuperan cada 30 minutos.\n\n■ Duelo 1:1\nEncuentra un rival en Game Center y resuelve el mismo puzle a la vez. Sigue su progreso y termina primero para ganar. Sube de rango con cada victoria y compite en las clasificaciones y logros de Game Center.\n\n■ Puzles\nPuzles infinitos con una única solución, para cada tamaño y dificultad. Los fáciles se resuelven restando en líneas con un solo hueco, los normales te hacen combinar dos líneas y los difíciles te obligan a razonar cada número que queda. La dificultad depende del razonamiento que pide el puzle, no de cuántas casillas están vacías.\n\n■ Puzle del día\nUn nuevo puzle de 6×6 cada día, el mismo para todos. Mantén tu racha.\n\n■ Reto semanal\nCada lunes se abren los mismos cinco puzles para todos. Compite con tu tiempo total de la semana y comparte tu resultado como imagen.\n\n■ Modo libre\nRellena un tablero vacío que empieza solo con el 1. Cualquier disposición cuyas sumas cuadren es correcta.\n\n■ La Prueba\nUn tablero vacío de 7×7 y una hora. El reloj arranca en cuanto entras y no se detiene aunque salgas. Las líneas solo te dicen si están bien o mal.\n\n■ Herramientas útiles\n- Lo que le falta a cada línea, indicado en el borde del tablero\n- Deshacer, rehacer y pistas\n- Las partidas se guardan solas para que sigas donde lo dejaste\n- Cómo construir cuadrados mágicos impares, y un método de saltos que funciona esté donde esté el 1\n\n■ Para ti si\n- Te encantan los puzles numéricos como el sudoku o los nonogramas\n- Quieres ejercitar la mente con cálculo mental y lógica\n- Te apetece construir tus propios cuadrados mágicos\n\n■ Anuncios y Quitar anuncios\nGratis con anuncios. Si te quedas sin pistas, mira un anuncio para conseguir más. Compra Quitar anuncios una sola vez para eliminar todos los anuncios y usar pistas sin verlos.\n\nSin cuenta ni registro, y los puzles se juegan sin conexión.",
+      "keywords": "cuadrado mágico,sudoku,puzle numérico,lógica,matemáticas,cálculo mental,kakuro,sumas,offline,cerebro",
+      "promotionalText": "Coloca fichas numeradas para que filas, columnas y diagonales sumen igual. Puzles de solución única de 3×3 a 7×7, un puzle nuevo cada día y una prueba de una hora.",
+      "whatsNew": "- Reto semanal: cada semana todos resuelven los mismos cinco puzles y compiten por el tiempo total\n- Comparte tu resultado: envía tus tiempos del Puzle del día y del Reto semanal como imagen (sin spoilers)\n- Paquete de pistas: consigue 20 pistas al instante, sin anuncios\n- Si se acaba el tiempo en un nivel, puedes sumar 30 segundos una vez y seguir jugando\n- Ahora en japonés, chino tradicional, español y alemán"
+    },
+    "de-DE": {
+      "description": "Lege Zahlenplättchen so, dass jede Zeile, jede Spalte und beide Diagonalen die gleiche Summe ergeben. Magische Quadrate von 3×3 bis 7×7, ganz in Ruhe allein gespielt, wie Sudoku.\n\n■ Stufen\nMeistere 300 Stufen der Reihe nach, von 3×3 Leicht bis 7×7 Schwer. Löse sie im Zeitlimit und hol dir mehr Sterne, wenn du schnell und ohne Hinweise bist. Scheiterst du, verlierst du ein Herz. Herzen füllen sich alle 30 Minuten wieder auf.\n\n■ 1:1-Duell\nFinde über Game Center einen Gegner und löst gleichzeitig dasselbe Rätsel. Verfolge seinen Fortschritt, und wer zuerst fertig ist, gewinnt. Mit jedem Sieg steigst du im Rang auf und misst dich in den Ranglisten und Erfolgen von Game Center.\n\n■ Rätsel\nEndlos viele Rätsel mit genau einer Lösung, für jede Größe und jeden Schwierigkeitsgrad. Leichte löst du schon durch Subtrahieren bei Linien mit nur einer Lücke, bei Mittel musst du zwei Linien kombinieren, und bei Schwer überlegst du genau, welche Zahlen noch übrig sind. Der Schwierigkeitsgrad richtet sich nach dem nötigen Denkweg, nicht nach der Zahl der leeren Felder.\n\n■ Tagesrätsel\nJeden Tag ein neues 6×6-Rätsel, für alle dasselbe. Halte deine Serie am Laufen.\n\n■ Wochen-Challenge\nJeden Montag starten für alle dieselben fünf Rätsel. Miss dich mit deiner Gesamtzeit der Woche und teile dein Ergebnis als Bild.\n\n■ Freies Bauen\nFülle ein leeres Brett, auf dem nur die 1 liegt. Jede Anordnung mit stimmenden Summen ist richtig.\n\n■ Die Prüfung\nEin leeres 7×7-Brett und eine Stunde Zeit. Die Uhr läuft ab dem Moment, in dem du startest, und hält nicht an, wenn du gehst. Die Linien zeigen nur richtig oder falsch.\n\n■ Praktische Hilfen\n- Was jeder Linie noch fehlt, steht direkt am Rand des Bretts\n- Rückgängig, Wiederholen und Hinweise\n- Spielstände werden automatisch gespeichert, sodass du jederzeit weitermachen kannst\n- Anleitung zum Bauen ungerader magischer Quadrate und eine Sprungmethode, die überall klappt, wo die 1 auch liegt\n\n■ Für alle, die\n- Zahlenrätsel wie Sudoku oder Nonogramme lieben\n- ihr Kopfrechnen und logisches Denken trainieren wollen\n- selbst einmal ein magisches Quadrat bauen möchten\n\n■ Werbung und Werbung entfernen\nKostenlos spielbar mit Werbung. Sind deine Hinweise aufgebraucht, holst du dir mit Werbung neue. Kaufe einmal „Werbung entfernen“, und alle Werbung verschwindet; Hinweise gibt es dann ohne Werbung.\n\nKein Konto und keine Anmeldung nötig, und die Rätsel funktionieren auch offline.",
+      "keywords": "magisches quadrat,zauberquadrat,sudoku,zahlenrätsel,logik,mathe,denkspiel,kakuro,rechnen,offline",
+      "promotionalText": "Lege Zahlenplättchen, bis jede Zeile, Spalte und Diagonale die gleiche Summe hat. Rätsel mit einer Lösung von 3×3 bis 7×7, ein neues Tagesrätsel und eine Stunden-Prüfung.",
+      "whatsNew": "- Wochen-Challenge: Jede Woche lösen alle dieselben fünf Rätsel und messen sich mit ihrer Gesamtzeit\n- Ergebnis teilen: Schick deine Zeiten vom Tagesrätsel und der Wochen-Challenge als Bild (ohne Spoiler)\n- Hinweispaket: Sofort 20 Hinweise, ganz ohne Werbung\n- Läuft in einer Stufe die Zeit ab, kannst du einmal 30 Sekunden extra nehmen und weiterspielen\n- Jetzt auch auf Japanisch, traditionellem Chinesisch, Spanisch und Deutsch"
     }
   },
   "review_notes": "1. Screen recording\nA screen recording of the app {VIDEO}\nIt was made in the iOS Simulator with ads off, so ad slots are empty. It walks through the four tabs of the custom tab bar at the bottom (스테이지 Stages, 퍼즐 Puzzles, 대전 Match, 더보기 More) and shows solving a puzzle with tile placement, undo and hints (including the prompt to watch a rewarded ad when hints run out), the completion screen, a free-build board, the timed trial, the rules page and the \"광고 제거\" (Remove Ads) purchase button. It has one in-app purchase, \"광고 제거\" (Remove Ads, non-consumable), in the \"더보기\" (More) tab, with \"구매 복원\" (Restore Purchase) below it.\n\n2. Purpose and audience\nMagic Square (마방진) is a single-player number puzzle for all ages (rated 4+). The player places number tiles on a board from 3x3 to 7x7 so that every row, every column and both diagonals add up to the same sum. Like sudoku, each puzzle has one answer.\n\n3. How to use the main features\nNo login or setup is needed. Four tabs:\n- \"스테이지\" (Stages, first tab): 300 stages played in order on a map, each with a time limit. Failing (time up or wrong sums) costs one heart; hearts (max 5) refill one every 30 minutes, or one per rewarded ad, and are unlimited after Remove Ads.\n- \"대전\" (Match, third tab): 1:1 real-time match through Game Center (\"빠른 매칭\" Quick Match, or \"친구 초대\" Invite a Friend). Both players get the same 4x4 puzzle; the first to finish wins. It needs a second Game Center player, so it can be tested with two devices or skipped. The tab also shows a rank (from wins), the match record and a \"순위표\" (Leaderboards) button.\nThe \"퍼즐\" (Puzzles, second tab) holds:\n- \"오늘의 퍼즐\" (Daily Puzzle): one 6x6 puzzle per day.\n- \"퍼즐 풀기\" (Puzzles): pick a size (3x3 to 7x7) and a level 쉬움/보통/어려움 (Easy/Normal/Hard) below it, then tap \"시작\" (Start).\n- \"자유 작성\" (Free Build): an empty board with only the 1 placed; any valid magic square is accepted.\n- \"최종 시험\" (The Trial): a 7x7 free build with a one-hour countdown that keeps running if you leave.\nThe \"더보기\" (More, fourth tab) holds your records, \"규칙과 작성법\" (Rules & Methods), \"순위표와 업적\" (Game Center leaderboards and achievements), the Remove Ads and Restore Purchase buttons, an \"알림\" (Notifications) switch and \"별점 남기기\" (Rate the App), which opens the App Store review page.\nIn a game, tap a tile in the tray, then a cell. The numbers beside and below the board show how much each line still needs. \"되돌리기\" is Undo, \"다시 하기\" is Redo, \"힌트\" (Hint) removes misplaced tiles or fills one cell, and \"모두 치우기\" clears your tiles. To finish a puzzle quickly, tap \"힌트\" repeatedly until the completion screen appears.\n\n4. External services, ads and purchases\nThe app shows ads through the Google Mobile Ads (AdMob) SDK: a banner at the bottom of the game screen (not in The Trial), an occasional full-screen ad between puzzles, and an optional rewarded ad. Hints are counted (the hint button shows how many are left); when they run out the button reads \"힌트 +3\" and offers a rewarded ad for 3 more hints. On first launch it asks for tracking permission (ATT) and, where required, shows Google's consent form. The non-consumable in-app purchase \"광고 제거\" (Remove Ads, product ID com.mabangjin.game.removeads) removes the banner and full-screen ads and makes hints unlimited without ads; it uses StoreKit only. Game Center (GameKit) is used for 1:1 matchmaking, 3 leaderboards and 13 achievements; the app keeps no player data. Local notifications only (hearts full, daily puzzle, a reminder after 3 days); permission is asked after the first solved puzzle. The system rating prompt (SKStoreReview) may appear after stages 12, 40 and 100. There is no other login, analytics SDK, payment processor or AI service.\n\n5. Regional differences\nNone. The app works the same in all regions; the UI follows the device language (Korean or English).\n\n6. Regulated industry / third-party material\nNot applicable. All code, artwork and text are original.",
@@ -45,6 +95,26 @@
       "en-US": {
         "name": "Remove Ads",
         "description": "Removes all ads; hints without watching ads"
+      },
+      "ja": {
+        "name": "広告を削除",
+        "description": "すべての広告を削除し、広告なしでヒントを使えます"
+      },
+      "zh-Hant": {
+        "name": "移除廣告",
+        "description": "移除所有廣告，使用提示也不必看廣告"
+      },
+      "es-ES": {
+        "name": "Quitar anuncios",
+        "description": "Quita todos los anuncios; pistas sin anuncios"
+      },
+      "es-MX": {
+        "name": "Quitar anuncios",
+        "description": "Quita todos los anuncios; pistas sin anuncios"
+      },
+      "de-DE": {
+        "name": "Werbung entfernen",
+        "description": "Keine Werbung mehr, Hinweise ohne Werbung"
       }
     },
     "review_note": "Non-consumable. On the home screen, scroll below the menu and tap \"광고 제거\" (Remove Ads). After purchase the banner and full-screen ads disappear and the hint button no longer counts hints or offers a rewarded ad. \"구매 복원\" (Restore Purchase) is next to it.",
@@ -56,5 +126,49 @@
   },
   "excluded_territories": [
     "CHN"
+  ],
+  "iaps": [
+    {
+      "product_id": "com.mabangjin.game.hints20",
+      "reference_name": "Hint Pack 20",
+      "type": "CONSUMABLE",
+      "base_territory": "KOR",
+      "localizations": {
+        "ko": {
+          "name": "힌트 묶음",
+          "description": "힌트 20개를 바로 받습니다"
+        },
+        "en-US": {
+          "name": "Hint Pack",
+          "description": "Get 20 hints right away"
+        },
+        "ja": {
+          "name": "ヒントパック",
+          "description": "ヒント20個をすぐにもらえます"
+        },
+        "zh-Hant": {
+          "name": "提示包",
+          "description": "立即獲得 20 個提示"
+        },
+        "es-ES": {
+          "name": "Paquete de pistas",
+          "description": "Recibe 20 pistas al instante"
+        },
+        "es-MX": {
+          "name": "Paquete de pistas",
+          "description": "Recibe 20 pistas al instante"
+        },
+        "de-DE": {
+          "name": "Hinweispaket",
+          "description": "Sofort 20 Hinweise erhalten"
+        }
+      },
+      "review_note": "Consumable. Shown only while ads are on (before Remove Ads). In the \"더보기\" (More) tab, tap \"힌트 20개 구매\" (Buy 20 Hints) under \"힌트 묶음\" (Hint Pack); it is also offered when the hint button runs out in a game. Each purchase adds 20 hints to the counter on the hint button.",
+      "review_screenshot": "store/iap/hint-pack.png",
+      "prices": {
+        "KOR": "1500",
+        "USA": "0.99"
+      }
+    }
   ]
 }

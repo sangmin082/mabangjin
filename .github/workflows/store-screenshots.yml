@@ -11,7 +11,7 @@ on:
 jobs:
   screenshots:
     runs-on: macos-26
-    timeout-minutes: 40
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -33,7 +33,7 @@ jobs:
       - name: Take screenshots
         run: |
           set -o pipefail
-          for lang in ko en; do
+          for lang in ko en ja zh-Hant es de; do
             TEST_RUNNER_STORE_LANG=$lang xcodebuild test \
               -project Mabangjin.xcodeproj \
               -scheme Mabangjin \
@@ -46,7 +46,7 @@ jobs:
       - name: Export
         if: always()
         run: |
-          for lang in ko en; do
+          for lang in ko en ja zh-Hant es de; do
             mkdir -p "raw-$lang" "screenshots/$lang"
             xcrun xcresulttool export attachments --path "$RUNNER_TEMP/store-$lang.xcresult" --output-path "raw-$lang" || true
             LANG_DIR=$lang python3 - <<'PY'

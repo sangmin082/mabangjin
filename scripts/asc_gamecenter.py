@@ -6,12 +6,34 @@
 
 환경 변수: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH, DRY_RUN(선택)
 """
+import datetime
 import json
 import sys
 
 from asc_metadata import call, summary, upload_asset
 
 LOCALES = {"ko": "ko", "en": "en-US"}
+# 번역 파일의 언어 → App Store Connect 언어
+EXTRA_LOCALES = {"ja": ["ja"], "zh-Hant": ["zh-Hant"], "es": ["es-ES", "es-MX"], "de": ["de-DE"]}
+
+
+def extra_translations():
+    """scripts/translations/<언어>.json 의 gamecenter 부분 {ASC 언어: 표}"""
+    tables = {}
+    for name, locales in EXTRA_LOCALES.items():
+        try:
+            data = json.load(open(f"scripts/translations/{name}.json")).get("gamecenter", {})
+        except FileNotFoundError:
+            continue
+        for locale in locales:
+            tables[locale] = data
+    return tables
+
+
+def next_monday_utc():
+    today = datetime.datetime.now(datetime.timezone.utc).date()
+    monday = today + datetime.timedelta(days=(7 - today.weekday()) % 7 or 7)
+    return f"{monday.isoformat()}T00:00:00.000Z"
 
 
 def detail_id(app_id):
@@ -41,7 +63,12 @@ def leaderboards(detail, items):
                 "type": "gameCenterLeaderboards",
                 "attributes": {
                     "referenceName": item["ref"], "vendorIdentifier": item["id"],
-                    "defaultFormatter": "INTEGER", "submissionType": "BEST_SCORE", "scoreSortType": "DESC",
+                    "defaultFormatter": item.get("formatter", "INTEGER"), "submissionType": "BEST_SCORE",
+                    "scoreSortType": item.get("sort", "DESC"),
+                    # 매주 다시 시작하는 순위표
+                    **({"recurrenceStartDate": next_monday_utc(),
+                        "recurrenceDuration": f"P{item['recurring_days']}D",
+                        "recurrenceRule": "FREQ=WEEKLY;INTERVAL=1"} if item.get("recurring_days") else {}),
                 },
                 "relationships": {"gameCenterDetail": {"data": {"type": "gameCenterDetails", "id": detail}}}}})
             board = ((made or {}).get("data") or {}).get("id")
@@ -51,12 +78,21 @@ def leaderboards(detail, items):
         else:
             summary(f"- 순위표 {item['ref']}: 이미 있음")
         have_locs = localizations("gameCenterLeaderboards", board)
+        wanted = {}
         for short, locale in LOCALES.items():
+            wanted[locale] = {"name": item[short], "suffix": item[f"suffix_{short}"],
+                              "suffix_one": item["suffix_one_en"] if short == "en" else ""}
+        for locale, table in extra_translations().items():
+            if item["id"] in table.get("leaderboards", {}):
+                wanted[locale] = table["leaderboards"][item["id"]]
+        for locale, values in wanted.items():
             if locale in have_locs:
                 continue
-            attrs = {"locale": locale, "name": item[short], "formatterSuffix": item[f"suffix_{short}"]}
-            if short == "en":
-                attrs["formatterSuffixSingular"] = item["suffix_one_en"]
+            attrs = {"locale": locale, "name": values["name"]}
+            if values.get("suffix"):
+                attrs["formatterSuffix"] = values["suffix"]
+            if values.get("suffix_one"):
+                attrs["formatterSuffixSingular"] = values["suffix_one"]
             ok = call("POST", "/v1/gameCenterLeaderboardLocalizations", soft=True, body={"data": {
                 "type": "gameCenterLeaderboardLocalizations", "attributes": attrs,
                 "relationships": {"gameCenterLeaderboard": {"data": {"type": "gameCenterLeaderboards", "id": board}}}}})
@@ -82,10 +118,14 @@ def achievements(detail, items):
         else:
             summary(f"- 업적 {item['ref']}: 이미 있음")
         have_locs = localizations("gameCenterAchievements", ach)
-        for short, locale in LOCALES.items():
+        wanted = {locale: item[short] for short, locale in LOCALES.items()}
+        for locale, table in extra_translations().items():
+            if item["id"] in table.get("achievements", {}):
+                wanted[locale] = table["achievements"][item["id"]]
+        for locale, texts in wanted.items():
             loc = have_locs.get(locale)
             if not loc:
-                name, before, after = item[short]
+                name, before, after = texts
                 made = call("POST", "/v1/gameCenterAchievementLocalizations", soft=True, body={"data": {
                     "type": "gameCenterAchievementLocalizations",
                     "attributes": {"locale": locale, "name": name,

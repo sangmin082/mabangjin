@@ -223,13 +223,32 @@ INFO_EN = {
 }
 
 
-def catalog(entries):
+# 그 밖의 언어: scripts/translations/<언어>.json (앱 코드의 언어 이름 → 파일 이름)
+LANGUAGES = {"ja": "ja", "zh-Hant": "zh-Hant", "es": "es", "de": "de"}
+
+
+def translations(section):
+    """언어별 번역표 {언어: {한국어 키(또는 Info.plist 키): 번역}}"""
+    tables = {}
+    for language, name in LANGUAGES.items():
+        path = ROOT / "scripts" / "translations" / f"{name}.json"
+        if path.exists():
+            tables[language] = json.loads(path.read_text()).get(section, {})
+    return tables
+
+
+def catalog(entries, section="app"):
     strings = {}
+    others = translations(section)
     for ko in sorted(entries):
-        strings[ko] = {"localizations": {
+        localizations = {
             "en": {"stringUnit": {"state": "translated", "value": entries[ko]}},
             "ko": {"stringUnit": {"state": "translated", "value": INFO_KO.get(ko, ko)}},
-        }}
+        }
+        for language, table in others.items():
+            if ko in table:
+                localizations[language] = {"stringUnit": {"state": "translated", "value": table[ko]}}
+        strings[ko] = {"localizations": localizations}
     return json.dumps({"sourceLanguage": "ko", "strings": strings, "version": "1.0"},
                       ensure_ascii=False, indent=2) + "\n"
 
@@ -267,7 +286,16 @@ if __name__ == "__main__":
             print("표에 없음:", key)
         for key in unused:
             print("코드에 없음:", key)
+        for language, table in translations("app").items():
+            gaps = sorted(set(STRINGS) - set(table))
+            for key in gaps:
+                print(f"{language} 번역 없음:", key)
+            missing = missing or gaps
         sys.exit(1 if missing else 0)
     (APP / "Localizable.xcstrings").write_text(catalog(STRINGS))
-    (APP / "InfoPlist.xcstrings").write_text(catalog(INFO_EN))
+    (APP / "InfoPlist.xcstrings").write_text(catalog(INFO_EN, "info"))
+    for language, table in translations("app").items():
+        missing = sorted(set(STRINGS) - set(table))
+        if missing:
+            print(f"{language}: 번역 없음 {len(missing)}개: {missing[:5]}")
     print(f"{len(STRINGS)}개 문구를 썼습니다")

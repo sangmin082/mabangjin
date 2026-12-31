@@ -166,6 +166,10 @@
 			knownRegions = (
 				ko,
 				en,
+				ja,
+				"zh-Hant",
+				es,
+				de,
 				Base,
 			);
 			mainGroup = FA0000000000000000000002;

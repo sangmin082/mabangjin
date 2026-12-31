@@ -6,12 +6,14 @@ import XCTest
 final class StoreScreenshots: XCTestCase {
 
     private var app: XCUIApplication!
-    private let isEnglish = ProcessInfo.processInfo.environment["STORE_LANG"] == "en"
+    /// ko, en, ja, zh-Hant, es, de
+    private let storeLanguage = ProcessInfo.processInfo.environment["STORE_LANG"] ?? "ko"
+    private static let locales = ["ko": "ko_KR", "en": "en_US", "ja": "ja_JP", "zh-Hant": "zh_TW", "es": "es_ES", "de": "de_DE"]
 
     override func setUp() {
         continueAfterFailure = false
         app = XCUIApplication()
-        let language = isEnglish ? ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"] : ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
+        let language = ["-AppleLanguages", "(\(storeLanguage))", "-AppleLocale", Self.locales[storeLanguage] ?? "ko_KR"]
         // 지도는 13단계까지 깬 모습으로 찍는다
         app.launchArguments = language + ["-uiTestReset"] + (name.contains("test1_Map") ? ["-uiTestLevels", "13"] : []) + (name.contains("test7_Versus") ? ["-uiTestVersus"] : [])
         app.launch()

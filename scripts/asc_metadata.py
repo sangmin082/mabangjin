@@ -252,6 +252,15 @@ def upload_asset(kind, parent_relationship, parent_type, parent_id, path, checks
     }}) is not None
 
 
+# 승인된 상품은 이름과 설명을 고칠 수 없다 (새 언어는 더할 수 있다)
+LOCKED_IAP_STATES = {"APPROVED", "WAITING_FOR_REVIEW", "IN_REVIEW"}
+
+
+def item_state(iap_id):
+    now = call("GET", f"/v2/inAppPurchases/{iap_id}", soft=True)
+    return (now or {}).get("data", {}).get("attributes", {}).get("state")
+
+
 def set_in_app_purchase(app_id, iap, excluded=()):
     """인앱결제 상품(비소모성)을 만들고 이름·설명·가격·판매 국가·심사용 스크린샷을 넣는다.
     이미 있는 것은 고치고, 가격과 판매 국가는 정해져 있으면 건드리지 않는다. 항목별 상태를 돌려준다."""
@@ -271,7 +280,7 @@ def set_in_app_purchase(app_id, iap, excluded=()):
         made = call("POST", "/v2/inAppPurchases", soft=True, body={"data": {
             "type": "inAppPurchases",
             "attributes": {"name": iap["reference_name"], "productId": iap["product_id"],
-                           "inAppPurchaseType": "NON_CONSUMABLE", "reviewNote": iap["review_note"]},
+                           "inAppPurchaseType": iap.get("type", "NON_CONSUMABLE"), "reviewNote": iap["review_note"]},
             "relationships": {"app": {"data": {"type": "apps", "id": app_id}}},
         }})
         if made is None:
@@ -287,6 +296,8 @@ def set_in_app_purchase(app_id, iap, excluded=()):
     existing = {x["attributes"]["locale"]: x for x in listed.get("data", [])}
     done = 0
     for locale, values in iap["localizations"].items():
+        if locale in existing and item_state(iap_id) in LOCKED_IAP_STATES:
+            continue
         if locale in existing:
             ok = call("PATCH", f"/v1/inAppPurchaseLocalizations/{existing[locale]['id']}", soft=True, body={"data": {
                 "type": "inAppPurchaseLocalizations", "id": existing[locale]["id"], "attributes": values}})
@@ -553,6 +564,9 @@ def main():
     excluded = set(meta.get("excluded_territories", []))
     age_ok = set_age_rating(info["id"], advertising=bool(meta.get("ads")))
     iap_state = set_in_app_purchase(app_id, meta["iap"], excluded) if meta.get("iap") else {}
+    for extra in meta.get("iaps", []):
+        for key, value in set_in_app_purchase(app_id, extra, excluded).items():
+            summary(f"- {extra['reference_name']} {key}: {value}")
     rights_ok = call("PATCH", f"/v1/apps/{app_id}", soft=True, body={"data": {
         "type": "apps", "id": app_id,
         "attributes": {"contentRightsDeclaration": "DOES_NOT_USE_THIRD_PARTY_CONTENT"}}}) is not None

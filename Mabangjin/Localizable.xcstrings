@@ -14,6 +14,30 @@
             "state": "translated",
             "value": "%lld/%lld 완료"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/%lld 完了"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已完成 %lld/%lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/%lld completados"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/%lld geschafft"
+          }
         }
       }
     },
@@ -29,6 +53,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld개 풀이"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld問クリア"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已解 %lld 題"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld resueltos"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld gelöst"
           }
         }
       }
@@ -46,6 +94,30 @@
             "state": "translated",
             "value": "%lld개 풀이, 최고 기록 %@"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld問クリア、ベスト %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已解 %lld 題，最佳紀錄 %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld resueltos, récord %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld gelöst, Bestzeit %@"
+          }
         }
       }
     },
@@ -61,6 +133,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld단계"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステージ%lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 關"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nivel %lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stufe %lld"
           }
         }
       }
@@ -78,6 +174,30 @@
             "state": "translated",
             "value": "%lld단계 도전"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステージ%lldに挑戦"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "挑戰第 %lld 關"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jugar nivel %lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stufe %lld spielen"
+          }
         }
       }
     },
@@ -93,6 +213,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld단계 완료"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステージ%lld クリア"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 關過關"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nivel %lld superado"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stufe %lld geschafft"
           }
         }
       }
@@ -110,6 +254,30 @@
             "state": "translated",
             "value": "%lld단계가 기다리고 있어요"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステージ%lldが待っています"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 關正在等你"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El nivel %lld te está esperando"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stufe %lld wartet auf dich"
+          }
         }
       }
     },
@@ -125,6 +293,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld일 남음"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "残り%lld日"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剩餘 %lld 天"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quedan %lld días"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch %lld Tage"
           }
         }
       }
@@ -142,6 +334,30 @@
             "state": "translated",
             "value": "%lld초 더 하기"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld秒追加"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "延長 %lld 秒"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld segundos más"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Sekunden mehr"
+          }
         }
       }
     },
@@ -157,6 +373,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "1:1 대전"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1対1対戦"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1:1 對戰"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duelo 1:1"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1:1-Duell"
           }
         }
       }
@@ -174,6 +414,30 @@
             "state": "translated",
             "value": "1만 놓인 %lld×%lld 빈 판"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1だけ置かれた%lld×%lldの空の盤面"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只放了 1 的 %lld×%lld 空白盤面"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablero vacío de %lld×%lld, solo con el 1"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leeres %lld×%lld-Brett, nur die 1 liegt"
+          }
         }
       }
     },
@@ -189,6 +453,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "1만 놓인 빈 판입니다. 합만 맞으면 어떤 배치든 정답입니다."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1だけ置かれた空の盤面です。合計さえ合えば、どんな並べ方でも正解です。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只放了 1 的空白盤面。只要總和正確，任何排列都是正確答案。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un tablero vacío con solo el 1 colocado. Cualquier disposición cuyas sumas cuadren es correcta."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein leeres Brett, auf dem nur die 1 liegt. Jede Anordnung mit stimmenden Summen ist richtig."
           }
         }
       }
@@ -206,6 +494,30 @@
             "state": "translated",
             "value": "1부터 칸 수만큼의 수를 한 번씩 써서 가로줄, 세로줄, 두 대각선의 합을 모두 같게 만듭니다."
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1からマスの数までの数字を1回ずつ使い、横の列、縦の列、2本の対角線の合計をすべて同じにします。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將 1 到格子總數的每個數字各用一次，讓每一橫列、每一直行和兩條對角線的總和全部相等。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa una vez cada número desde el 1 hasta el número de casillas, de modo que todas las filas, todas las columnas y las dos diagonales sumen lo mismo."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwende jede Zahl von 1 bis zur Anzahl der Felder genau einmal, sodass jede Zeile, jede Spalte und beide Diagonalen die gleiche Summe ergeben."
+          }
         }
       }
     },
@@ -221,6 +533,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "1에서 시작해 오른쪽으로 두 칸, 아래로 한 칸씩 건너뛰며 다음 수를 놓습니다. 판을 벗어나면 반대편으로 넘어가고, 갈 칸에 이미 수가 있으면 왼쪽으로 한 칸 옮깁니다. 1이 어디에 있든 통합니다."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1から始めて、右に2マス、下に1マスずつ跳びながら次の数字を置きます。盤面からはみ出したら反対側へ回り込み、進む先のマスがすでに埋まっていたら左に1マスずらします。1がどこにあっても使える方法です。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "從 1 開始，每次往右跳兩格、往下跳一格放下一個數字。超出盤面時從另一側繞回來；如果要去的格子已經有數字，就改往左移一格。無論 1 在哪裡都適用。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desde el 1, salta dos casillas a la derecha y una hacia abajo para cada número siguiente. Si sales del tablero, continúa por el lado opuesto; si la casilla está ocupada, muévete una casilla a la izquierda. Funciona esté donde esté el 1."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spring von der 1 aus für jede nächste Zahl zwei Felder nach rechts und eins nach unten. Verlässt du das Brett, geht es auf der gegenüberliegenden Seite weiter; ist das Feld schon belegt, gehst du stattdessen ein Feld nach links. Das klappt, egal wo die 1 liegt."
           }
         }
       }
@@ -238,6 +574,30 @@
             "state": "translated",
             "value": "1을 맨 윗줄 가운데에 놓고, 오른쪽 위 칸으로 올라가며 다음 수를 놓습니다. 판을 벗어나면 반대편으로 넘어가고, 갈 칸에 이미 수가 있으면 바로 아래 칸에 놓습니다."
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1を一番上の列の真ん中に置き、右上のマスへ進みながら次の数字を置きます。盤面からはみ出したら反対側へ回り込み、進む先のマスがすでに埋まっていたら、すぐ下のマスに置きます。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把 1 放在最上面一列的正中間，接著每次往右上方移一格放下一個數字。超出盤面時從另一側繞回來；如果要去的格子已經有數字，就改放在正下方的格子。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pon el 1 en el centro de la fila superior y coloca cada número siguiente subiendo una casilla en diagonal hacia la derecha. Si sales del tablero, continúa por el lado opuesto; si la casilla está ocupada, baja una casilla."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lege die 1 in die Mitte der obersten Zeile und setze jede nächste Zahl ein Feld schräg nach rechts oben. Verlässt du das Brett, geht es auf der gegenüberliegenden Seite weiter; ist das Feld schon belegt, setzt du die Zahl stattdessen ein Feld darunter."
+          }
         }
       }
     },
@@ -253,6 +613,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "1이 다른 칸에 있을 때 (5×5, 7×7)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1がほかのマスにあるとき（5×5、7×7）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "當 1 在其他格子時（5×5、7×7）"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si el 1 está en otro sitio (5×5, 7×7)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn die 1 woanders liegt (5×5, 7×7)"
           }
         }
       }
@@ -270,6 +654,30 @@
             "state": "translated",
             "value": "6×6 보통, %lld일 연속"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6×6 ふつう、%lld日連続"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6×6 普通，連續 %lld 天"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6×6 Normal, racha de %lld días"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6×6 Mittel, %lld Tage in Folge"
+          }
         }
       }
     },
@@ -285,6 +693,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "6×6 보통, 매일 새 퍼즐"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6×6 ふつう、毎日新しいパズル"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6×6 普通，每天都有新謎題"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6×6 Normal, uno nuevo cada día"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6×6 Mittel, jeden Tag neu"
           }
         }
       }
@@ -302,6 +734,30 @@
             "state": "translated",
             "value": "7×7 자유 작성을 한 시간 안에 끝내야 합니다. 들어가는 순간 시간이 흐르고, 나가도 멈추지 않습니다. 합계는 맞았는지만 알려 줍니다."
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7×7のフリー作成を1時間以内に完成させます。入った瞬間から時間が進み、途中で出ても止まりません。合計は合っているかどうかだけを教えてくれます。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "必須在一小時內完成 7×7 自由排列。進入的瞬間開始計時，離開也不會暫停。總和只會告訴你對或錯。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un 7×7 en modo libre que debes terminar en una hora. El reloj arranca en cuanto entras y no se detiene aunque salgas. Las líneas solo te dicen si están bien o mal."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein 7×7-Brett im freien Bauen, das du in einer Stunde schaffen musst. Die Uhr läuft ab dem Moment, in dem du startest, und hält nicht an, wenn du gehst. Die Linien zeigen nur richtig oder falsch."
+          }
         }
       }
     },
@@ -317,6 +773,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "7×7 한 시간 제한, %lld번 통과"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7×7を1時間以内に、%lld回合格"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7×7 限時一小時，已通過 %lld 次"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7×7 en una hora, superada %lld veces"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7×7 in einer Stunde, %lld-mal bestanden"
           }
         }
       }
@@ -334,6 +814,30 @@
             "state": "translated",
             "value": "7×7 한 시간 제한, 1만 놓인 빈 판"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7×7を1時間以内に、1だけ置かれた空の盤面"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7×7 限時一小時，只放了 1 的空白盤面"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7×7 en una hora, solo con el 1"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7×7 in einer Stunde, nur die 1 liegt"
+          }
         }
       }
     },
@@ -349,6 +853,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Game Center 로그인"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game Centerにサインイン"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "登入 Game Center"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar sesión en Game Center"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei Game Center anmelden"
           }
         }
       }
@@ -366,6 +894,30 @@
             "state": "translated",
             "value": "Game Center에 로그인할 수 없습니다. 설정 앱의 Game Center에서 로그인한 뒤 다시 시도해 주세요"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game Centerにサインインできません。設定アプリのGame Centerでサインインしてから、もう一度お試しください"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法登入 Game Center。請在「設定」App 的 Game Center 中登入後再試一次"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo iniciar sesión en Game Center. Inicia sesión en Ajustes > Game Center y vuelve a intentarlo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anmeldung bei Game Center nicht möglich. Melde dich unter Einstellungen > Game Center an und versuch es dann erneut"
+          }
         }
       }
     },
@@ -381,6 +933,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Game Center에서 별, 단계, 대전 순위 보기"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game Centerで星、ステージ、対戦のランキングを見る"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Game Center 查看星星、關卡與對戰排名"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mira tus rankings de estrellas, niveles y partidas en Game Center"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Ranglisten für Sterne, Stufen und Duelle in Game Center"
           }
         }
       }
@@ -398,6 +974,30 @@
             "state": "translated",
             "value": "가로, 세로, 대각선의 합을 모두 같게"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "縦、横、斜めの合計をすべて同じに"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讓橫列、直行、對角線的總和全部相等"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Que todas las filas, columnas y diagonales sumen lo mismo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jede Zeile, Spalte und Diagonale mit gleicher Summe"
+          }
         }
       }
     },
@@ -413,6 +1013,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "가장 높은 등급입니다"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最高ランクです"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已達最高段位"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estás en el rango más alto"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast den höchsten Rang"
           }
         }
       }
@@ -430,6 +1054,30 @@
             "state": "translated",
             "value": "같은 퍼즐을 먼저 완성하는 사람이 이깁니다"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同じパズルを先に完成させた人の勝ち"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先完成同一道謎題的人獲勝"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gana quien termine primero el mismo puzle"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wer dasselbe Rätsel zuerst löst, gewinnt"
+          }
         }
       }
     },
@@ -445,6 +1093,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "개인정보 설정"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プライバシー設定"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隱私權設定"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes de privacidad"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datenschutz"
           }
         }
       }
@@ -462,6 +1134,30 @@
             "state": "translated",
             "value": "걸린 시간"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タイム"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用時"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiempo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeit"
+          }
         }
       }
     },
@@ -477,6 +1173,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "걸린 시간 %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タイム %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用時 %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiempo: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeit %@"
           }
         }
       }
@@ -494,6 +1214,30 @@
             "state": "translated",
             "value": "결과 공유"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "結果をシェア"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分享結果"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartir resultado"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ergebnis teilen"
+          }
         }
       }
     },
@@ -509,6 +1253,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "결제를 마치지 못했습니다"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入を完了できませんでした"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法完成付款"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo completar la compra"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Kauf wurde nicht abgeschlossen"
           }
         }
       }
@@ -526,6 +1294,30 @@
             "state": "translated",
             "value": "고대 유적"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "古代遺跡"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "古代遺跡"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruinas Antiguas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alte Ruinen"
+          }
         }
       }
     },
@@ -541,6 +1333,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "광고 보고 %lld초 더"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "広告を見て%lld秒追加"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "看廣告延長 %lld 秒"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mira un anuncio: %lld s más"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Werbung ansehen für %lld Sek. mehr"
           }
         }
       }
@@ -558,6 +1374,30 @@
             "state": "translated",
             "value": "광고 보고 하트 1개 받기"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "広告を見てハートを1個もらう"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "看廣告獲得 1 顆愛心"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mira un anuncio y gana 1 corazón"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Werbung ansehen für 1 Herz"
+          }
         }
       }
     },
@@ -573,6 +1413,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "광고 보기"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "広告を見る"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "看廣告"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver anuncio"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Werbung ansehen"
           }
         }
       }
@@ -590,6 +1454,30 @@
             "state": "translated",
             "value": "광고 제거"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "広告を削除"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除廣告"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar anuncios"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Werbung entfernen"
+          }
         }
       }
     },
@@ -605,6 +1493,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "광고 제거 (하트 무제한)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "広告を削除（ハート無制限）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除廣告（愛心無限）"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar anuncios (corazones ilimitados)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Werbung entfernen (unbegrenzt Herzen)"
           }
         }
       }
@@ -622,6 +1534,30 @@
             "state": "translated",
             "value": "광고를 보면 힌트 %lld개, 힌트 묶음을 사면 %lld개를 받습니다"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "広告を見るとヒント%lld個、ヒントパックを買うと%lld個もらえます"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "觀看廣告可獲得 %lld 個提示，購買提示包可獲得 %lld 個"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mira un anuncio y recibe %lld pistas, o compra un paquete y recibe %lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sieh dir Werbung an für %lld Hinweise oder kauf ein Hinweispaket für %lld"
+          }
         }
       }
     },
@@ -637,6 +1573,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "구름 섬"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "雲の島"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "雲之島"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isla de las Nubes"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wolkeninsel"
           }
         }
       }
@@ -654,6 +1614,30 @@
             "state": "translated",
             "value": "구매 복원"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入を復元"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回復購買項目"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar compra"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kauf wiederherstellen"
+          }
         }
       }
     },
@@ -669,6 +1653,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "규칙"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ルール"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "規則"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reglas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regeln"
           }
         }
       }
@@ -686,6 +1694,30 @@
             "state": "translated",
             "value": "규칙과 작성법"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ルールと作り方"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "規則與解法"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reglas y métodos"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regeln & Methoden"
+          }
         }
       }
     },
@@ -701,6 +1733,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "금 등급"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゴールドランク"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "黃金段位"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rango Oro"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gold-Rang"
           }
         }
       }
@@ -718,6 +1774,30 @@
             "state": "translated",
             "value": "기록"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "記録"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "紀錄"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Récords"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistik"
+          }
         }
       }
     },
@@ -733,6 +1813,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "끝에 무엇이 있을까요"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その先には何が待っている？"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "盡頭會有什麼呢"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué te espera en la cima?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was wartet am Gipfel?"
           }
         }
       }
@@ -750,6 +1854,30 @@
             "state": "translated",
             "value": "나"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あなた"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tú"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du"
+          }
         }
       }
     },
@@ -765,6 +1893,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "나가기"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "やめる"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "離開"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salir"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlassen"
           }
         }
       }
@@ -782,6 +1934,30 @@
             "state": "translated",
             "value": "놓는 법, 합계 읽는 법"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タイルの置き方、合計の見方"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "放置方式，總和看法"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo colocar fichas y leer las sumas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plättchen legen, Summen lesen"
+          }
         }
       }
     },
@@ -797,6 +1973,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "놓은 타일을 모두 치울까요?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "置いたタイルをすべて外しますか？"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要收回所有已放置的方塊嗎？"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Quitar todas las fichas colocadas?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle gelegten Plättchen zurücknehmen?"
           }
         }
       }
@@ -814,6 +2014,30 @@
             "state": "translated",
             "value": "놓을 칸을 누르세요"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "置くマスをタップ"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "點一下要放置的格子"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca una casilla para colocarla"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf ein Feld"
+          }
         }
       }
     },
@@ -829,6 +2053,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "놓을 타일을 누르세요"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "置くタイルをタップ"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "點一下要放到這裡的方塊"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca una ficha para colocarla aquí"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf ein Plättchen"
           }
         }
       }
@@ -846,6 +2094,30 @@
             "state": "translated",
             "value": "다 채웠지만 합이 맞지 않는 줄이 있습니다"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部埋まりましたが、合計が合わない列があります"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已全部填滿，但有些線的總和不對"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El tablero está lleno, pero algunas líneas no cuadran"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles belegt, aber manche Linien stimmen nicht"
+          }
         }
       }
     },
@@ -861,6 +2133,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "다섯 판 합계 %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5問の合計 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "五道謎題總計 %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total de cinco puzles: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesamtzeit aller fünf: %@"
           }
         }
       }
@@ -878,6 +2174,30 @@
             "state": "translated",
             "value": "다시 도전"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再挑戦"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再次挑戰"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reintentar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nochmal"
+          }
         }
       }
     },
@@ -893,6 +2213,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "다시 하기"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "やり直す"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重做"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rehacer"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiederholen"
           }
         }
       }
@@ -910,6 +2254,30 @@
             "state": "translated",
             "value": "다음 단계"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "次のステージ"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一關"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siguiente nivel"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nächste Stufe"
+          }
         }
       }
     },
@@ -925,6 +2293,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "다음 등급까지 %lld승"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "次のランクまであと%lld勝"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再贏 %lld 場升至下一段位"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld victorias más para el siguiente rango"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch %lld Siege bis zum nächsten Rang"
           }
         }
       }
@@ -942,6 +2334,30 @@
             "state": "translated",
             "value": "다음 퍼즐"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "次のパズル"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一題"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siguiente puzle"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nächstes Rätsel"
+          }
         }
       }
     },
@@ -957,6 +2373,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "단계"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステージ"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "關卡"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niveles"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stufen"
           }
         }
       }
@@ -974,6 +2414,30 @@
             "state": "translated",
             "value": "닫기"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "閉じる"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "關閉"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließen"
+          }
         }
       }
     },
@@ -989,6 +2453,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "답이 하나뿐인 퍼즐"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "答えがひとつだけのパズル"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "唯一解謎題"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una única solución"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeweils nur eine Lösung"
           }
         }
       }
@@ -1006,6 +2494,30 @@
             "state": "translated",
             "value": "답이 하나뿐인 퍼즐입니다. 쉬움은 한 칸 남은 줄을 빼기만 해도 풀리고, 어려워질수록 남은 수를 따져 봐야 합니다."
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "答えがひとつだけのパズルです。かんたんは残り1マスの列を引き算するだけで解けますが、難しくなるほど残りの数字をよく考える必要があります。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每道謎題都只有一個答案。簡單難度只要用減法算出只剩一格的線就能解開；難度越高，越需要推敲還剩哪些數字。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada puzle tiene una única solución. Los fáciles se resuelven restando en líneas con un solo hueco; los más difíciles te obligan a razonar qué números quedan."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedes Rätsel hat genau eine Lösung. Leichte löst du schon, indem du bei Linien mit nur einer Lücke subtrahierst; je schwerer, desto mehr musst du überlegen, welche Zahlen noch übrig sind."
+          }
         }
       }
     },
@@ -1021,6 +2533,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "대전"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "対戦"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "對戰"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duelo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duell"
           }
         }
       }
@@ -1038,6 +2574,30 @@
             "state": "translated",
             "value": "대전 승수, 별, 단계 순위"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "対戦の勝利数、星、ステージのランキング"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "對戰勝場、星星、關卡排名"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rankings de victorias, estrellas y niveles"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ranglisten für Siege, Sterne und Stufen"
+          }
         }
       }
     },
@@ -1053,6 +2613,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "더보기"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その他"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更多"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehr"
           }
         }
       }
@@ -1070,6 +2654,30 @@
             "state": "translated",
             "value": "되돌리기"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "元に戻す"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "復原"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deshacer"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurück"
+          }
         }
       }
     },
@@ -1085,6 +2693,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "마방진"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "魔方陣"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "魔方陣"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuadrado mágico"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magisches Quadrat"
           }
         }
       }
@@ -1102,6 +2734,30 @@
             "state": "translated",
             "value": "마방진 오늘의 퍼즐 #%lld: %@"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "魔方陣 今日のパズル #%lld: %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "魔方陣 每日謎題 #%lld：%@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mabangjin, puzle del día #%lld: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magisches Quadrat, Tagesrätsel #%lld: %@"
+          }
         }
       }
     },
@@ -1117,6 +2773,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "마방진 완성"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "魔方陣が完成"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "魔方陣完成"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuadrado mágico completado"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magisches Quadrat fertig"
           }
         }
       }
@@ -1134,6 +2814,30 @@
             "state": "translated",
             "value": "마방진 주간 챌린지 다섯 판: %@"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "魔方陣 週間チャレンジ5問: %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "魔方陣 每週挑戰五道謎題：%@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mabangjin, reto semanal de cinco puzles: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magisches Quadrat, Wochen-Challenge, fünf Rätsel: %@"
+          }
         }
       }
     },
@@ -1149,6 +2853,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "마방진의 탑"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "魔方陣の塔"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "魔方陣之塔"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torre de los Cuadrados"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turm der Quadrate"
           }
         }
       }
@@ -1166,6 +2894,30 @@
             "state": "translated",
             "value": "마방진이 마음에 드셨다면 App Store에서 응원해 주세요"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "魔方陣を気に入っていただけたら、App Storeで応援してください"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果你喜歡魔方陣，歡迎到 App Store 給我們評分鼓勵"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si te gusta Mabangjin, una valoración en el App Store nos ayuda mucho"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gefällt dir Magisches Quadrat? Eine Bewertung im App Store hilft sehr"
+          }
         }
       }
     },
@@ -1181,6 +2933,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "먼저 완성하면 승리"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先に完成させたら勝ち"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先完成者獲勝"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gana quien termine primero"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wer zuerst fertig ist, gewinnt"
           }
         }
       }
@@ -1198,6 +2974,30 @@
             "state": "translated",
             "value": "모두 같은 퍼즐 다섯 판, 합계 시간으로 순위"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全員が同じ5問に挑戦、合計タイムでランキング"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有人挑戰同樣的五道謎題，依總時間排名"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los mismos cinco puzles para todos, ranking por tiempo total"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fünf gleiche Rätsel für alle, gewertet nach Gesamtzeit"
+          }
         }
       }
     },
@@ -1213,6 +3013,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "모두 치우기"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部外す"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部清除"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar todo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles leeren"
           }
         }
       }
@@ -1230,6 +3054,30 @@
             "state": "translated",
             "value": "모든 줄의 합이 같아지도록 타일을 놓으세요"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべての列の合計が同じになるようにタイルを置きましょう"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "放置方塊，讓每條線的總和都相同"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coloca las fichas para que todas las líneas sumen lo mismo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lege die Plättchen so, dass jede Linie die gleiche Summe hat"
+          }
         }
       }
     },
@@ -1245,6 +3093,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "미지의 땅"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知の大地"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知之地"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tierra ignota"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbekanntes Land"
           }
         }
       }
@@ -1262,6 +3134,30 @@
             "state": "translated",
             "value": "별"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "星"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "星星"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estrellas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sterne"
+          }
         }
       }
     },
@@ -1277,6 +3173,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "별빛 하늘"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "星空"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "星光天空"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cielo Estrellado"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sternenhimmel"
           }
         }
       }
@@ -1294,6 +3214,30 @@
             "state": "translated",
             "value": "별점 남기기"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリを評価"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "給予評分"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valorar la app"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App bewerten"
+          }
         }
       }
     },
@@ -1309,6 +3253,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "보통"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ふつう"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "普通"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mittel"
           }
         }
       }
@@ -1326,6 +3294,30 @@
             "state": "translated",
             "value": "복원할 구매가 없습니다"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "復元できる購入はありません"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有可回復的購買項目"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay compras que restaurar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Kauf zum Wiederherstellen"
+          }
         }
       }
     },
@@ -1341,6 +3333,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "붉은 협곡"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "赤い峡谷"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "赤紅峽谷"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cañón Rojo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rote Schlucht"
           }
         }
       }
@@ -1358,6 +3374,30 @@
             "state": "translated",
             "value": "빠른 매칭"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クイック対戦"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速配對"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partida rápida"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schnelles Duell"
+          }
         }
       }
     },
@@ -1373,6 +3413,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "사막"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "砂漠"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沙漠"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desierto"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wüste"
           }
         }
       }
@@ -1390,6 +3454,30 @@
             "state": "translated",
             "value": "상대"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相手"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "對手"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rival"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gegner"
+          }
         }
       }
     },
@@ -1405,6 +3493,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "상대가 나갔습니다"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相手が退出しました"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "對手已離開"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu rival ha abandonado"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Gegner hat das Duell verlassen"
           }
         }
       }
@@ -1422,6 +3534,30 @@
             "state": "translated",
             "value": "상대가 먼저 완성했습니다"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相手が先に完成させました"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "對手搶先完成了"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu rival terminó primero"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Gegner war schneller"
+          }
         }
       }
     },
@@ -1437,6 +3573,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "상대를 기다리는 중…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相手を待っています…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在等待對手…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esperando a un rival…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warte auf einen Gegner…"
           }
         }
       }
@@ -1454,6 +3614,30 @@
             "state": "translated",
             "value": "새 판"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しい盤面"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新盤面"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuevo tablero"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Brett"
+          }
         }
       }
     },
@@ -1469,6 +3653,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "새로운 6×6 퍼즐이 열렸어요"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しい6×6パズルが届きました"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新的 6×6 謎題開放了"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya hay un nuevo puzle de 6×6"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein neues 6×6-Rätsel ist da"
           }
         }
       }
@@ -1486,6 +3694,30 @@
             "state": "translated",
             "value": "설원"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "雪原"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "雪原"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Campo Nevado"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schneefeld"
+          }
         }
       }
     },
@@ -1501,6 +3733,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "수정 동굴"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "水晶の洞窟"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "水晶洞窟"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cueva de Cristal"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kristallhöhle"
           }
         }
       }
@@ -1518,6 +3774,30 @@
             "state": "translated",
             "value": "수정 등급"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリスタルランク"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "水晶段位"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rango Cristal"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kristall-Rang"
+          }
         }
       }
     },
@@ -1533,6 +3813,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "순위표"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ランキング"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排行榜"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clasificaciones"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ranglisten"
           }
         }
       }
@@ -1550,6 +3854,30 @@
             "state": "translated",
             "value": "순위표와 업적"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ランキングと実績"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排行榜與成就"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clasificaciones y logros"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ranglisten & Erfolge"
+          }
         }
       }
     },
@@ -1565,6 +3893,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "숲"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "森"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "森林"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bosque"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wald"
           }
         }
       }
@@ -1582,6 +3934,30 @@
             "state": "translated",
             "value": "쉬움"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "かんたん"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "簡單"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fácil"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leicht"
+          }
         }
       }
     },
@@ -1597,6 +3973,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "스테이지"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステージ"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "關卡"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niveles"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stufen"
           }
         }
       }
@@ -1614,6 +4014,30 @@
             "state": "translated",
             "value": "승"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "勝"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "勝"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Victorias"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siege"
+          }
         }
       }
     },
@@ -1629,6 +4053,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "승률"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "勝率"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "勝率"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "% de victorias"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siegquote"
           }
         }
       }
@@ -1646,6 +4094,30 @@
             "state": "translated",
             "value": "승리"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "勝利"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "勝利"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Ganaste!"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gewonnen"
+          }
         }
       }
     },
@@ -1661,6 +4133,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "시간 초과"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "時間切れ"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "時間到"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se acabó el tiempo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeit abgelaufen"
           }
         }
       }
@@ -1678,6 +4174,30 @@
             "state": "translated",
             "value": "시작"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スタート"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開始"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empezar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
         }
       }
     },
@@ -1693,6 +4213,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "시험 통과"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "試験に合格"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "試煉通過"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prueba superada"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfung bestanden"
           }
         }
       }
@@ -1710,6 +4254,30 @@
             "state": "translated",
             "value": "안개 늪"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "霧の沼"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "迷霧沼澤"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pantano Brumoso"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nebelsumpf"
+          }
         }
       }
     },
@@ -1725,6 +4293,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "알림"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notificaciones"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitteilungen"
           }
         }
       }
@@ -1742,6 +4334,30 @@
             "state": "translated",
             "value": "어려움"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "むずかしい"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "困難"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Difícil"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schwer"
+          }
         }
       }
     },
@@ -1757,6 +4373,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "연속"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "連続日数"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "連續天數"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Racha"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serie"
           }
         }
       }
@@ -1774,6 +4414,30 @@
             "state": "translated",
             "value": "연속 %lld일 기록을 이어 가세요"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld日連続の記録を伸ばしましょう"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "繼續保持連續 %lld 天的紀錄"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén tu racha de %lld días"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halte deine Serie von %lld Tagen am Laufen"
+          }
         }
       }
     },
@@ -1789,6 +4453,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "오늘 완료, %lld일 연속"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日は完了、%lld日連続"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日已完成，連續 %lld 天"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hecho hoy, racha de %lld días"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heute geschafft, %lld Tage in Folge"
           }
         }
       }
@@ -1806,6 +4494,30 @@
             "state": "translated",
             "value": "오늘의 퍼즐"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日のパズル"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每日謎題"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzle del día"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tagesrätsel"
+          }
         }
       }
     },
@@ -1821,6 +4533,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "옮길 칸을 누르세요. 한 번 더 누르면 타일이 빠집니다"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移動先のマスをタップ。もう一度タップするとタイルを外します"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "點一下要移往的格子。再點一次即可收回方塊"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca una casilla para moverla. Tócala otra vez para quitar la ficha"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf ein Feld, um es zu verschieben. Nochmal tippen nimmt das Plättchen zurück"
           }
         }
       }
@@ -1838,6 +4574,30 @@
             "state": "translated",
             "value": "은 등급"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シルバーランク"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "白銀段位"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rango Plata"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silber-Rang"
+          }
         }
       }
     },
@@ -1853,6 +4613,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 너머는 아직 지도에 없습니다"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この先はまだ地図にありません"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再往前的地方還不在地圖上"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más allá, el mapa sigue en blanco"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was dahinter liegt, steht noch auf keiner Karte"
           }
         }
       }
@@ -1870,6 +4654,30 @@
             "state": "translated",
             "value": "이번 주 완료, 합계 %@"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今週は達成、合計 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本週已完成，總計 %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semana completada, total %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Woche geschafft, gesamt %@"
+          }
         }
       }
     },
@@ -1885,6 +4693,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "이어 풀기"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "続きから"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "繼續解題"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiter"
           }
         }
       }
@@ -1902,6 +4734,30 @@
             "state": "translated",
             "value": "자유 작성"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フリー作成"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自由排列"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo libre"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freies Bauen"
+          }
         }
       }
     },
@@ -1917,6 +4773,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "작성법"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "作り方"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解法"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Métodos"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Methoden"
           }
         }
       }
@@ -1934,6 +4814,30 @@
             "state": "translated",
             "value": "잠시 뒤에 다시 시도해 주세요"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "しばらくしてからもう一度お試しください"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請稍後再試一次"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inténtalo de nuevo en un momento"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitte versuch es gleich noch einmal"
+          }
         }
       }
     },
@@ -1949,6 +4853,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "정상"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "頂上"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "山頂"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cumbre"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gipfel"
           }
         }
       }
@@ -1966,6 +4894,30 @@
             "state": "translated",
             "value": "주간 챌린지"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "週間チャレンジ"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每週挑戰"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reto semanal"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wochen-Challenge"
+          }
         }
       }
     },
@@ -1981,6 +4933,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "주간 챌린지 완료"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "週間チャレンジ達成"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每週挑戰完成"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reto semanal completado"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wochen-Challenge geschafft"
           }
         }
       }
@@ -1998,6 +4974,30 @@
             "state": "translated",
             "value": "지금 나가면 이번 대전은 패배로 기록됩니다"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今退出すると、この対戦は負けとして記録されます"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在離開的話，本場對戰將記為落敗"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si sales ahora, esta partida contará como derrota"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn du jetzt gehst, zählt dieses Duell als Niederlage"
+          }
         }
       }
     },
@@ -2013,6 +5013,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "지도로"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マップへ"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回地圖"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapa"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karte"
           }
         }
       }
@@ -2030,6 +5054,30 @@
             "state": "translated",
             "value": "지도의 다음 길이 열려 있어요. %lld단계에 도전해 보세요"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マップの次の道が開いています。ステージ%lldに挑戦しましょう"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "地圖上的下一條路已經開啟。來挑戰第 %lld 關吧"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El siguiente camino del mapa está abierto. Prueba el nivel %lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der nächste Weg auf der Karte ist frei. Versuch dich an Stufe %lld"
+          }
         }
       }
     },
@@ -2045,6 +5093,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "지역 %lld/%lld, 별 %lld개"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エリア %lld/%lld、星%lld個"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "區域 %lld/%lld，%lld 顆星"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Región %lld/%lld, %lld estrellas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebiet %lld/%lld, %lld Sterne"
           }
         }
       }
@@ -2062,6 +5134,30 @@
             "state": "translated",
             "value": "진행 공개"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "進行状況を公開"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "即時進度"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progreso en vivo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live-Fortschritt"
+          }
         }
       }
     },
@@ -2077,6 +5173,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "찾는 중"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検索中"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜尋中"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suche läuft"
           }
         }
       }
@@ -2094,6 +5214,30 @@
             "state": "translated",
             "value": "청동 등급"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ブロンズランク"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "青銅段位"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rango Bronce"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bronze-Rang"
+          }
         }
       }
     },
@@ -2109,6 +5253,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "초원"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "草原"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "草原"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pradera"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiese"
           }
         }
       }
@@ -2126,6 +5294,30 @@
             "state": "translated",
             "value": "최고 연승"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最高連勝"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最高連勝"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mejor racha"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beste Serie"
+          }
         }
       }
     },
@@ -2141,6 +5333,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "최종 시험"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最終試験"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最終試煉"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Prueba"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Prüfung"
           }
         }
       }
@@ -2158,6 +5374,30 @@
             "state": "translated",
             "value": "출발"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出発"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "起點"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salida"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
         }
       }
     },
@@ -2173,6 +5413,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "취소"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャンセル"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbrechen"
           }
         }
       }
@@ -2190,6 +5454,30 @@
             "state": "translated",
             "value": "친구 초대"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "友だちを招待"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "邀請好友"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invitar a un amigo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freund einladen"
+          }
         }
       }
     },
@@ -2205,6 +5493,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "타일 놓기"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タイルの置き方"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "放置方塊"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colocar fichas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plättchen legen"
           }
         }
       }
@@ -2222,6 +5534,30 @@
             "state": "translated",
             "value": "타일을 고르고 칸을 누르세요. 가장자리 숫자는 그 줄에 남은 합입니다"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タイルを選んでマスをタップ。端の数字はその列に残っている合計です"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選擇方塊後點一下格子。邊緣的數字是該線還差多少"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige una ficha y toca una casilla. Los números del borde indican cuánto le falta a cada línea"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle ein Plättchen und tippe auf ein Feld. Die Zahlen am Rand zeigen, was jeder Linie noch fehlt"
+          }
         }
       }
     },
@@ -2237,6 +5573,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "타일을 누르고 칸을 누르면 놓입니다. 칸을 먼저 눌러도 됩니다. 놓인 타일은 눌러서 다른 칸으로 옮기고, 한 번 더 누르면 빠집니다."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タイルをタップしてからマスをタップすると置けます。先にマスをタップしてもOKです。置いたタイルはタップして別のマスへ移動でき、もう一度タップすると外れます。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "點一下方塊再點一下格子即可放置。也可以先點格子。點一下已放置的方塊可移到其他格子，再點一次即可收回。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca una ficha y luego una casilla. También puedes tocar primero la casilla. Toca una ficha colocada para moverla a otra casilla; tócala otra vez para quitarla."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf ein Plättchen und dann auf ein Feld. Du kannst auch zuerst das Feld wählen. Tippe auf ein gelegtes Plättchen, um es auf ein anderes Feld zu verschieben; tippst du nochmal, nimmst du es zurück."
           }
         }
       }
@@ -2254,6 +5614,30 @@
             "state": "translated",
             "value": "틀린 자리에 있던 타일 %lld개를 돌려놓았습니다"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "間違った場所のタイル%lld個を戻しました"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已收回 %lld 個放錯位置的方塊"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se han retirado %lld fichas mal colocadas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld falsch gelegte Plättchen zurückgenommen"
+          }
         }
       }
     },
@@ -2269,6 +5653,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "판 오른쪽과 아래의 숫자는 그 줄이 목표까지 얼마나 남았는지입니다. 오른쪽 위와 아래 모서리는 두 대각선입니다. 줄이 맞으면 표시가 초록으로 바뀝니다."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "盤面の右と下の数字は、その列が目標まであといくつ必要かを示します。右上と右下の角は2本の対角線です。列が合うと表示が緑に変わります。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "盤面右側與下方的數字，代表該線距離目標還差多少。右上角與右下角是兩條對角線。線的總和正確時，標示會變成綠色。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los números a la derecha y debajo del tablero indican cuánto le falta a cada línea. Las dos esquinas de la derecha son las diagonales. Una línea completa se pone verde."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Zahlen rechts und unter dem Brett zeigen, wie viel jeder Linie noch bis zum Ziel fehlt. Die beiden rechten Ecken stehen für die Diagonalen. Stimmt eine Linie, wird die Anzeige grün."
           }
         }
       }
@@ -2286,6 +5694,30 @@
             "state": "translated",
             "value": "패"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "敗"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "敗"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Derrotas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niederlagen"
+          }
         }
       }
     },
@@ -2301,6 +5733,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "패배"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "敗北"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "落敗"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perdiste"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verloren"
           }
         }
       }
@@ -2318,6 +5774,30 @@
             "state": "translated",
             "value": "퍼즐"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パズル"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "謎題"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzles"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rätsel"
+          }
         }
       }
     },
@@ -2333,6 +5813,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "퍼즐 풀기"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パズル"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解謎"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzles"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rätsel"
           }
         }
       }
@@ -2350,6 +5854,30 @@
             "state": "translated",
             "value": "퍼즐을 만드는 중…"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パズルを作成中…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在產生謎題…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creando un puzle…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rätsel wird erstellt…"
+          }
         }
       }
     },
@@ -2365,6 +5893,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "하트 %lld개 남음"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ハート残り%lld個"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剩餘 %lld 顆愛心"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quedan %lld corazones"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch %lld Herzen"
           }
         }
       }
@@ -2382,6 +5934,30 @@
             "state": "translated",
             "value": "하트 무제한"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ハート無制限"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "愛心無限"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corazones ilimitados"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbegrenzt Herzen"
+          }
         }
       }
     },
@@ -2397,6 +5973,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "하트 받기"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ハートをもらう"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "獲得愛心"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conseguir corazón"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herz holen"
           }
         }
       }
@@ -2414,6 +6014,30 @@
             "state": "translated",
             "value": "하트가 가득 찼어요"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ハートが満タンになりました"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "愛心已經補滿了"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus corazones están llenos"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Herzen sind wieder voll"
+          }
         }
       }
     },
@@ -2429,6 +6053,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "하트가 다 찼을 때, 오늘의 퍼즐이 열렸을 때"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ハートが満タンになったとき、今日のパズルが届いたとき"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "愛心補滿時，以及每日謎題開放時"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuando tus corazones estén llenos y cuando haya un nuevo puzle del día"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn deine Herzen voll sind und ein neues Tagesrätsel bereitsteht"
           }
         }
       }
@@ -2446,6 +6094,30 @@
             "state": "translated",
             "value": "하트가 없습니다"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ハートがありません"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "愛心用完了"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin corazones"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Herzen mehr"
+          }
         }
       }
     },
@@ -2461,6 +6133,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "하트는 30분마다 하나씩 다시 찹니다"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ハートは30分ごとに1個回復します"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每 30 分鐘恢復 1 顆愛心"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se recupera un corazón cada 30 minutos"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle 30 Minuten füllt sich ein Herz wieder auf"
           }
         }
       }
@@ -2478,6 +6174,30 @@
             "state": "translated",
             "value": "한 번 구매하면 배너와 전면 광고가 사라지고 힌트를 광고 없이 씁니다"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一度購入するとバナー広告と全画面広告が消え、広告なしでヒントを使えます"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購買一次即可移除橫幅與全螢幕廣告，使用提示也不必看廣告"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con una sola compra se quitan los banners y anuncios a pantalla completa, y usas pistas sin ver anuncios"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einmal kaufen: Banner- und Vollbildwerbung verschwinden, und Hinweise gibt es ohne Werbung"
+          }
         }
       }
     },
@@ -2493,6 +6213,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "한 시간이 모두 흘렀습니다. 판은 사라집니다"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1時間が過ぎました。盤面は消えます"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一小時已經過去。盤面將會消失"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se acabó la hora. El tablero desaparece"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Stunde ist um. Das Brett verschwindet"
           }
         }
       }
@@ -2510,6 +6254,30 @@
             "state": "translated",
             "value": "한 줄의 합"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1列の合計"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每條線的總和"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suma de cada línea"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summe je Linie"
+          }
         }
       }
     },
@@ -2525,6 +6293,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "한 줄의 합 %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1列の合計 %lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每條線總和 %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada línea suma %lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summe je Linie: %lld"
           }
         }
       }
@@ -2542,6 +6334,30 @@
             "state": "translated",
             "value": "한 칸을 채웠습니다"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1マス埋めました"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已填入一格"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se ha rellenado una casilla"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Feld ausgefüllt"
+          }
         }
       }
     },
@@ -2557,6 +6373,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "합계 시간"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "合計タイム"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "總時間"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiempo total"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesamtzeit"
           }
         }
       }
@@ -2574,6 +6414,30 @@
             "state": "translated",
             "value": "합계 읽기"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "合計の見方"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "看懂總和"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer las sumas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summen lesen"
+          }
         }
       }
     },
@@ -2589,6 +6453,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "합이 맞지 않습니다"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "合計が合っていません"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "總和不相符"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las sumas no cuadran"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Summen stimmen nicht"
           }
         }
       }
@@ -2606,6 +6494,30 @@
             "state": "translated",
             "value": "호숫가"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "湖畔"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "湖畔"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orilla del lago"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seeufer"
+          }
         }
       }
     },
@@ -2621,6 +6533,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "홀수 판 (3×3, 5×5, 7×7)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "奇数の盤面（3×3、5×5、7×7）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "奇數盤面（3×3、5×5、7×7）"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tableros impares (3×3, 5×5, 7×7)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ungerade Bretter (3×3, 5×5, 7×7)"
           }
         }
       }
@@ -2638,6 +6574,30 @@
             "state": "translated",
             "value": "홈으로"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ホームへ"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回首頁"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicio"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum Start"
+          }
         }
       }
     },
@@ -2653,6 +6613,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "화산"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "火山"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "火山"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volcán"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vulkan"
           }
         }
       }
@@ -2670,6 +6654,30 @@
             "state": "translated",
             "value": "확인"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確定"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
         }
       }
     },
@@ -2685,6 +6693,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "힌트"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヒント"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提示"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pista"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinweis"
           }
         }
       }
@@ -2702,6 +6734,30 @@
             "state": "translated",
             "value": "힌트 %lld"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヒント %lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提示 %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pista %lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinweis %lld"
+          }
         }
       }
     },
@@ -2717,6 +6773,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "힌트 %lld개 구매"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヒント%lld個を購入"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購買 %lld 個提示"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprar %lld pistas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Hinweise kaufen"
           }
         }
       }
@@ -2734,6 +6814,30 @@
             "state": "translated",
             "value": "힌트 %lld개를 바로 받습니다. 지금 %lld개 남음"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヒント%lld個をすぐにゲット。現在の残り%lld個"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "立即獲得 %lld 個提示。目前剩餘 %lld 個"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recibe %lld pistas al instante. Te quedan %lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sofort %lld Hinweise erhalten. Du hast noch %lld"
+          }
         }
       }
     },
@@ -2749,6 +6853,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "힌트 %lld번"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヒント%lld回"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提示 %lld 次"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld pistas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Hinweise"
           }
         }
       }
@@ -2766,6 +6894,30 @@
             "state": "translated",
             "value": "힌트 +%lld"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヒント +%lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提示 +%lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pista +%lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinweis +%lld"
+          }
         }
       }
     },
@@ -2782,6 +6934,30 @@
             "state": "translated",
             "value": "힌트 묶음"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヒントパック"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提示包"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paquete de pistas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinweispaket"
+          }
         }
       }
     },
@@ -2797,6 +6973,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "힌트를 다 썼습니다"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヒントを使い切りました"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提示已用完"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te has quedado sin pistas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Hinweise mehr"
           }
         }
       }

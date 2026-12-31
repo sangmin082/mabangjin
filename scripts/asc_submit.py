@@ -66,20 +66,22 @@ def main():
     version = editable_version(app_id, meta["version"])
     summary(f"## 심사 제출: {meta['version']} ({version['attributes']['appStoreState']})")
 
-    # 인앱결제: 첫 상품은 앱 버전과 함께 심사받는다
-    if meta.get("iap"):
+    # 인앱결제: 새 상품은 앱 버전과 함께 심사받는다
+    for product in ([meta["iap"]] if meta.get("iap") else []) + meta.get("iaps", []):
         found = call("GET", f"/v1/apps/{app_id}/inAppPurchasesV2",
-                     {"filter[productId]": meta["iap"]["product_id"], "limit": 1})["data"]
-        if found:
-            iap = found[0]
-            state = iap["attributes"].get("state")
-            if state == "READY_TO_SUBMIT":
-                res = call("POST", "/v1/inAppPurchaseSubmissions", soft=True, body={"data": {
-                    "type": "inAppPurchaseSubmissions",
-                    "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": iap["id"]}}}}})
-                summary(f"- 인앱결제 제출: {'요청함' if res is not None else '**API로는 안 됨 — 웹의 버전 페이지에서 선택**'}")
-            else:
-                summary(f"- 인앱결제 상태: {state}")
+                     {"filter[productId]": product["product_id"], "limit": 1})["data"]
+        if not found:
+            summary(f"- 인앱결제 {product['product_id']}: **없음**")
+            continue
+        iap = found[0]
+        state = iap["attributes"].get("state")
+        if state == "READY_TO_SUBMIT":
+            res = call("POST", "/v1/inAppPurchaseSubmissions", soft=True, body={"data": {
+                "type": "inAppPurchaseSubmissions",
+                "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": iap["id"]}}}}})
+            summary(f"- 인앱결제 {product['product_id']} 제출: {'요청함' if res is not None else '**실패: 위 로그 확인**'}")
+        else:
+            summary(f"- 인앱결제 {product['product_id']} 상태: {state}")
 
     enable_game_center(app_id, version["id"])
 

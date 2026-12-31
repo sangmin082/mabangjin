@@ -144,6 +144,19 @@ def medal(d):
     label(d, "10", y=262, size=80, fill=NIGHT)
 
 
+def weekly(d):
+    # 깃발과 다섯 칸 판
+    d.line([(256, 250), (256, 80)], fill=WOOD_DARK, width=12)
+    d.polygon([(262, 80), (380, 115), (262, 152)], fill=RED)
+    d.rounded_rectangle([96, 250, 416, 390], 22, fill=WOOD)
+    d.rounded_rectangle([96, 350, 416, 390], 16, fill=WOOD_DARK)
+    for i in range(5):
+        x = 116 + i * 60
+        d.rounded_rectangle([x, 272, x + 50, 340], 10, fill=GOLD if i < 5 else PAPER)
+        d.rounded_rectangle([x, 272, x + 50, 290], 8, fill=GOLD_LIGHT)
+    star(d, 256, 205, 30, GOLD_LIGHT)
+
+
 def draw(art):
     img, d = base()
     if art.startswith("path"):
@@ -160,6 +173,8 @@ def draw(art):
         versus(d)
     elif art == "medal":
         medal(d)
+    elif art == "weekly":
+        weekly(d)
     else:
         raise SystemExit(f"그림 없음: {art}")
     return img

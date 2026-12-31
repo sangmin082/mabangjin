@@ -1,0 +1,781 @@
+{
+ "app": {
+  "주간 챌린지": {
+   "en": "Weekly Challenge"
+  },
+  "주간 챌린지 완료": {
+   "en": "Weekly Challenge Complete"
+  },
+  "모두 같은 퍼즐 다섯 판, 합계 시간으로 순위": {
+   "en": "The same five puzzles for everyone, ranked by total time"
+  },
+  "이번 주 완료, 합계 %@": {
+   "en": "Done this week, total %@"
+  },
+  "%lld/%lld 완료": {
+   "en": "%lld/%lld done"
+  },
+  "%lld일 남음": {
+   "en": "%lld days left"
+  },
+  "이어 풀기": {
+   "en": "Continue"
+  },
+  "다섯 판 합계 %@": {
+   "en": "Five-puzzle total %@"
+  },
+  "결과 공유": {
+   "en": "Share Result"
+  },
+  "걸린 시간": {
+   "en": "Time"
+  },
+  "합계 시간": {
+   "en": "Total time"
+  },
+  "마방진 오늘의 퍼즐 #%lld: %@": {
+   "en": "Mabangjin Daily Puzzle #%lld: %@"
+  },
+  "마방진 주간 챌린지 다섯 판: %@": {
+   "en": "Mabangjin Weekly Challenge, five puzzles: %@"
+  },
+  "힌트를 다 썼습니다": {
+   "en": "You're out of hints"
+  },
+  "광고를 보면 힌트 %lld개, 힌트 묶음을 사면 %lld개를 받습니다": {
+   "en": "Watch an ad for %lld hints, or buy a hint pack for %lld"
+  },
+  "힌트 %lld개 구매": {
+   "en": "Buy %lld Hints"
+  },
+  "힌트 묶음": {
+   "en": "Hint Pack"
+  },
+  "힌트 %lld개를 바로 받습니다. 지금 %lld개 남음": {
+   "en": "Get %lld hints right away. You have %lld left"
+  },
+  "광고 보고 %lld초 더": {
+   "en": "Watch an ad for %lld more seconds"
+  },
+  "%lld초 더 하기": {
+   "en": "%lld more seconds"
+  },
+  "%lld단계 도전": {
+   "en": "Play Stage %lld"
+  },
+  "Game Center 로그인": {
+   "en": "Sign In to Game Center"
+  },
+  "Game Center에 로그인할 수 없습니다. 설정 앱의 Game Center에서 로그인한 뒤 다시 시도해 주세요": {
+   "en": "Can't sign in to Game Center. Sign in under Settings > Game Center, then try again"
+  },
+  "같은 퍼즐을 먼저 완성하는 사람이 이깁니다": {
+   "en": "Whoever finishes the same puzzle first wins"
+  },
+  "나": {
+   "en": "You"
+  },
+  "빠른 매칭": {
+   "en": "Quick Match"
+  },
+  "친구 초대": {
+   "en": "Invite a Friend"
+  },
+  "찾는 중": {
+   "en": "Searching"
+  },
+  "먼저 완성하면 승리": {
+   "en": "First to finish wins"
+  },
+  "진행 공개": {
+   "en": "Live progress"
+  },
+  "청동 등급": {
+   "en": "Bronze Rank"
+  },
+  "은 등급": {
+   "en": "Silver Rank"
+  },
+  "금 등급": {
+   "en": "Gold Rank"
+  },
+  "수정 등급": {
+   "en": "Crystal Rank"
+  },
+  "다음 등급까지 %lld승": {
+   "en": "%lld more wins to the next rank"
+  },
+  "가장 높은 등급입니다": {
+   "en": "You're at the top rank"
+  },
+  "승률": {
+   "en": "Win rate"
+  },
+  "최고 연승": {
+   "en": "Best streak"
+  },
+  "순위표": {
+   "en": "Leaderboards"
+  },
+  "대전 승수, 별, 단계 순위": {
+   "en": "Rankings for wins, stars and stages"
+  },
+  "순위표와 업적": {
+   "en": "Leaderboards & Achievements"
+  },
+  "Game Center에서 별, 단계, 대전 순위 보기": {
+   "en": "See your star, stage and match rankings in Game Center"
+  },
+  "별점 남기기": {
+   "en": "Rate the App"
+  },
+  "마방진이 마음에 드셨다면 App Store에서 응원해 주세요": {
+   "en": "If you enjoy Mabangjin, a rating on the App Store helps a lot"
+  },
+  "알림": {
+   "en": "Notifications"
+  },
+  "하트가 다 찼을 때, 오늘의 퍼즐이 열렸을 때": {
+   "en": "When your hearts are full and when a new daily puzzle opens"
+  },
+  "하트가 가득 찼어요": {
+   "en": "Your hearts are full"
+  },
+  "%lld단계가 기다리고 있어요": {
+   "en": "Stage %lld is waiting for you"
+  },
+  "연속 %lld일 기록을 이어 가세요": {
+   "en": "Keep your %lld-day streak going"
+  },
+  "새로운 6×6 퍼즐이 열렸어요": {
+   "en": "A new 6×6 puzzle is ready"
+  },
+  "지도의 다음 길이 열려 있어요. %lld단계에 도전해 보세요": {
+   "en": "The next path on the map is open. Try stage %lld"
+  },
+  "상대": {
+   "en": "Opponent"
+  },
+  "상대를 기다리는 중…": {
+   "en": "Waiting for an opponent…"
+  },
+  "승": {
+   "en": "Wins"
+  },
+  "패": {
+   "en": "Losses"
+  },
+  "%lld단계": {
+   "en": "Stage %lld"
+  },
+  "%lld단계 완료": {
+   "en": "Stage %lld clear"
+  },
+  "1:1 대전": {
+   "en": "1:1 Match"
+  },
+  "광고 보고 하트 1개 받기": {
+   "en": "Watch an ad for 1 heart"
+  },
+  "광고 제거 (하트 무제한)": {
+   "en": "Remove Ads (unlimited hearts)"
+  },
+  "다음 단계": {
+   "en": "Next Stage"
+  },
+  "상대가 나갔습니다": {
+   "en": "Your opponent left"
+  },
+  "상대가 먼저 완성했습니다": {
+   "en": "Your opponent finished first"
+  },
+  "스테이지": {
+   "en": "Stages"
+  },
+  "승리": {
+   "en": "You Win"
+  },
+  "지금 나가면 이번 대전은 패배로 기록됩니다": {
+   "en": "If you leave now, this match counts as a loss"
+  },
+  "지도로": {
+   "en": "Map"
+  },
+  "패배": {
+   "en": "You Lose"
+  },
+  "하트 %lld개 남음": {
+   "en": "%lld hearts left"
+  },
+  "하트 무제한": {
+   "en": "Unlimited hearts"
+  },
+  "하트 받기": {
+   "en": "Get a Heart"
+  },
+  "하트가 없습니다": {
+   "en": "Out of hearts"
+  },
+  "하트는 30분마다 하나씩 다시 찹니다": {
+   "en": "One heart refills every 30 minutes"
+  },
+  "합이 맞지 않습니다": {
+   "en": "The sums don't match"
+  },
+  "퍼즐": {
+   "en": "Puzzles"
+  },
+  "대전": {
+   "en": "Match"
+  },
+  "더보기": {
+   "en": "More"
+  },
+  "시작": {
+   "en": "Start"
+  },
+  "기록": {
+   "en": "Records"
+  },
+  "단계": {
+   "en": "Stages"
+  },
+  "별": {
+   "en": "Stars"
+  },
+  "연속": {
+   "en": "Day streak"
+  },
+  "지역 %lld/%lld, 별 %lld개": {
+   "en": "Region %lld/%lld, %lld stars"
+  },
+  "미지의 땅": {
+   "en": "Uncharted Land"
+  },
+  "정상": {
+   "en": "Summit"
+  },
+  "끝에 무엇이 있을까요": {
+   "en": "What waits at the top?"
+  },
+  "출발": {
+   "en": "Start"
+  },
+  "이 너머는 아직 지도에 없습니다": {
+   "en": "Beyond here is still off the map"
+  },
+  "초원": {
+   "en": "Meadow"
+  },
+  "숲": {
+   "en": "Forest"
+  },
+  "호숫가": {
+   "en": "Lakeside"
+  },
+  "사막": {
+   "en": "Desert"
+  },
+  "붉은 협곡": {
+   "en": "Red Canyon"
+  },
+  "안개 늪": {
+   "en": "Misty Marsh"
+  },
+  "설원": {
+   "en": "Snowfield"
+  },
+  "화산": {
+   "en": "Volcano"
+  },
+  "구름 섬": {
+   "en": "Cloud Isle"
+  },
+  "고대 유적": {
+   "en": "Ancient Ruins"
+  },
+  "수정 동굴": {
+   "en": "Crystal Cave"
+  },
+  "별빛 하늘": {
+   "en": "Starlit Sky"
+  },
+  "마방진의 탑": {
+   "en": "Tower of Squares"
+  },
+  "마방진": {
+   "en": "Magic Square"
+  },
+  "가로, 세로, 대각선의 합을 모두 같게": {
+   "en": "Make every row, column and diagonal add up the same"
+  },
+  "오늘의 퍼즐": {
+   "en": "Daily Puzzle"
+  },
+  "오늘 완료, %lld일 연속": {
+   "en": "Done today, %lld-day streak"
+  },
+  "6×6 보통, %lld일 연속": {
+   "en": "6×6 Normal, %lld-day streak"
+  },
+  "6×6 보통, 매일 새 퍼즐": {
+   "en": "6×6 Normal, new every day"
+  },
+  "퍼즐 풀기": {
+   "en": "Puzzles"
+  },
+  "답이 하나뿐인 퍼즐": {
+   "en": "One answer each"
+  },
+  "쉬움": {
+   "en": "Easy"
+  },
+  "보통": {
+   "en": "Normal"
+  },
+  "어려움": {
+   "en": "Hard"
+  },
+  "%lld개 풀이": {
+   "en": "%lld solved"
+  },
+  "%lld개 풀이, 최고 기록 %@": {
+   "en": "%lld solved, best %@"
+  },
+  "자유 작성": {
+   "en": "Free Build"
+  },
+  "1만 놓인 %lld×%lld 빈 판": {
+   "en": "Empty %lld×%lld board, only the 1 placed"
+  },
+  "최종 시험": {
+   "en": "The Trial"
+  },
+  "7×7 한 시간 제한, 1만 놓인 빈 판": {
+   "en": "7×7 in one hour, only the 1 placed"
+  },
+  "7×7 한 시간 제한, %lld번 통과": {
+   "en": "7×7 in one hour, passed %lld times"
+  },
+  "규칙과 작성법": {
+   "en": "Rules & Methods"
+  },
+  "놓는 법, 합계 읽는 법": {
+   "en": "Placing tiles, reading sums"
+  },
+  "광고 제거": {
+   "en": "Remove Ads"
+  },
+  "한 번 구매하면 배너와 전면 광고가 사라지고 힌트를 광고 없이 씁니다": {
+   "en": "Buy once to remove banner and full-screen ads and use hints without watching ads"
+  },
+  "구매 복원": {
+   "en": "Restore Purchase"
+  },
+  "개인정보 설정": {
+   "en": "Privacy Settings"
+  },
+  "결제를 마치지 못했습니다": {
+   "en": "The purchase didn't go through"
+  },
+  "잠시 뒤에 다시 시도해 주세요": {
+   "en": "Please try again in a moment"
+  },
+  "복원할 구매가 없습니다": {
+   "en": "No purchase to restore"
+  },
+  "확인": {
+   "en": "OK"
+  },
+  "나가기": {
+   "en": "Leave"
+  },
+  "규칙": {
+   "en": "Rules"
+  },
+  "한 줄의 합 %lld": {
+   "en": "Each line sums to %lld"
+  },
+  "퍼즐을 만드는 중…": {
+   "en": "Making a puzzle…"
+  },
+  "놓을 칸을 누르세요": {
+   "en": "Tap a cell to place it"
+  },
+  "놓을 타일을 누르세요": {
+   "en": "Tap a tile to place here"
+  },
+  "옮길 칸을 누르세요. 한 번 더 누르면 타일이 빠집니다": {
+   "en": "Tap a cell to move it. Tap again to take the tile back"
+  },
+  "모든 줄의 합이 같아지도록 타일을 놓으세요": {
+   "en": "Place the tiles so every line has the same sum"
+  },
+  "타일을 고르고 칸을 누르세요. 가장자리 숫자는 그 줄에 남은 합입니다": {
+   "en": "Pick a tile, then tap a cell. Edge numbers show what each line still needs"
+  },
+  "틀린 자리에 있던 타일 %lld개를 돌려놓았습니다": {
+   "en": "Returned %lld misplaced tiles"
+  },
+  "한 칸을 채웠습니다": {
+   "en": "Filled one cell"
+  },
+  "다 채웠지만 합이 맞지 않는 줄이 있습니다": {
+   "en": "The board is full, but some lines don't add up"
+  },
+  "되돌리기": {
+   "en": "Undo"
+  },
+  "다시 하기": {
+   "en": "Redo"
+  },
+  "힌트": {
+   "en": "Hint"
+  },
+  "힌트 %lld": {
+   "en": "Hint %lld"
+  },
+  "힌트 +%lld": {
+   "en": "Hint +%lld"
+  },
+  "광고 보기": {
+   "en": "Watch ad"
+  },
+  "모두 치우기": {
+   "en": "Clear all"
+  },
+  "놓은 타일을 모두 치울까요?": {
+   "en": "Take back every tile you placed?"
+  },
+  "취소": {
+   "en": "Cancel"
+  },
+  "마방진 완성": {
+   "en": "Magic square complete"
+  },
+  "시험 통과": {
+   "en": "Trial passed"
+  },
+  "시간 초과": {
+   "en": "Time's up"
+  },
+  "걸린 시간 %@": {
+   "en": "Time %@"
+  },
+  "한 시간이 모두 흘렀습니다. 판은 사라집니다": {
+   "en": "The hour has run out. The board is gone"
+  },
+  "힌트 %lld번": {
+   "en": "%lld hints"
+  },
+  "다음 퍼즐": {
+   "en": "Next puzzle"
+  },
+  "새 판": {
+   "en": "New board"
+  },
+  "다시 도전": {
+   "en": "Try again"
+  },
+  "홈으로": {
+   "en": "Home"
+  },
+  "닫기": {
+   "en": "Close"
+  },
+  "1부터 칸 수만큼의 수를 한 번씩 써서 가로줄, 세로줄, 두 대각선의 합을 모두 같게 만듭니다.": {
+   "en": "Use each number from 1 up to the number of cells once, so that every row, every column and both diagonals add up to the same sum."
+  },
+  "타일 놓기": {
+   "en": "Placing tiles"
+  },
+  "타일을 누르고 칸을 누르면 놓입니다. 칸을 먼저 눌러도 됩니다. 놓인 타일은 눌러서 다른 칸으로 옮기고, 한 번 더 누르면 빠집니다.": {
+   "en": "Tap a tile, then a cell. Cell first works too. Tap a placed tile to move it to another cell; tap it again to take it back."
+  },
+  "합계 읽기": {
+   "en": "Reading the sums"
+  },
+  "판 오른쪽과 아래의 숫자는 그 줄이 목표까지 얼마나 남았는지입니다. 오른쪽 위와 아래 모서리는 두 대각선입니다. 줄이 맞으면 표시가 초록으로 바뀝니다.": {
+   "en": "The numbers right of and below the board show how much each line still needs. The two right-hand corners are the diagonals. A finished line turns green."
+  },
+  "답이 하나뿐인 퍼즐입니다. 쉬움은 한 칸 남은 줄을 빼기만 해도 풀리고, 어려워질수록 남은 수를 따져 봐야 합니다.": {
+   "en": "Each puzzle has exactly one answer. Easy ones fall to subtracting along lines with one gap; harder ones make you reason about which numbers are left."
+  },
+  "1만 놓인 빈 판입니다. 합만 맞으면 어떤 배치든 정답입니다.": {
+   "en": "An empty board with only the 1 placed. Any arrangement whose sums work is correct."
+  },
+  "7×7 자유 작성을 한 시간 안에 끝내야 합니다. 들어가는 순간 시간이 흐르고, 나가도 멈추지 않습니다. 합계는 맞았는지만 알려 줍니다.": {
+   "en": "A 7×7 free build to finish within one hour. The clock starts the moment you enter and doesn't stop if you leave. Lines only tell you right or wrong."
+  },
+  "한 줄의 합": {
+   "en": "Line sums"
+  },
+  "작성법": {
+   "en": "Methods"
+  },
+  "홀수 판 (3×3, 5×5, 7×7)": {
+   "en": "Odd boards (3×3, 5×5, 7×7)"
+  },
+  "1을 맨 윗줄 가운데에 놓고, 오른쪽 위 칸으로 올라가며 다음 수를 놓습니다. 판을 벗어나면 반대편으로 넘어가고, 갈 칸에 이미 수가 있으면 바로 아래 칸에 놓습니다.": {
+   "en": "Put 1 in the middle of the top row, then keep stepping up and to the right for the next number. Wrap around when you leave the board; if the cell is taken, go one cell down instead."
+  },
+  "1이 다른 칸에 있을 때 (5×5, 7×7)": {
+   "en": "When the 1 is elsewhere (5×5, 7×7)"
+  },
+  "1에서 시작해 오른쪽으로 두 칸, 아래로 한 칸씩 건너뛰며 다음 수를 놓습니다. 판을 벗어나면 반대편으로 넘어가고, 갈 칸에 이미 수가 있으면 왼쪽으로 한 칸 옮깁니다. 1이 어디에 있든 통합니다.": {
+   "en": "From the 1, jump two cells right and one down for each next number. Wrap around when you leave the board; if the cell is taken, move one cell left instead. It works wherever the 1 is."
+  }
+ },
+ "info": {
+  "CFBundleDisplayName": {
+   "ko": "마방진",
+   "en": "Magic Square"
+  },
+  "NSUserTrackingUsageDescription": {
+   "ko": "허용하면 관심사에 더 맞는 광고가 표시됩니다. 허용하지 않아도 앱은 똑같이 쓸 수 있습니다.",
+   "en": "Allowing this shows ads that are more relevant to you. The app works the same either way."
+  }
+ },
+ "store": {
+  "ko": {
+   "name": "마방진",
+   "subtitle": "모든 줄의 합을 같게, 숫자 타일 퍼즐",
+   "description": "1부터 차례로 적힌 숫자 타일을 놓아, 가로, 세로, 대각선 모든 줄의 합을 똑같이 만드는 퍼즐입니다. 3×3부터 7×7까지, 스도쿠처럼 혼자 조용히 푸는 마방진.\n\n■ 스테이지\n3×3 쉬움부터 7×7 어려움까지 300단계를 차례로 깹니다. 제한 시간 안에, 힌트 없이 빨리 풀수록 별을 더 받습니다. 실패하면 하트가 하나 줄고, 하트는 30분마다 다시 찹니다.\n\n■ 1:1 대전\nGame Center로 상대를 찾아 같은 퍼즐을 동시에 풉니다. 상대가 얼마나 채웠는지 보면서 먼저 완성하면 승리. 이길수록 등급이 오르고, Game Center 순위표와 업적으로 다른 사람들과 겨룰 수 있습니다.\n\n■ 퍼즐 풀기\n답이 하나뿐인 퍼즐이 크기와 난이도마다 끝없이 나옵니다. 쉬움은 한 칸 남은 줄을 빼기만 해도 풀리고, 보통은 두 줄을 엮어 생각해야 하며, 어려움은 남은 수를 끝까지 따져야 합니다. 난이도는 빈칸 수가 아니라 필요한 추론으로 정했습니다.\n\n■ 오늘의 퍼즐\n매일 새로운 6×6 퍼즐 하나. 모두가 같은 판을 풉니다. 연속 기록을 이어 가세요.\n\n■ 주간 챌린지\n매주 월요일, 모두에게 같은 퍼즐 다섯 판이 열립니다. 다섯 판의 합계 시간으로 이번 주 순위를 겨루고, 결과를 이미지로 공유하세요.\n\n■ 자유 작성\n1 하나만 놓인 빈 판을 처음부터 채웁니다. 합만 맞으면 어떤 배치든 정답입니다.\n\n■ 최종 시험\n7×7 빈 판, 제한 시간 1시간. 들어가는 순간 시간이 흐르고 나가도 멈추지 않습니다. 줄이 맞았는지 틀렸는지만 알려 줍니다.\n\n■ 편하게 푸는 도구\n- 줄마다 목표까지 남은 합을 판 가장자리에 표시\n- 되돌리기, 다시 하기, 힌트\n- 하던 판은 자동 저장되어 언제든 이어서\n- 홀수 마방진 작성법과, 1이 어디에 있든 통하는 건너뛰기 방식 설명\n\n■ 이런 분께\n- 스도쿠, 네모로직 같은 숫자 퍼즐을 좋아하는 분\n- 암산과 논리로 머리를 풀고 싶은 분\n- 마방진을 직접 만들어 보고 싶은 분\n\n■ 광고와 광고 제거\n무료로 즐길 수 있고 광고가 표시됩니다. 힌트를 다 쓰면 광고를 보고 더 받을 수 있습니다. '광고 제거'를 한 번 구매하면 광고가 모두 사라지고 힌트를 광고 없이 씁니다.\n\n계정이나 로그인 없이, 인터넷 없이도 플레이할 수 있습니다.",
+   "keywords": "마방진,매직스퀘어,스도쿠,숫자퍼즐,두뇌게임,논리,암산,수학,퍼즐,네모로직,넘버,두뇌훈련,혼자,오프라인,magic square",
+   "promotionalText": "숫자 타일을 놓아 가로, 세로, 대각선의 합을 모두 같게. 3×3부터 7×7까지, 답이 하나뿐인 퍼즐과 매일 새로운 오늘의 퍼즐, 그리고 1시간 제한의 최종 시험.",
+   "whatsNew": "- 주간 챌린지: 매주 모두가 같은 퍼즐 다섯 판을 풀고, 합계 시간으로 이번 주 순위를 겨룹니다\n- 결과 공유: 오늘의 퍼즐과 주간 챌린지 기록을 이미지로 친구에게 보내 보세요 (답은 보이지 않아요)\n- 힌트 묶음: 광고 없이 힌트 20개를 바로 받을 수 있습니다\n- 스테이지에서 시간이 다 되면 한 번 30초를 더 받아 이어 풀 수 있습니다\n- 일본어, 중국어(번체), 스페인어, 독일어를 지원합니다"
+  },
+  "en": {
+   "name": "Mabangjin: Magic Squares",
+   "subtitle": "Make every line add up",
+   "description": "Place number tiles so that every row, every column and both diagonals add up to the same sum. Magic squares from 3×3 to 7×7, played solo and at your own pace, like sudoku.\n\n■ Stages\nClear 300 stages in order, from 3×3 Easy to 7×7 Hard. Solve within the time limit, and earn more stars for solving fast without hints. Fail and you lose a heart. Hearts refill every 30 minutes.\n\n■ 1:1 Match\nFind an opponent through Game Center and solve the same puzzle at the same time. Watch their progress, and finish first to win. Climb the ranks as you win, and compete on Game Center leaderboards and achievements.\n\n■ Puzzles\nAn endless supply of puzzles with exactly one answer, for every size and difficulty. Easy ones fall to subtracting along lines with one gap, Normal makes you combine two lines, and Hard has you reason about every number that's left. Difficulty is set by the reasoning a puzzle needs, not by how many cells are empty.\n\n■ Daily Puzzle\nOne new 6×6 puzzle every day, the same for everyone. Keep your streak going.\n\n■ Weekly Challenge\nEvery Monday, the same five puzzles open for everyone. Compete on your total time for the week, and share your result as an image.\n\n■ Free Build\nFill an empty board that starts with only the 1. Any arrangement whose sums work is correct.\n\n■ The Trial\nAn empty 7×7 board and one hour. The clock starts the moment you enter and doesn't stop if you leave. Lines only tell you right or wrong.\n\n■ Helpful tools\n- What each line still needs, shown along the edge of the board\n- Undo, redo and hints\n- Boards are saved automatically, so you can pick up where you left off\n- How to build odd magic squares, and a jump method that works wherever the 1 is\n\n■ Ads and Remove Ads\nFree to play with ads. When you run out of hints, watch an ad to get more. Buy Remove Ads once to remove every ad and use hints without watching ads.\n\nNo account or sign-in needed, and puzzles play offline.",
+   "keywords": "magic square,sudoku,number puzzle,logic,math,brain,kakuro,arithmetic,sum,offline,daily puzzle",
+   "promotionalText": "Place number tiles so every row, column and diagonal adds up. Puzzles with one answer from 3×3 to 7×7, a new daily puzzle, and a one-hour trial.",
+   "whatsNew": "- Weekly Challenge: everyone solves the same five puzzles each week and competes on total time\n- Share your result: send your Daily Puzzle and Weekly Challenge times as an image (no spoilers)\n- Hint Pack: get 20 hints right away, no ads\n- When time runs out in a stage, take 30 more seconds once and keep going\n- Now in Japanese, Traditional Chinese, Spanish and German"
+  }
+ },
+ "gamecenter": {
+  "leaderboards": {
+   "com.mabangjin.game.stars": {
+    "ko": "모은 별",
+    "en": "Stars Collected",
+    "suffix_ko": " 별",
+    "suffix_en": " stars",
+    "suffix_one_en": " star"
+   },
+   "com.mabangjin.game.stages": {
+    "ko": "깬 단계",
+    "en": "Stages Cleared",
+    "suffix_ko": " 단계",
+    "suffix_en": " stages",
+    "suffix_one_en": " stage"
+   },
+   "com.mabangjin.game.wins": {
+    "ko": "대전 승리",
+    "en": "Match Wins",
+    "suffix_ko": " 승",
+    "suffix_en": " wins",
+    "suffix_one_en": " win"
+   },
+   "com.mabangjin.game.weekly": {
+    "ko": "주간 챌린지",
+    "en": "Weekly Challenge",
+    "suffix_ko": "",
+    "suffix_en": "",
+    "suffix_one_en": ""
+   }
+  },
+  "achievements": {
+   "com.mabangjin.game.ach.stage1": {
+    "ko": [
+     "첫걸음",
+     "첫 단계를 깨세요",
+     "첫 단계를 깼습니다"
+    ],
+    "en": [
+     "First Steps",
+     "Clear your first stage",
+     "You cleared your first stage"
+    ]
+   },
+   "com.mabangjin.game.ach.stages10": {
+    "ko": [
+     "초원을 지나",
+     "10단계를 깨세요",
+     "10단계를 깼습니다"
+    ],
+    "en": [
+     "Past the Meadow",
+     "Clear 10 stages",
+     "You cleared 10 stages"
+    ]
+   },
+   "com.mabangjin.game.ach.stages50": {
+    "ko": [
+     "노련한 탐험가",
+     "50단계를 깨세요",
+     "50단계를 깼습니다"
+    ],
+    "en": [
+     "Seasoned Explorer",
+     "Clear 50 stages",
+     "You cleared 50 stages"
+    ]
+   },
+   "com.mabangjin.game.ach.stages100": {
+    "ko": [
+     "백 걸음",
+     "100단계를 깨세요",
+     "100단계를 깼습니다"
+    ],
+    "en": [
+     "A Hundred Steps",
+     "Clear 100 stages",
+     "You cleared 100 stages"
+    ]
+   },
+   "com.mabangjin.game.ach.stages300": {
+    "ko": [
+     "마방진의 탑",
+     "300단계를 모두 깨세요",
+     "300단계를 모두 깼습니다"
+    ],
+    "en": [
+     "Top of the Tower",
+     "Clear all 300 stages",
+     "You cleared all 300 stages"
+    ]
+   },
+   "com.mabangjin.game.ach.stars100": {
+    "ko": [
+     "별 수집가",
+     "별 100개를 모으세요",
+     "별 100개를 모았습니다"
+    ],
+    "en": [
+     "Star Collector",
+     "Collect 100 stars",
+     "You collected 100 stars"
+    ]
+   },
+   "com.mabangjin.game.ach.stars450": {
+    "ko": [
+     "별자리",
+     "별 450개를 모으세요",
+     "별 450개를 모았습니다"
+    ],
+    "en": [
+     "Constellation",
+     "Collect 450 stars",
+     "You collected 450 stars"
+    ]
+   },
+   "com.mabangjin.game.ach.stars900": {
+    "ko": [
+     "밤하늘의 주인",
+     "별 900개를 모두 모으세요",
+     "별 900개를 모두 모았습니다"
+    ],
+    "en": [
+     "Master of the Night Sky",
+     "Collect all 900 stars",
+     "You collected all 900 stars"
+    ]
+   },
+   "com.mabangjin.game.ach.streak7": {
+    "ko": [
+     "한 주 내내",
+     "오늘의 퍼즐을 7일 연속 푸세요",
+     "오늘의 퍼즐을 7일 연속 풀었습니다"
+    ],
+    "en": [
+     "All Week Long",
+     "Solve the daily puzzle 7 days in a row",
+     "You solved the daily puzzle 7 days in a row"
+    ]
+   },
+   "com.mabangjin.game.ach.streak30": {
+    "ko": [
+     "한 달의 습관",
+     "오늘의 퍼즐을 30일 연속 푸세요",
+     "오늘의 퍼즐을 30일 연속 풀었습니다"
+    ],
+    "en": [
+     "A Month-Long Habit",
+     "Solve the daily puzzle 30 days in a row",
+     "You solved the daily puzzle 30 days in a row"
+    ]
+   },
+   "com.mabangjin.game.ach.trial": {
+    "ko": [
+     "시험 통과",
+     "시험을 통과하세요",
+     "시험을 통과했습니다"
+    ],
+    "en": [
+     "Trial Passed",
+     "Pass the trial",
+     "You passed the trial"
+    ]
+   },
+   "com.mabangjin.game.ach.win1": {
+    "ko": [
+     "첫 승리",
+     "1:1 대전에서 이기세요",
+     "1:1 대전에서 처음 이겼습니다"
+    ],
+    "en": [
+     "First Victory",
+     "Win a 1:1 match",
+     "You won your first 1:1 match"
+    ]
+   },
+   "com.mabangjin.game.ach.win10": {
+    "ko": [
+     "대전의 고수",
+     "1:1 대전에서 10번 이기세요",
+     "1:1 대전에서 10번 이겼습니다"
+    ],
+    "en": [
+     "Match Master",
+     "Win 10 1:1 matches",
+     "You won 10 1:1 matches"
+    ]
+   },
+   "com.mabangjin.game.ach.weekly1": {
+    "ko": [
+     "이번 주의 도전자",
+     "주간 챌린지 다섯 판을 모두 푸세요",
+     "주간 챌린지 다섯 판을 모두 풀었습니다"
+    ],
+    "en": [
+     "Challenger of the Week",
+     "Solve all five Weekly Challenge puzzles",
+     "You solved all five Weekly Challenge puzzles"
+    ]
+   }
+  }
+ },
+ "iap": {
+  "com.mabangjin.game.removeads": {
+   "ko": {
+    "name": "광고 제거",
+    "description": "모든 광고를 없애고 힌트를 광고 없이 씁니다"
+   },
+   "en-US": {
+    "name": "Remove Ads",
+    "description": "Removes all ads; hints without watching ads"
+   }
+  },
+  "com.mabangjin.game.hints20": {
+   "ko": {
+    "name": "힌트 묶음",
+    "description": "힌트 20개를 바로 받습니다"
+   },
+   "en-US": {
+    "name": "Hint Pack",
+    "description": "Get 20 hints right away"
+   }
+  }
+ }
+}
